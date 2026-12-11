@@ -8,6 +8,7 @@ export default function Header(
     {
         loggedIn,
         currentUser,
+        mainHeading,
         heading
     }
 ) {
@@ -31,10 +32,12 @@ export default function Header(
                  <Row id='headerRow3'>
                  <Col/>
                     <Col xs={12} md={10}>
-                    <div id='navBlock'>
+         
                         <nav className='navigation'>
                             <ul id='navbar'>
-                                <li className='linkItem'>
+                            {currentUser && (
+                                <div id='navBlock'>
+                                      <li className='linkItem'>
                                     <NavLink to={'/'} className='refLink'>HOME</NavLink>
                                 </li>
                                 <li className='linkItem'>
@@ -43,16 +46,49 @@ export default function Header(
                                 <li className='linkItem'>
                                     <NavLink to={'/portfolio'} className='refLink'>PORTFOLIO</NavLink>
                                 </li>
+                                </div>
+
+                            )}
                             </ul>
                         </nav>
-                    </div>
-                    
                     </Col>
                     <Col/>
       </Row>
             </div>
         ):(
-            <div className='headerPanal'></div>
+            <div className='headerPanal'>
+                 <Row id='headerRow1'>
+                <Col md={12}/>
+            </Row>
+             <Row id='headerRow2'>
+        <Col/>
+        <Col xs={6}>
+            <span>
+                <h1>SAFE ROUTE SA</h1>
+                <h1>{mainHeading}</h1>
+            </span>
+        </Col>
+        <Col></Col>
+      </Row>
+      <Row>
+        <Col/>
+        <Col md={8} xs={12}>
+            <div>
+                <nav>
+                    <ul>
+                        <li className='linkItem'>
+                            <NavLink to={'/'} className='refLink'>LOGIN</NavLink>
+                        </li>
+                        <li className='linkItem'>
+                            <NavLink to={'/reg'} className='refLink'>REGISTER</NavLink>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </Col>
+        <Col>3 of 3</Col>
+      </Row>
+            </div>
         )}
 
     </header>
