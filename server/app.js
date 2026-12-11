@@ -1,1 +1,54 @@
-require('dotenv').config()
+// app.js (server-side)
+/* Load environment variables from a .env 
+file using the dotenv package*/
+require('dotenv').config();
+/* Custom security utility
+ Guarantees JWT_SECRET_KEY enviromental variable exists
+ Generates one automatically if missing (dev)
+ Prevents app from running insecurely */
+const ensureJwtSecret = require('./config/ensureJwtKey');
+ensureJwtSecret();// Ensures JWT secret key before anything else loads
+// IMPORT REQUIRED MODULES AND PACKAGES
+const express = require('express');
+const mongoose = require('mongoose');
+const cors = require('cors');
+const helmet = require('helmet');
+const connectDB = require('./config/connect');
+
+const port = process.env.PORT || 3001;
+
+const app = express();// Create an Express application
+
+//=====CHECK IF ALL THE ENVIRONMENTAL VARIABLES A PRESENT=========
+// Conditional rendering to check if the environmental variables are missing
+if (!port) {
+    console.error('[ERROR: app.js] Port enviromental variable is missing');
+    process.exit(1)
+}
+
+
+// =======GLOBAL MIDDLEWARE===============
+app.use(express.json());
+app.use(cors());
+app.use(helmet());
+app.use(express.urlencoded({extended:true}))
+
+// =======ROUTES===========
+// Prefix all route modules with their base path.
+
+// ================== MONGOOSE CONFIG ==================
+// Disable strict populate to prevent errors
+// when populating paths that are conditionally defined
+mongoose.set('strictPopulate', false)
+
+//=============START THE SERVER=============
+// Connect to MongoDB first; only start listening once the DB is available.
+// This avoids “server started but DB is down” race conditions.
+connectDB().then(() => {
+    app.listen(port, () => {
+        console.info(`[INFO:app.js] server is running on ${port}`)// Log a message in the console indicating the server is running
+    })
+}).catch((error) => {
+    console.error('[ERROR: app.js]: Database connection failed');// Log an error message in the console for debugging purposes
+    process.exit();//Exit if connection failed
+})
