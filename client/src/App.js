@@ -59,6 +59,8 @@ export default function App() {
                   currentUser={currentUser}
                   setUserData={setUserData}
                   userData={userData}
+                  setLoggedIn={setLoggedIn}
+                  setCurrentUser={setCurrentUser}
                   setError={setError}
                 />
               }/>
