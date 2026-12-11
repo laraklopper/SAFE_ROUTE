@@ -61,7 +61,7 @@ const userSchema = new mongoose.Schema({
             },
         },
     },
-    reputation: {},
+    
         /*Field for Date of Birth
      minimum age 16 years, minimum admin age 21 years*/
     dateOfBirth: {
@@ -94,6 +94,7 @@ const userSchema = new mongoose.Schema({
             required: true,
         },
     },
+    reputation: {},
     /*Field for user password
      *required for login
      Plaintext password used during development
