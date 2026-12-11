@@ -22,7 +22,10 @@ export default function Login({
         <Col/>
         <Col xs={5}>
           <div id='loginPanal'>
-            <LoginForm/>
+            <LoginForm
+              setUserData={setUserData}
+              userData={userData}
+            />
 
           </div>
         </Col>

@@ -9,20 +9,29 @@ export default function LoginForm(
     }
 ) {
     const [showPswd, setShowPswd] = useState(false)
+
+    const handleInputChange = (e) => {
+        const {name, value} = e.target;
+        setUserData((prev) => ({
+            ...prev,
+            [name] : value
+        }))
+    }
   return (
     <form id='loginForm'>
        <div>
         <Stack gap={3}>
       <div className="p-2">
-        <label>USERNAME:</label>
+        <label className='loginLabel'>USERNAME:</label>
         <input
             className='input'
             id='loginUsername'
             required
             placeholder='USERNAME'
             autoComplete='username'
-            // name=''
-            // value={}
+            name='username'
+            value={userData.username}
+            onChange={handleInputChange}
         />
       </div>
       {/* <div className="p-2"></div> */}
@@ -30,10 +39,14 @@ export default function LoginForm(
     </Stack>
       <Stack gap={3}>
       <div className="p-2">
-        <label>PASSWORD:</label>
+        <label className='loginLabel'>PASSWORD:</label>
         <div className='inputDiv'>
             <input
                 className='input'
+                id='loginPswd'
+                name='password'
+                value={userData.password}
+                onChange={handleInputChange}
             /><Button 
             size='sm' 
             id='showLoginPswd' onClick={() => setShowPswd((prev) => !prev)}>
