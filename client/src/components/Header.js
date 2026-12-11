@@ -24,8 +24,8 @@ export default function Header(
         <Col/>
         <Col xs={6}>
             <span>
-                <h1>SAFE ROUTE SA</h1>
-                <h1>{heading}</h1>
+                <h1 className='appHeading'>SAFE ROUTE SA</h1>
+                <h1 className='pageHeading'>{heading}</h1>
             </span>
         </Col>
         <Col></Col>
@@ -65,18 +65,17 @@ export default function Header(
         <Col/>
         <Col xs={6}>
             <span>
-                <h1>SAFE ROUTE SA</h1>
-                <h1>{mainHeading}</h1>
+                <h1 className='appHeading'>SAFE ROUTE SA</h1>
+                <h1 className='pageHeading'>{mainHeading}</h1>
             </span>
         </Col>
         <Col></Col>
       </Row>
-      <Row>
-        <Col/>
-        <Col md={8} xs={12}>
-            <div>
+      <Row id='headerRow3'>
+        <Col id='headerNavCol1'/>
+        <Col md={6} xs={6} id='headerNavCol2'>
                 <nav id='navBar'>
-                    <ul>
+                    <ul id='navBar'>
                         <li className='linkItem'>
                             <NavLink to={'/'} className='refLink'>LOGIN</NavLink>
                         </li>
@@ -84,14 +83,12 @@ export default function Header(
                             <NavLink to={'/reg'} className='refLink'>REGISTER</NavLink>
                         </li>
                     </ul>
-                </nav>
-            </div>
+                </nav>          
         </Col>
-        <Col>3 of 3</Col>
+        <Col id='headerNavCol3'/>
       </Row>
             </div>
         )}
-
     </header>
   )
 }

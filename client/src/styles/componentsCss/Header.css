@@ -29,7 +29,16 @@ LAYOUT
     margin: 0px;
     padding: 0px;
 }
-#navbar{
+#navCol1,
+#navCol3{
+    margin: 0px;
+    padding: 0px;
+}
+#navCol2{
+    margin: 0px;
+    padding: 0px;
+}
+#navBar{
     display: flex;
     list-style-type: none;
     margin: 0px;

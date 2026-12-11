@@ -13,7 +13,7 @@ export default function Login({
 }) {
   return (
     <div id='pageContainer'>
-      <Header loggedIn={loggedIn} currentUser={currentUser}/>
+      <Header mainHeading={'LOGIN'} loggedIn={loggedIn} currentUser={currentUser}/>
         <section id='loginSection'>
           <Row id='loginRow1'>
             <Col/>
