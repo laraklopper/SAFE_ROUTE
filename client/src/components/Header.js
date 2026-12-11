@@ -1,4 +1,5 @@
 import React from 'react'
+import '../styles/componentsCss/Header.css'
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 // import Stack from 'react-bootstrap/Stack';
@@ -13,7 +14,7 @@ export default function Header(
     }
 ) {
   return (
-    <header>
+    <header id='header'>
         {loggedIn ? (
             <div className='headerPanal'>
             <Row id='headerRow1'>
@@ -74,7 +75,7 @@ export default function Header(
         <Col/>
         <Col md={8} xs={12}>
             <div>
-                <nav>
+                <nav id='navBar'>
                     <ul>
                         <li className='linkItem'>
                             <NavLink to={'/'} className='refLink'>LOGIN</NavLink>

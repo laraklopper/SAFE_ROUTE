@@ -29,11 +29,11 @@ export default function App() {
 
   return (
     <>
-      <Container>
-        <Row>
+      <Container fluid id='appContainer'>
+        <Row id='globalErrorRow'>
           <Col id='errorCol1'/>
           <Col xs={5} id='errorCol2'>
-            <div>
+            <div id='errorBlock'>
               {error && (
                 <span>
                   <Bug style={{color: '#670000'}} aria-hidden='true' focusable='false'/>
