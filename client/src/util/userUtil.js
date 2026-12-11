@@ -1,3 +1,9 @@
+//State to hold the login form data
+export const MAIN_USER_DATA = {
+  username: '',
+  password: '',
+}
+
 // Empty form values, shared by the initial state and the CLEAR FORM button
 export const INITIAL_USER_DATA = {
   username: '',//String

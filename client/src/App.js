@@ -1,20 +1,31 @@
-import React, { useState } from 'react'
+import React, { useCallback, useState } from 'react'
 import '../src/App.css';
 import Container from 'react-bootstrap/Container';
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import {Bug} from 'lucide-react'
-import { Route, Routes } from 'react-router-dom';
+import { Route, Routes, useNavigate } from 'react-router-dom';
 import Home from './pages/Home';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import { INITIAL_USER_DATA, MAIN_USER_DATA } from './util/userUtil';
 export default function App() {
-  const [currentUser, setCurrentUser] = useState(null)
-  // const [users, setUsers] = useState([])
-  const [userData, setUserData] = useState({})
+  const [currentUser, setCurrentUser] = useState(null)// Logged-in user
+  // const [users, setUsers] = useState([])// List of all users (only filled in for admins)
+  const [userData, setUserData] = useState(INITIAL_USER_DATA);
   const [loggedIn, setLoggedIn] = useState(false)
   const [error, setError] = useState(null)
 
+  const navigate = useNavigate()
+  const logout = useCallback(() => {
+    localStorage.removeItem('token')
+    localStorage.removeItem('username')
+    localStorage.removeItem('loggedIn')
+    setLoggedIn(false)
+    setCurrentUser(null)
+    setUserData(MAIN_USER_DATA)
+    navigate('/')
+  },[navigate])
 
   return (
     <>
