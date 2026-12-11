@@ -57,6 +57,9 @@ export default function App() {
                 <Login
                   loggedIn={loggedIn}
                   currentUser={currentUser}
+                  setUserData={setUserData}
+                  userData={userData}
+                  setError={setError}
                 />
               }/>
               <Route path='/reg' element={

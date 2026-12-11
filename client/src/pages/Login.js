@@ -7,6 +7,9 @@ import LoginForm from '../components/LoginForm';
 export default function Login({
   loggedIn,
   currentUser,
+  userData, 
+  setUserData,
+  setError
 }) {
   return (
     <div id='pageContainer'>
