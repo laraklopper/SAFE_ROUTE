@@ -18,7 +18,7 @@ export const INITIAL_USER_DATA = {
   dateOfBirth: '',//date
   address: {//NESTED OBJECT
     city: '',//string(text)
-    province: '',//string enum: ['commuter', 'moderator', 'admin '],
+    province: '',//string enum: [PROVINCES],
   },
   reputation: '',
   password: '',
