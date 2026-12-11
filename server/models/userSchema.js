@@ -7,7 +7,12 @@ const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 SA mobile: 0821234567 or +27821234567*/
 const phoneRegex = /^(\+27|0)[6-8][0-9]{8}$/;
 const PROVINCES = ['Eastern Cape', 'Free State', 'Gauteng', 'KwaZulu-Natal', 'Limpopo', 'Mpumalanga', 'Northern Cape', 'North West', 'Western Cape']
+// Registration requirement (RegistrationForm.js)
+// const USER_MIN_AGE = 16;// All users must be 16 or older to register
 
+// Admin requirements (AdminRegisForm.js)
+// const ADMIN_MIN_AGE = 21;// Admin users must be 21 or older
+// const ADMIN_MIN_ACCOUNT_AGE_MS = 24 * 60 * 60 * 1000;// User for 1 day during development (3 months in production)
 const userSchema = new mongoose.Schema({
     username: {
         type: String,
@@ -106,12 +111,23 @@ const userSchema = new mongoose.Schema({
         maxlength: [1024, 'Password cannot exceed 1024 characters'],
         select: false,
     },
-    // Field for user role
-    // Setup after registration
-    role: {
-        type: String,
-        enum: ['commuter', 'moderator', 'admin '],
-        default: commuter,
+    // Optional admin field
+    /*Requirements:
+    - must be a user for atleast 6 months (one day during development)
+    - user must be ADMIN_MIN_AGE (21) or older*/
+    admin:{// admin field to indicate if the user has administrative privileges
+        type:Boolean,
+        default: false,
+    },
+    // Date the user became an admin
+    adminSince: {
+        type: Date,
+    },
+    /*The admin registration option is only offered once. Set to true when the
+    user accepts, declines or gives up admin status, so it is never offered again*/
+    adminOfferUsed: {
+        type: Boolean,
+        default: false,
     },
      /*users must give admin users consent to see fullName and
     contactDetails*/
