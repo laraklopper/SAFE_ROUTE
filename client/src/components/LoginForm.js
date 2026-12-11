@@ -5,7 +5,9 @@ import { Eye, EyeOff } from 'lucide-react';
 export default function LoginForm(
     {
         userData,
-        setUserData
+        setUserData,
+        submitLogin,
+        loading
     }
 ) {
     const [showPswd, setShowPswd] = useState(false)
@@ -17,9 +19,16 @@ export default function LoginForm(
             [name] : value
         }))
     }
+    const handleSubmit = (e) => {
+        e.preventDefault()
+        submitLogin()
+    }
   return (
-    <form id='loginForm'>
-       <div>
+    <form id='loginForm' method='POST' aria-busy={loading} onSubmit={handleSubmit}>
+        <div>
+            <h3>LOGIN</h3>
+        </div>
+       <div id='loginInput'>
         <Stack gap={3}>
       <div className="p-2">
         <label className='loginLabel'>USERNAME:</label>
@@ -47,9 +56,13 @@ export default function LoginForm(
                 name='password'
                 value={userData.password}
                 onChange={handleInputChange}
-            /><Button 
+            />
+            <Button 
             size='sm' 
-            id='showLoginPswd' onClick={() => setShowPswd((prev) => !prev)}>
+            id='showLoginPswd' 
+            onClick={() => setShowPswd((prev) => !prev)}
+            type='button'
+            >
                 {showPswd ? (
                     <>
                         <EyeOff/>
@@ -65,6 +78,14 @@ export default function LoginForm(
       <div className="p-2">Third item</div>
     </Stack>
        </div>
+       <div>
+        <Button 
+        variant='light'
+        id='loginBtn'>
+            {loading ? '...submitting' : 'login'}
+        </Button>
+       </div>
+       
 
     </form>
   )

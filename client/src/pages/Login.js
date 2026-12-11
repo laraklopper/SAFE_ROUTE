@@ -69,6 +69,8 @@ export default function Login({
             <LoginForm
               setUserData={setUserData}
               userData={userData}
+              submitLogin={submitLogin}
+              loading={loading}
             />
 
           </div>
