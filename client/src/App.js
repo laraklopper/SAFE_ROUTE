@@ -54,7 +54,10 @@ export default function App() {
           ):(
             <>
               <Route exact path='/' element={
-                <Login/>
+                <Login
+                  loggedIn={loggedIn}
+                  currentUser={currentUser}
+                />
               }/>
               <Route path='/reg' element={
                 <Register/>

@@ -1,7 +1,13 @@
 import React from 'react'
-
-export default function Login() {
+import Header from '../components/Header'
+export default function Login({
+  loggedIn,
+  currentUser,
+}) {
   return (
-    <div>Login</div>
+    <div>
+      <Header loggedIn={loggedIn} currentUser={currentUser}/>
+
+    </div>
   )
 }
