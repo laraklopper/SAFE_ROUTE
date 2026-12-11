@@ -38,6 +38,9 @@ export default function Header(
                                     <NavLink to={'/'} className='refLink'>HOME</NavLink>
                                 </li>
                                 <li className='linkItem'>
+                                    <NavLink to={'/about'} className='refLink'>ABOUT</NavLink>
+                                </li>
+                                <li className='linkItem'>
                                     <NavLink to={'/portfolio'} className='refLink'>PORTFOLIO</NavLink>
                                 </li>
                             </ul>
