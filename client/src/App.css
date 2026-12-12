@@ -6,16 +6,16 @@ padding: 0px 0px 0px 0px;
   height: 100%;
   background-size: cover;
   background-position: center;
-  background-color: #ab8718;
-  border: #ab8718;
+  background-color: #1E7B1E;
+  border:#1E7B1E;
 }
 #root {
    background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   overflow: visible;
-  background-color: #ab8718;
-  border: #ab8718;
+  background-color: #1E7B1E;
+  border: #1E7B1E;
   margin: 0px 0px;
   padding: 0px;
   display: flex;
@@ -29,8 +29,8 @@ padding: 0px 0px 0px 0px;
   width: 100%;
   margin: 0px;
   padding: 0px 10px;
-  background-color: #ab8718;
-  border: #ab8718;
+  background-color: #1E7B1E;
+  border: #1E7B1E;
 }
 /* ERRORS */
 #globalErrorBlock{
