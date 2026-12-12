@@ -23,7 +23,7 @@ export default function Header(
              <Row id='headerRow2'>
         <Col/>
         <Col xs={6}>
-            <span>
+            <span className='headingSpan'>
                 <h1 className='appHeading'>SAFE ROUTE SA</h1>
                 <h1 className='pageHeading'>{heading}</h1>
             </span>
@@ -63,8 +63,8 @@ export default function Header(
             </Row>
              <Row id='headerRow2'>
         <Col/>
-        <Col xs={6}>
-            <span>
+        <Col xs={6} id='headingCol2'>
+            <span className='headingSpan'>
                 <h1 className='appHeading'>SAFE ROUTE SA</h1>
                 <h1 className='pageHeading'>{mainHeading}</h1>
             </span>
@@ -74,8 +74,8 @@ export default function Header(
       <Row id='headerRow3'>
         <Col id='headerNavCol1'/>
         <Col md={6} xs={6} id='headerNavCol2'>
-                <nav id='navBar'>
-                    <ul id='navBar'>
+                <nav id='navigation'>
+                    <ul id='mainNavbar'>
                         <li className='linkItem'>
                             <NavLink to={'/'} className='refLink'>LOGIN</NavLink>
                         </li>
