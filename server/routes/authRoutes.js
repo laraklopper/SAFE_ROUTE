@@ -29,18 +29,6 @@ else if (!rawAlgorithm) {
     console.warn('[WARNING: userRoute.js] Missing jwt algorithm, using fallback algorithm.'); // Log a warning message in the console for debugging purposes
 }
 
-// Sign a JWT carrying the user's id and current admin status
-const signToken = (user) => jwt.sign(
-    {
-        id: user._id,// Set the user id in the token payload
-        isAdmin: user.admin === true,// Store the user's admin status in the token payload
-    },
-    secretKey,// Use the secret key to sign the token
-    {
-        expiresIn: expirationTime,// Set the token expiration time
-        algorithm: jwtAlgorithm// Set the JWT algorithm
-    }
-);
 router.post('/login', async (req, res) => {
     try {
         const {username, password} = req.body || {};

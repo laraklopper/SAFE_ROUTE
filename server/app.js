@@ -14,7 +14,7 @@ const mongoose = require('mongoose');
 const cors = require('cors');
 const helmet = require('helmet');
 const connectDB = require('./config/connect');
-
+const authRoutes = require('./routes/authRoutes')
 const port = process.env.PORT || 3001;
 
 const app = express();// Create an Express application
@@ -35,7 +35,7 @@ app.use(express.urlencoded({extended:true}))
 
 // =======ROUTES===========
 // Prefix all route modules with their base path.
-
+app.use('/auth', authRoutes);
 // ================== MONGOOSE CONFIG ==================
 // Disable strict populate to prevent errors
 // when populating paths that are conditionally defined
