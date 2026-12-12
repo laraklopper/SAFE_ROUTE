@@ -1,6 +1,8 @@
 import React from 'react'
 import '../styles/componentsCss/RegistrationForm.css'
 import Stack from 'react-bootstrap/Stack';
+// import { RequiredMark } from '../util/formUtil';
+import { Asterisk } from 'lucide-react';
 
 export default function RegistrationForm() {
   return (
@@ -21,7 +23,7 @@ export default function RegistrationForm() {
                 // name=''
                 // value={}
             />
-            
+            <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
         </div>
       </div>
       <div className="p-2">Second item</div>
