@@ -22,7 +22,6 @@ export default function Register(
           <Col md={10} id='regisFormCol2'>
             <div id='registrationPanal'>
               <RegistrationForm/>
-
             </div>
           </Col>
           <Col id='regisFormCol3'/>
