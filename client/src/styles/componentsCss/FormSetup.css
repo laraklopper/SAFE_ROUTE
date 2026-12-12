@@ -1,3 +1,12 @@
+#formHeading{
+    font-family: "Roboto Condensed", sans-serif;
+    font-weight: 700;
+    margin: 0px;
+    padding: 0px;
+    letter-spacing: 2px;
+    text-align: center;
+    text-transform: uppercase;
+}
 .input{
     border-radius: 5px;
     width: 200px;
@@ -5,4 +14,11 @@
     display: flex;
     justify-content: center;
     align-items: center;
+}
+
+.inputDiv{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
 }

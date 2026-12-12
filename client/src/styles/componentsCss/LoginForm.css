@@ -1,0 +1,87 @@
+#loginForm{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #A8AEB3;
+    width: 450px;
+    margin: 0px;
+    padding: 0px;
+}
+#loginInput{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #bfbfbf;
+    width: 400px;
+    gap: 10px;
+}
+#loginStack1{
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+#loginUsernameBlock1{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+
+}
+#loginUsernameBlock2{
+display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+}
+.loginLabel{
+  font-family: "Fira Mono", monospace;
+  font-weight: 700;
+}
+/* .loginErrorMsg{
+
+} */
+ #loginBtn,
+  #showLoginPswd{
+    font-family: "Fira Mono", monospace;
+    font-weight: 700;
+    margin: 0px;
+    gap: 10px;
+    padding: 10px;
+    width: 180px;
+    height: 40px;
+    color: #000;
+    border: solid #323A42 2px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+ }
+ #loginBtn:hover,
+ #showLoginPswd:hover{
+     color: #E8F0F6;
+    background-color: #323A42;
+ }
+ #showLoginPswd{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Fira Mono", monospace;
+    font-weight: 700;
+    margin: 0px;
+    font-size: 16px;
+    padding: 10px;
+    width: 40px;
+    height: 40px;
+    color: #000;
+    border: solid #323A42 2px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+ #showLoginPswd:active,
+  #showLoginPswd[aria-pressed = true]{
+    color: #E8F0F6;
+    background-color: #323A42;
+    text-decoration: underline;
+  }
