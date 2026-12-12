@@ -5,6 +5,12 @@
     margin: 0px;
     padding: 10px 5px;
 }
+.regisLabel{
+    font-family: "Fira Mono", monospace;
+  font-weight: 700;
+  text-decoration: underline;
+  color: #212529;
+}
 /* GROUP 1 */
 #regisGroup1{
     display: flex;
@@ -26,6 +32,17 @@
      font-family: "Roboto Condensed", sans-serif;
      font-weight: 700;
      letter-spacing: 2px;
+}
+#regisStack1{
+    display: flex;
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+}
+#regisUsenameBlock{
+    display: flex;
+    align-items: center;
+    width: 100%;
 }
 /* GROUP 2: ContactDetails */
 #regisGroup2{
