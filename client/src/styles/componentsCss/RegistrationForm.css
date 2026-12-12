@@ -115,6 +115,13 @@
      font-weight: 700;
      letter-spacing: 2px;
 }
+#regisAddBlock1,
+#regisAddBlock2{
+        display: flex;
+    align-items: baseline;
+    margin: 0px;
+    padding: 0px;
+}
 /* GROUP 4: PASSWORD */
 #regisGroup4{
     display: flex;
@@ -173,7 +180,6 @@
     padding: 0px;
     margin: 0px;
     gap: 0px;
-    border: #323A42 solid 2px;
     border-radius: 5px;
 }
 #showRegisPswdBtn{

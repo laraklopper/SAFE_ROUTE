@@ -61,6 +61,9 @@ export default function RegistrationForm(
                 name='username'
                 value={newUserData.username}
                 onChange={handleInputChange}
+                 // ARIA ATTRIBUTES:
+            // aria-label=''
+            aria-required='true'
             />
             <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
         </div>
@@ -68,6 +71,7 @@ export default function RegistrationForm(
       <div className="p-2" id='regisFullNameBlock'>
         <label className='regisLabel'>FULL NAME:</label>
          <div className='inputDiv'>
+         {/* FIRST NAME:  value={newUserData.fullName.firstName} */}
          <label className='regisLabel' htmlFor='regisFirstName' hidden>FIRST NAME:</label>
          <input
             className='input'
@@ -76,10 +80,14 @@ export default function RegistrationForm(
             value={newUserData.fullName.firstName}
             required
             autocomplete='given-name'
+             // ARIA ATTRIBUTES:
+            // aria-label=''
+            aria-required='true'
          />
           <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
         </div>
         <div className='inputDiv'>
+        {/* LAST NAME:  value={newUserData.fullName.lastName} */}
         <label className='regisLabel' htmlFor='regisLastName' hidden>LAST NAME:</label>
          <input
             className='input'
@@ -91,20 +99,27 @@ export default function RegistrationForm(
             value={newUserData.fullName.lastName}
             onChange={handleInputChange}
             // ARIA ATTRIBUTES:
+            // aria-label=''
+            aria-required='true'
          />
           <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
 
         </div>
       </div>
       <div className="p-2" id='regisDOBBlock'>
-        <label className='regisLabel'>DATE OF BIRTH:</label>
+      {/* DATE OF BIRTH: value={newUserData.dateOfBirth} */}
+        <label className='regisLabel' htmlFor='regisDOB'>DATE OF BIRTH:</label>
         <div className='inputDiv'>
         <input
             type='date'
             className='input'
-            // id=''
+            id='regisDOB'
             name='dateOfBirth'
             value={newUserData.dateOfBirth}
+            onChange={handleInputChange}
+             // ARIA ATTRIBUTES:
+            // aria-label=''
+            aria-required='true'
         />
          <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
         </div>
@@ -124,7 +139,7 @@ export default function RegistrationForm(
                         required
                         type='email'
                         autoComplete='email'
-                        placeholder=''
+                        placeholder='EMAIL'
                         name='contactDetails.email'
                         value={newUserData.contactDetails.email}
                         onChange={handleInputChange}
@@ -134,9 +149,10 @@ export default function RegistrationForm(
       </div>
       <div className="p-2" id='regisContactBlock2'>  
       <div className='inputDiv'>
-                <label className='regisLabel'>CONTACT NUMBER:</label>
+                <label className='regisLabel' htmlFor='regisContactNum'>CONTACT NUMBER:</label>
                 <input
                         className='input'
+                        id='regisContactNum'
                         required
                         placeholder='0821234567'
                         pattern='(\+27|0)[6-8][0-9]{8}'
@@ -144,7 +160,9 @@ export default function RegistrationForm(
                         name='contactDetails.contactNumber'
                          value={newUserData.contactDetails.contactNumber}
                         onChange={handleInputChange}
-                        // ARIA ATTRIBUTES:
+                        // ARIA ATTRIBUTES
+                // aria-label=''
+                aria-required='true'
                     />
                      <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
                 </div>
@@ -156,23 +174,26 @@ export default function RegistrationForm(
             <fieldset id='regisGroup3'>
             {/* STACK 3 */}
                  <Stack gap={3} id='regisStack3'>
-      <div className="p-2">
-        <label className='regisLabel'>CITY/TOWN:</label>
+      <div className="p-2" id='regisAddBlock1'>
+        <label className='regisLabel' htmlFor='regisCityInput'>CITY/TOWN:</label>
         <div className='inputDiv'>
             <input
                 className='input'
-                // id=''
+                id='regisCityInput'
                 required
                 // autoComplete=''
                 placeholder='CITY/TOWN'
                 name='address.city'
                 value={newUserData.address.city}
                 onChange={handleInputChange}
+                // ARIA ATTRIBUTES:
+                // aria-label=''
+                aria-required='true'
             />
             <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
         </div>
       </div>
-      <div className="p-2">
+      <div className="p-2" id='regisAddBlock2'>
         <label className='regisLabel'>PROVINCE:</label>
         <div className='inputDiv'>
             <select
@@ -181,6 +202,9 @@ export default function RegistrationForm(
             name='address.province'
             value={newUserData.address.province}
             onChange={handleInputChange}
+            // ARIA ATTRIBUTES:
+                // aria-label=''
+                aria-required='true'
             >
                 <option value={''}>SELECT</option>
                 {PROVINCES.map((prov)=> (
