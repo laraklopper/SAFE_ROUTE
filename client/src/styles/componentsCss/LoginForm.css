@@ -5,7 +5,8 @@
     background-color: #A8AEB3;
     width: 450px;
     margin: 0px;
-    padding: 0px;
+    padding: 10px;
+    gap: 10px;
 }
 #loginInput{
     display: flex;
@@ -14,6 +15,8 @@
     background-color: #bfbfbf;
     width: 400px;
     gap: 10px;
+    margin: 0px;
+    padding: 0px;
 }
 #loginStack1{
     display: flex;
@@ -30,7 +33,7 @@
     padding: 0px;
 
 }
-#loginUsernameBlock2{
+#loginUsernameError{
 display: flex;
     flex-direction: column;
     align-items: center;
@@ -41,11 +44,34 @@ display: flex;
   font-family: "Fira Mono", monospace;
   font-weight: 700;
 }
-/* .loginErrorMsg{
-
-} */
+.loginHelpMessage,
+.loginErrorMessage,
+.loginHelpMessage,
+#passwordHelpId{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    text-align: center;
+    font-family: "EB Garamond", serif;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+ #loginPswdBlock1,
+ #loginPasswordError,
+ #passwordHelpId{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+    text-align: center;
+ }
  #loginBtn,
   #showLoginPswd{
+    display: flex;
+    align-items: center;
+    justify-content: center;
     font-family: "Fira Mono", monospace;
     font-weight: 700;
     margin: 0px;

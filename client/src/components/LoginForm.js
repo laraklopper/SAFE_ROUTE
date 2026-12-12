@@ -3,7 +3,7 @@ import '../styles/componentsCss/FormSetup.css'
 import '../styles/componentsCss/LoginForm.css'
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
-import { Eye, EyeOff } from 'lucide-react';
+import { Eye, EyeOff, Bug } from 'lucide-react';
 export default function LoginForm(
     {
         userData,
@@ -80,12 +80,36 @@ export default function LoginForm(
             name='username'
             value={userData.username}
             onChange={handleInputChange}
+            onFocus={() => setUsernameMsg(true)}
+                            onBlur={() => {
+                                setUsernameMsg(false)
+                                setTouched((prev)=> ({...prev, username: true}))}}
+                            // ARIA ATTRIBUTES:
+                            aria-required="true"
+                            aria-label='Username'
+                            aria-describedby={[
+                                usernameMsg ? usernameHelpId : null,
+                                usernameEmpty ? usernameErrorId : null,
+                            ]
+                                .filter(Boolean)
+                                .join(' ')}
+                            inputMode="text"
         />
       </div>
-      {/* <div className="p-2"></div> */}
-      {/* <div className="p-2"></div> */}
+      {/* Username error message */}
+                    {showUsernameError && (
+                        <div className="p-2" id={usernameErrorId} aria-live='assertive'>
+                            <p className='loginErrorMessage'><Bug size={20} fontWeight={900} aria-hidden='true' focusable='false'/>Username is required</p>
+                        </div>
+                    )}
+       {/* Username help message */}
+                    {usernameMsg && (
+                        <div className="p-2" id={usernameHelpId} aria-live='polite'>
+                            <p className='loginHelpMessage'>Enter your username</p>
+                        </div>
+                    )}
     </Stack>
-      <Stack gap={3}>
+      <Stack gap={3} id='loginStack2'>
       <div className="p-2" id='loginPswdBlock1'>
         <label className='loginLabel'>PASSWORD:</label>
         <div className='inputDiv'>
@@ -95,6 +119,22 @@ export default function LoginForm(
                 name='password'
                 value={userData.password}
                 onChange={handleInputChange}
+                 onFocus={() => setPasswordMsg(true)}
+                            onBlur={() => {
+                                setPasswordMsg(false)
+                                setTouched((prev) => ({...prev, password: true}))
+                            }}
+                            // ARIA ATTRIBUTES:
+                            aria-label='password'
+                            aria-required="true"
+                            aria-invalid={passwordEmpty ? 'true' : 'false'}
+                            aria-describedby={[
+                                passwordMsg ? passwordHelpId : null,
+                                passwordEmpty ? passwordErrorId : null,
+                            ]
+                                .filter(Boolean)
+                                .join(' ')}
+                            inputMode="text"
             />
             <Button 
             variant='warning'
@@ -105,23 +145,36 @@ export default function LoginForm(
             >
                 {showPswd ? (
                     <>
-                        <EyeOff size={32}/>
+                        <EyeOff size={20} fontWeight={900} aria-hidden='true' focusable='false'/>
                     </>
                 ): (
-                    <Eye size={32}/>
+                    <Eye size={20} fontWeight={900} aria-hidden='true' focusable='false'/>
                 )}
             </Button>
-
         </div>
       </div>
-      <div className="p-2" id='loginPswdBlock2'>Second item</div>
-      <div className="p-2" id='loginPswdBlock3'>Third item</div>
+      {/* password error message */}
+        {showPasswordError && (
+            <div id={passwordErrorId} aria-live='assertive'>
+                <p className='loginErrorMessage'>
+                    <Bug size={20} fontWeight={900} aria-hidden='true' focusable='false'/>Password is required</p>
+            </div>
+        )}
+        {/* password help message */}
+        {passwordMsg && (
+            <div className="p-2" id={passwordHelpId} aria-live='polite' style={{textAlign: 'center'}}>
+                <p className='loginHelpMessage'>We will never share your password</p>
+            </div>
+        )}
     </Stack>
        </div>
        <div>
         <Button 
         variant='light'
-        id='loginBtn'>
+        id='loginBtn'
+        disabled={loading}
+        type='submit'
+        >
             {loading ? '...submitting' : 'login'}
         </Button>
        </div>
