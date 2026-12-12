@@ -4,5 +4,33 @@
     align-items: center;
     margin: 0px;
     padding: 0px;
-    background-color: #28A828;
+    background-color: #1E7B1E;
+    width: 100%;
+    gap: 10px;
+}
+#loginRow1,
+#loginRow2,
+#loginRow3{
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+}
+#loginCol1,
+#loginCol3{
+    margin: 0px;
+    padding: 0px;
+}
+#loginCol2{
+    display: flex;
+    justify-content: center;
+    margin: 0px;
+    padding: 0px;
+}
+#loginPanal{
+  background-color: #9E9E9E;
+  margin:0px;
+  padding:0px;
+}
+#loginForm{
+    width: 500px;
 }

@@ -6,16 +6,20 @@ padding: 0px 0px 0px 0px;
   height: 100%;
   background-size: cover;
   background-position: center;
-  background-color: #1E7B1E;
-  border:#1E7B1E;
+  background-repeat: no-repeat;
+  background-color: #007a4d;
+  border:#007a4d;
+  margin: 0px;
+  padding: 0px;
+  height: 100%;
 }
 #root {
    background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   overflow: visible;
-  background-color: #1E7B1E;
-  border: #1E7B1E;
+  background-color: #007a4d;
+  border: #007a4d;
   margin: 0px 0px;
   padding: 0px;
   display: flex;
@@ -29,8 +33,8 @@ padding: 0px 0px 0px 0px;
   width: 100%;
   margin: 0px;
   padding: 0px 10px;
-  background-color: #1E7B1E;
-  border: #1E7B1E;
+  background-color: #007a4d;
+  border: #007a4d;
 }
 /* ERRORS */
 #globalErrorBlock{

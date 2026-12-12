@@ -1,6 +1,7 @@
 import React, { useCallback, useState } from 'react'
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
+import '../styles/pagesCss/LoggedOut.css';
 import '../styles/pagesCss/PageSetup.css'
 import Header from '../components/Header'
 import LoginForm from '../components/LoginForm';
@@ -63,8 +64,8 @@ export default function Login({
             <Col/>
           </Row>
            <Row id='loginRow2'>
-        <Col/>
-        <Col xs={5}>
+        <Col id='loginCol1'/>
+        <Col xs={5} id='loginCol2'>
           <div id='loginPanal'>
             <LoginForm
               setUserData={setUserData}
@@ -75,7 +76,7 @@ export default function Login({
 
           </div>
         </Col>
-        <Col></Col>
+        <Col id='loginCol3'/>
       </Row>
       <Row id='loginRow3'>
         <Col/>
