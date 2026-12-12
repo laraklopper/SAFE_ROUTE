@@ -1,10 +1,42 @@
-import React from 'react'
+import React, { useState } from 'react'
 import '../styles/componentsCss/RegistrationForm.css'
+import '../styles/componentsCss/FormSetup.css'
 import Stack from 'react-bootstrap/Stack';
+import Button from 'react-bootstrap/Button';
 // import { RequiredMark } from '../util/formUtil';
-import { Asterisk } from 'lucide-react';
+import { Asterisk, Eye, EyeOff, RotateCcw } from 'lucide-react';
+import { PROVINCES } from '../util/formUtil';
 
-export default function RegistrationForm() {
+export default function RegistrationForm(
+    {
+        newUserData,
+        setNewUserData
+    }
+) {
+    const [showPswd, setShowPswd] = useState(false)
+    const [pswdMsg, setPswdMsg] = useState(false)
+      const handleInputChange = (event) => {
+    const { name, type, checked } = event.target;// Get the input name from the changed field
+    const value = type === 'checkbox' ? checked : event.target.value;// Checkboxes store true/false
+    if (name.includes('.')) {// Check if the input name represents a nested object field
+      const [parent, field] = name.split('.');// Split the field name into parent and child keys
+      setNewUserData((prevState) => ({// Update nested state without removing existing nested values
+        ...prevState,
+        [parent]: {// Update the parent object, such as fullName or address
+          ...prevState[parent],
+          [field]: value// Update only the specific nested field
+        }
+      }))
+    } else {
+      // Update normal top-level fields
+      setNewUserData((prev) => ({  // Example: username, dateOfBirth, password
+        ...prev,
+        [name]: value
+      }))
+    }
+  };
+
+
   return (
     <form id='registrationForm'>
         <div id='formHeadingBlock'>
@@ -12,24 +44,259 @@ export default function RegistrationForm() {
         </div>
         {/* ====INPUT======== */}
         <div id='registrationInput'>
+        {/* GROUP 1L */}
             <fieldset id='regisGroup1'>
                 <legend>Basic user details</legend>
+                {/* STACK 1 */}
                 <Stack gap={3} id='regisStack1'>
       <div className="p-2" id='regisUsenameBlock'>
         <label className='regisLabel'>USERNAME:</label>
         <div className='inputDiv'>
             <input
                 className='input'
-                // name=''
-                // value={}
+                // id=''
+                required
+                placeholder='USERNAME'
+                autoComplete='username'
+                name='username'
+                value={newUserData.username}
+                onChange={handleInputChange}
             />
             <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
         </div>
       </div>
-      <div className="p-2">Second item</div>
-      <div className="p-2">Third item</div>
+      <div className="p-2" id='regisFullNameBlock'>
+        <label className='regisLabel'>FULL NAME:</label>
+         <div className='inputDiv'>
+         <label className='regisLabel' htmlFor='regisFirstName' hidden>FIRST NAME:</label>
+         <input
+            className='input'
+            placeholder='FIRST NAME'
+            name='fullName.firstName'
+            value={newUserData.fullName.firstName}
+            required
+            autocomplete='given-name'
+         />
+          <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
+        </div>
+        <div className='inputDiv'>
+        <label className='regisLabel' htmlFor='regisLastName' hidden>LAST NAME:</label>
+         <input
+            className='input'
+            required
+            id='regisLastName'
+            placeholder='LAST NAME'
+            autoComplete='family-name'
+            name='fullName.lastName'
+            value={newUserData.fullName.lastName}
+            onChange={handleInputChange}
+            // ARIA ATTRIBUTES:
+         />
+          <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
+
+        </div>
+      </div>
+      <div className="p-2" id='regisDOBBlock'>
+        <label className='regisLabel'>DATE OF BIRTH:</label>
+        <div className='inputDiv'>
+        <input
+            type='date'
+            className='input'
+            // id=''
+            name='dateOfBirth'
+            value={newUserData.dateOfBirth}
+        />
+         <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
+        </div>
+      </div>
     </Stack>
             </fieldset>
+            {/* GROUP 2*/}
+            <fieldset id='regisGroup2'>
+                <legend>CONTACT DETAIL</legend>
+                {/* STACK 2 */}
+                 <Stack gap={3} id='regisStack2'>
+      <div className="p-2" id='regisContactBlock1'>
+         <div className='inputDiv'>
+                    <label className='regisLabel'>EMAIL:</label>
+                    <input
+                        className='input'
+                        required
+                        type='email'
+                        autoComplete='email'
+                        placeholder=''
+                        name='contactDetails.email'
+                        value={newUserData.contactDetails.email}
+                        onChange={handleInputChange}
+                    />
+                    <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
+                </div>
+      </div>
+      <div className="p-2" id='regisContactBlock2'>  
+      <div className='inputDiv'>
+                <label className='regisLabel'>CONTACT NUMBER:</label>
+                <input
+                        className='input'
+                        required
+                        placeholder='0821234567'
+                        pattern='(\+27|0)[6-8][0-9]{8}'
+                  title='South African mobile number, e.g. 0821234567 or +27821234567'
+                        name='contactDetails.contactNumber'
+                         value={newUserData.contactDetails.contactNumber}
+                        onChange={handleInputChange}
+                        // ARIA ATTRIBUTES:
+                    />
+                     <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
+                </div>
+                </div>
+      <div className="p-2"></div>
+    </Stack>              
+            </fieldset>
+            {/* GROUP 3 */}
+            <fieldset id='regisGroup3'>
+            {/* STACK 3 */}
+                 <Stack gap={3} id='regisStack3'>
+      <div className="p-2">
+        <label className='regisLabel'>CITY/TOWN:</label>
+        <div className='inputDiv'>
+            <input
+                className='input'
+                // id=''
+                required
+                // autoComplete=''
+                placeholder='CITY/TOWN'
+                name='address.city'
+                value={newUserData.address.city}
+                onChange={handleInputChange}
+            />
+            <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
+        </div>
+      </div>
+      <div className="p-2">
+        <label className='regisLabel'>PROVINCE:</label>
+        <div className='inputDiv'>
+            <select
+            className='input'
+            required
+            name='address.province'
+            value={newUserData.address.province}
+            onChange={handleInputChange}
+            >
+                <option value={''}>SELECT</option>
+                {PROVINCES.map((prov)=> (
+                    <option key={prov} value={prov}>{prov}</option>
+                ))}
+            </select>
+            <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
+        </div>
+      </div>
+    </Stack>
+            </fieldset>
+            {/* GROUP 4 */}
+            <fieldset id='regisGroup4'>
+            {/* STACK 4 */}
+                <Stack gap={3} direction="horizontal" id='regisStack4'>
+      <div className="p-2" id='regisPasswordBlock'>
+        <div className='inputDiv'>
+         <label className='regisLabel' htmlFor='regisPassword'>PASSWORD:</label>
+            <input
+                className='input'
+                type={showPswd ? 'text' : 'password'}
+                id='regisPassword'
+                  required
+                  minLength={8}
+                  autoComplete='new-password'
+                placeholder='PASSWORD'
+                name='password'
+                value={newUserData.password}
+                onChange={handleInputChange}
+                onFocus={() => setPswdMsg(true)}
+                onBlur={() => setPswdMsg(false)}
+                // aria-label=''
+            />
+            <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
+            <Button 
+            variant='warning'
+                id='showRegisPswdBtn'
+                type='button'
+                onClick={() => setShowPswd((prev) => !prev)}
+                size='sm'
+                // ARIA ATTRIBUTES:
+                aria-label={showPswd ? 'Hide password' : 'Show password'}
+                aria-pressed={showPswd}
+                aria-expanded={showPswd}
+                aria-controls=''
+            >
+                {showPswd ? <EyeOff aria-hidden='true' /> : <Eye aria-hidden='true' />}
+            </Button>
+        </div>
+        <p className='inputMsg'>PASSWORD MUST BE AT LEAST 8 CHARACTERS LONG AND <br/>CONTAIN AT LEAST ONE SPECIAL CHARACTER.</p>
+      </div>
+<div className="p-2 "></div>
+    
+      {pswdMsg && (
+  <div className="p-2 ms-auto">
+      <p className='inputMsg'>WE WILL NEVER SHARE YOUR PASSWORD</p>
+      </div>
+      )}
+      
+    </Stack>
+            </fieldset>
+            {/* GROUP 5 */}
+            <div id='regisGroup5'>
+            {/* STACK 5 */}
+<Stack direction="horizontal" gap={3} id='regisStack5'>
+      <div className="p-2" id='regisCheckbox'>
+         <p className='regisLabel'><u>I CONSENT TO ALL USERS KNOWING MY DETAILS:</u></p>
+         <div id='checkBoxDiv'>
+            <input
+                type='checkbox'
+                id='regisAdminConsent'
+                required
+                aria-required='true'
+                name='adminDataConsent'
+                checked={newUserData.adminDataConsent}
+                onChange={handleInputChange}
+            />
+            <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
+         </div>
+      </div>
+      <div className="p-2 ms-auto"/>
+      <div className="p-2"/>
+    </Stack>
+            </div>
+        </div>
+        {/* =======END OF INPUT============ */}
+        {/* GROUP 6 */}
+        <div id='regisGroup6'>
+            <Stack direction="horizontal" gap={3} id='regisStack6'>
+      <div className="p-2">
+            <p className='infoMsg'>
+             <Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /> <small>Indicates required information</small>
+            </p>
+          </div>
+      <div className="p-2 ms-auto">
+        <Button
+        variant='light'
+        id='regisBtn'
+        type='submit'
+        >
+            REGISTER
+        </Button>
+      </div>
+      <div className="vr" />
+      <div className="p-2">
+        <Button
+        variant='danger'
+        id='clearFormBtn'
+        type='button'
+        // onClick={}
+        >
+        <RotateCcw/> CLEAR FORM
+
+        </Button>
+      </div>
+    </Stack>
         </div>
     </form>
   )

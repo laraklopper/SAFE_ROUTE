@@ -1,6 +1,7 @@
 #registrationForm{
     display: flex;
     flex-direction: column;
+    align-items: center;
     width: 100%;
     margin: 0px;
     padding: 10px 5px;
@@ -10,6 +11,16 @@
   font-weight: 700;
   text-decoration: underline;
   color: #212529;
+}
+#registrationInput{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 90%;
+    margin: 0px;
+    padding: 10px;
+    background-color: #bfbfbf;
+    gap: 10px;
 }
 /* GROUP 1 */
 #regisGroup1{
@@ -39,10 +50,15 @@
     padding: 0px;
     width: 100%;
 }
-#regisUsenameBlock{
+#regisUsenameBlock,
+#regisFullNameBlock,
+#regisDOBBlock{
     display: flex;
     align-items: center;
+    gap: 10px;
     width: 100%;
+    margin: 0px;
+    padding: 0px;
 }
 /* GROUP 2: ContactDetails */
 #regisGroup2{
@@ -65,6 +81,17 @@
      font-family: "Roboto Condensed", sans-serif;
      font-weight: 700;
      letter-spacing: 2px;
+}
+#regisStack2{
+    display: flex;
+    align-items: flex-start;
+}
+#regisContactBlock1,
+#regisContactBlock2{
+    display: flex;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
 }
 /* GROUP 3: ADDRESS */
 #regisGroup3{
@@ -110,8 +137,12 @@
      font-weight: 700;
      letter-spacing: 2px;
 }
-/* =====END OF INPUT=========== */
-/* GROUP 6: */
+#regisPasswordBlock{
+   display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    flex-direction: column;
+}
 #regisGroup5{
     display: flex;
     flex-direction: column;
@@ -121,4 +152,70 @@
     gap: 0px;
     border: #323A42 solid 2px;
     border-radius: 5px;
+}
+#regisCheckbox{
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+#checkBoxDiv{
+    display: flex;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+}
+/* =====END OF INPUT=========== */
+/* GROUP 6: */
+#regisGroup6{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 0px;
+    margin: 0px;
+    gap: 0px;
+    border: #323A42 solid 2px;
+    border-radius: 5px;
+}
+#showRegisPswdBtn{
+     display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    font-family: "Fira Mono", monospace;
+  font-weight: 700;
+    text-transform: uppercase;
+    color: #000;
+    margin: 0px;
+    gap: 5px;
+    letter-spacing: 2px;
+    padding: 0px;
+    border: solid 2px #323A42;
+}
+#regisBtn{
+      display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 180px;
+    height: 40px;
+    font-family: "Fira Mono", monospace;
+  font-weight: 700;
+    text-transform: uppercase;
+    color: #000;
+    margin: 0px;
+    gap: 5px;
+    letter-spacing: 2px;
+    padding: 0px;
+    border: solid 2px #323A42;
+}
+#showRegisPswdBtn:hover,
+#regisBtn:hover{
+    color: #E8F0F6;
+    background:#323A42;
+}
+#showRegisPswdBtn:active,
+#showRegisPswdBtn[aria-pressed = true]{
+    color: #E8F0F6;
+    background:#323A42;
+    text-decoration: underline;
 }

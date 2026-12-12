@@ -12,7 +12,7 @@ export default function Register(
     currentUser
   }) {
     const [newUserData, setNewUserData] = useState(EMPTY_USER)
-    
+
   return (
     <div id='pageContainer'>
       <Header currentUser={currentUser} loggedIn={loggedIn}/>
@@ -24,7 +24,10 @@ export default function Register(
           <Col id='regisFormCol1'/>
           <Col md={10} id='regisFormCol2'>
             <div id='registrationPanal'>
-              <RegistrationForm/>
+              <RegistrationForm
+                newUserData={newUserData}
+                setNewUserData={setNewUserData}
+              />
             </div>
           </Col>
           <Col id='regisFormCol3'/>

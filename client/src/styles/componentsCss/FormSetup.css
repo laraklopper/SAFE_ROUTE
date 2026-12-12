@@ -14,11 +14,43 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    text-align: center;
 }
-
+.input:focus-visible{
+    outline: none;
+    box-shadow: 0 0 0 3px #323a4266;
+}
 .inputDiv{
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 5px;
+}
+/* TEXT */
+.inputMsg{
+    margin: 0px;
+    padding: 0px;
+      font-family: "EB Garamond", serif;
+      letter-spacing: 1px;
+      font-weight: 600;
+}
+#clearFormBtn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 180px;
+    height: 40px;
+    font-family: "Fira Mono", monospace;
+  font-weight: 700;
+    text-transform: uppercase;
+    color: #000;
+    margin: 0px;
+    gap: 5px;
+    letter-spacing: 2px;
+    padding: 0px;
+    border: solid 2px #323A42;
+}
+#clearFormBtn:hover{
+    color: #E8F0F6;
+    background:#323A42;
 }
