@@ -31,3 +31,36 @@
   margin:0px;
   padding:0px;
 }
+#regisSection{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+    background-color: #1E7B1E;
+    width: 100%;
+    gap: 10px;
+}
+#regisRow1,
+#regisRow2,
+#regisRow3{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+#regisFormCol1,
+#regisFormCol3{
+    margin: 0px;
+    padding: 0px;
+}
+#regisFormCol2{
+    display: flex;
+    flex-direction: column;
+    margin: 0px;
+    padding: 0px;
+}
+#registrationPanal{
+    background-color: #9E9E9E;
+  margin:0px;
+  padding:10px;
+}

@@ -4,7 +4,7 @@ import '../styles/pagesCss/PageSetup.css'
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Header from '../components/Header'
-
+import RegistrationForm from '../components/RegistrationForm';
 export default function Register(
   {
     loggedIn,
@@ -14,19 +14,20 @@ export default function Register(
     <div id='pageContainer'>
       <Header currentUser={currentUser} loggedIn={loggedIn}/>
       <section id='regisSection'>
-        <Row>
+        <Row id='regisRow1'>
           <Col/>
         </Row>
-        <Row>
-          <Col/>
-          <Col md={10} xs={12}>
+        <Row id='regisRow2'>
+          <Col id='regisFormCol1'/>
+          <Col md={10} id='regisFormCol2'>
             <div id='registrationPanal'>
+              <RegistrationForm/>
 
             </div>
           </Col>
-          <Col/>
+          <Col id='regisFormCol3'/>
         </Row>
-        <Row>
+        <Row id='regisRow3'>
           <Col/>
         </Row>
 

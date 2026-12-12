@@ -1,8 +1,9 @@
 import React from 'react'
-import '../components'
+import '../styles/componentsCss/RegistrationForm.css'
+import '../'
 export default function RegistrationForm() {
   return (
-    <form>
+    <form id='registrationForm'>
         <div id='formHeadingBlock'>
             <h3 id='formHeading'>SIGN UP</h3>
         </div>
