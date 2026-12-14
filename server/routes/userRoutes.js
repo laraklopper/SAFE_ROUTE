@@ -41,7 +41,9 @@ router.get('/fetchUsers' , checkJwtToken, async (req, res) => {
         console.log(`[SUCCESS: userRoutes.js, GET /fetchUsers] Returned ${list.length} users`);
         return res.status(200).json({ success: true, users: list }); 
     } catch (error) {
-        
+        console.error('[ERROR: userRoutes.js, GET /] Error fetching users:', error.message);// Log an error message in the console for debugging purposes
+        return res.status(500).json({ message: 'Internal Server Error', error: error.message });// Return a 500 (Internal Server Error) status code with a message
     }
 })
+
 module.exports = router
