@@ -2,7 +2,7 @@ import { Asterisk } from "lucide-react"
 
 export const ADMIN_MIN_AGE = 21
 export const USER_MIN_AGE = 16
-export const ADMIN_STATUS = ['YES', 'NO']
+export const ROLE_STATUS = ['COMMUTER', 'MODERATOR', 'ADMIN']
 
 export const PROVINCES = ['Eastern Cape', 'Free State', 'Gauteng', 'KwaZulu-Natal', 'Limpopo', 'Mpumalanga', 'Northern Cape', 'North West', 'Western Cape']
 
