@@ -14,26 +14,33 @@ export default function Footer(
     <footer id='footer'>
         {loggedIn ? (
             <div className='footerDiv'>
-                <Row>
-                    <Col></Col>
-                </Row>
-                <Row>
-                    <Col>
-                        <Stack direction="horizontal" gap={3}>
-      <div className="p-2"/>
-      <div className="p-2 ms-auto"/>
-      <div className="p-2">
-        <Button
-        variant='warning'
-        onClick={logout}
-        id='logoutBtn'
-        >
-            LOGOUT
-        </Button>
-      </div>
-    </Stack>
+                <Row id='footerRow1'>
+                    <Col id='logoutCol'>
+                        <Stack direction="horizontal" gap={3} id='logoutStack'>
+                            <div className="p-2"/>
+                            <div className="p-2 ms-auto"/>
+                            <div className="p-2">
+                                <Button
+                                variant='warning'
+                                onClick={logout}
+                                id='logoutBtn'
+                                >
+                                    LOGOUT
+                                </Button>
+                            </div>
+                        </Stack>
                     </Col>
                 </Row>
+                   <Row id='footerRow2'>
+                
+        <Col/>
+        <Col xs={5}>
+        <span className='copyRightSpan'>
+            <h6 className='copyRightText'>© 2026 Route Guidence App. <br/> All rights reserved.</h6>
+        </span>
+        </Col>
+        <Col/>
+      </Row>
                 <Row>
         <Col/>
         <Col xs={5}>
@@ -47,23 +54,21 @@ export default function Footer(
             </div>
         ):(
             <div className='footerDiv'>
-                <Row>
-                    <Col></Col>
+                <Row id='pageFooterRow1'>
+                    <Col/>
                 </Row>
-                 <Row>
+                 <Row id='footerRow2'>
                 
-        <Col/>
-        <Col xs={5}>
-        <span>
+        <Col id='copyRightCol1'/>
+        <Col xs={5} id='copyRightCol2'>
+        <span className='copyRightSpan'>
             <h6 className='copyRightText'>© 2026 Route Guidence App. <br/> All rights reserved.</h6>
         </span>
         </Col>
-        <Col/>
-      </Row>
-                <Row>
-                    <Col>
-                        
-                    </Col>
+        <Col id='copyRightCol3'/>
+                </Row>
+                <Row id='pageFooterRow3'>
+                    <Col/>
                 </Row>
             </div>
         )}

@@ -1,0 +1,58 @@
+/* Footer.css
+Footer.js*/
+/* FOOTER loggedIn=true */
+#footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+        background-color: #787878;
+    width: 100%;
+    margin: 10px 0px 0px 0px;
+    padding: 0px;
+}
+.footerDiv{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+.copyRightSpan{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 0px;
+    padding: 10px 0px;
+}
+.copyRightText{
+      font-family: "Roboto Condensed", sans-serif;
+font-weight: 700;
+    letter-spacing: 2px;
+    text-align: center;
+    text-transform: uppercase;
+}
+#footerRow1,
+#footerRow2,
+#pageFooterRow3,
+#footerRow3{
+    padding: 0px;
+    margin: 0px;
+    width: 100%;
+}
+#pageFooterRow1{
+    height: 40px;
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+#copyRightCol1,
+#copyRightCol3{
+    margin: 0px;
+    padding: 0px;
+}
+#copyRightCol2{
+    display: flex;
+    margin: 0px;
+    padding: 0px;
+}
