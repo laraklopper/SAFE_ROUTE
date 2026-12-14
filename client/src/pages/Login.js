@@ -6,6 +6,7 @@ import '../styles/pagesCss/PageSetup.css'
 import Header from '../components/Header'
 import LoginForm from '../components/LoginForm';
 import { useNavigate } from 'react-router-dom';
+import Footer from '../components/Footer';
 export default function Login({
   loggedIn,
   currentUser,
@@ -13,6 +14,7 @@ export default function Login({
   setLoggedIn,
   userData, 
   setUserData,
+  logout,
   setError
 }) {
   const [loading, setLoading] = useState(false)
@@ -82,6 +84,7 @@ export default function Login({
         <Col/>
       </Row>
         </section>
+        <Footer logout={logout}/>
 
     </div>
   )

@@ -48,7 +48,11 @@ export default function App() {
           {loggedIn ? (
             <>
               <Route exact path='/' element={
-                <Home/>
+                <Home
+                  loggedIn={loggedIn}
+                  currentUser={currentUser}
+                  logout={logout}
+                />
               }/>
             </>
           ):(
