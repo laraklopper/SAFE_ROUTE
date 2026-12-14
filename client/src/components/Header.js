@@ -2,7 +2,7 @@ import React from 'react'
 import '../styles/componentsCss/Header.css'
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
-// import Stack from 'react-bootstrap/Stack';
+import Stack from 'react-bootstrap/Stack';
 import { NavLink } from 'react-router-dom';
 
 export default function Header(
@@ -33,24 +33,50 @@ export default function Header(
                  <Row id='headerRow3'>
                  <Col id='navCol1'/>
                     <Col xs={12} md={10} id='navCol2'>
-         
+           
+   
                         <nav className='navigation'>
+                        
+      
                             <ul id='navbar'>
+                            <Stack gap={3}>
                             {currentUser && (
-                                <div id='navBlock'>
+                                
+                                <div className="p-2" id='navBlock'>
                                       <li className='linkItem'>
                                     <NavLink to={'/'} className='refLink'>HOME</NavLink>
                                 </li>
                                 <li className='linkItem'>
-                                    <NavLink to={'/about'} className='refLink'>ABOUT</NavLink>
+                                    <NavLink to={'/notify'} className='refLink'>NOTIFICATIONS</NavLink>
+                                </li>
+                                <li>
+                                    <NavLink to={'/routeCheck'} className='refLink'>ROUTE CHECK</NavLink>
                                 </li>
                                 <li className='linkItem'>
                                     <NavLink to={'/portfolio'} className='refLink'>PORTFOLIO</NavLink>
                                 </li>
                                 </div>
-
                             )}
+                            {/* ROUTE IF USER IS ADMIN OR MODERATOR */}
+                            {/* {currentUser.admin .moderator && (
+                                <div className="p-2">
+                                    <li className='linkItem'>
+                                        <NavLink to={'/manageReports'} className='refLink'>MANAGE REPORTS</NavLink>
+                                    </li>
+                                </div>
+                            ) */}
+
+                            {currentUser.admin && (
+                                <div className="p-2">
+                                  <li className='linkItem'>
+                                        <NavLink to={'/manageUsers'} className='refLink'>USERS</NavLink>
+                                    </li>
+
+                                </div>
+                            )}
+                            </Stack>
                             </ul>
+                             
                         </nav>
                     </Col>
                     <Col id='navCol3'/>
