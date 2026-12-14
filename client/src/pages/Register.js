@@ -35,7 +35,7 @@ export default function Register(
         return
       }
 
-      // Only send the fields the server accepts (role/reputation are set by the server)
+      // Only send the fields the server accepts (role is always 'commuter' and reputation 0, set by the server)
       const { username, fullName, contactDetails, dateOfBirth, address, password, adminDataConsent } = newUserData
       const payload = {
         username: username.trim(),

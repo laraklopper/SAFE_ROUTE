@@ -7,10 +7,9 @@ const router = express.Router();
 const jwt = require('jsonwebtoken');// Import the JSON Web Token (JWT) library
 const bcrypt = require('bcrypt');// Import bcrypt to compare hashed passwords
 const User = require('../models/userSchema');
-const { ADMIN_MIN_AGE, ADMIN_MIN_ACCOUNT_AGE_MS } = require('../util/userUtil');
+const { ADMIN_MIN_AGE, ADMIN_MIN_ACCOUNT_AGE_MS, ROLE_REOFFER_MS } = require('../util/userUtil');
 
-const ROLES = ['commuter', 'moderator', 'admin'];// Roles a user may register as
-const ELEVATED_ROLES = ['moderator', 'admin'];// Roles with age and account-age restrictions
+const ELEVATED_ROLES = ['moderator', 'admin'];// Roles offered to eligible commuters
 const {
     registrationRateLimiter,
     loginRateLimiter,
@@ -61,7 +60,8 @@ const toPublicUser = (user) => ({
     address: user.address,
     dateOfBirth: user.dateOfBirth,
     role: user.role,
-    roleSelected: Boolean(user.roleSelected),
+    roleOfferStatus: user.roleOfferStatus || 'pending',
+    roleOfferAvailable: isRoleOfferAvailable(user),// Show the moderator/admin offer notification
     reputation: user.reputation,
     createdAt: user.createdAt,
 });
@@ -76,6 +76,32 @@ const calculateAge = (dob) => {
     if (m < 0 || (m === 0 && today.getDate() < date.getDate())) age--;
     return age;
 };
+
+/* Reason the user cannot receive the moderator/admin offer right now,
+or null if the offer is available. Used by /setRole, /decline and toPublicUser */
+const roleOfferBlockReason = (user) => {
+    if (user.role !== 'commuter') return 'You already have an elevated role';
+    const age = calculateAge(user.dateOfBirth);
+    if (age === null || age < ADMIN_MIN_AGE) return `You must be at least ${ADMIN_MIN_AGE} years old to become a moderator or admin`;
+    const createdAt = user.createdAt ? new Date(user.createdAt).getTime() : NaN;
+    if (Number.isNaN(createdAt) || Date.now() - createdAt < ADMIN_MIN_ACCOUNT_AGE_MS) {
+        return 'Your account is too new to become a moderator or admin. Please try again later';
+    }
+    const status = user.roleOfferStatus || 'pending';
+    if (status === 'declined' || status === 'cleared') {
+        const respondedAt = user.roleOfferRespondedAt ? new Date(user.roleOfferRespondedAt).getTime() : 0;
+        if (Date.now() - respondedAt < ROLE_REOFFER_MS) return 'The moderator/admin offer is not available yet';
+    }
+    return null;
+};
+const isRoleOfferAvailable = (user) => roleOfferBlockReason(user) === null;
+
+// Send a fresh token (role in the payload matches the database) and the public user
+const sendUserWithToken = (res, user, message) => res.status(200).json({
+    message,
+    token: signToken(user),
+    user: toPublicUser(user),
+});
 
 /*=============================
 LOGIN
@@ -173,7 +199,9 @@ router.post('/register', registrationRateLimiter, checkPassword, async (req, res
             dateOfBirth,
             address: { city, province },
             adminDataConsent,
-            // role and reputation are never taken from the request; the schema defaults apply
+            // Every new user starts as a commuter; role is never taken from the request
+            role: 'commuter',
+            roleOfferStatus: 'pending',
         };
         return next();// Continue to password hashing + save
     } catch (error) {
@@ -237,20 +265,19 @@ router.get('/me', checkJwtToken, async (req, res) => {
 })
 
 /*=============================
-SET USER ROLE
-PATCH /auth/setUserRole  body: { role: 'commuter' | 'moderator' | 'admin' }
-- A user may only choose their role once
-- Moderators and admins must be at least ADMIN_MIN_AGE years old
-  and have had their account for at least ADMIN_MIN_ACCOUNT_AGE_MS
+ACCEPT THE MODERATOR/ADMIN OFFER
+PATCH /auth/setRole  body: { role: 'moderator' | 'admin' }
+- Only commuters with an available offer (age, account age, not
+  declined/cleared within ROLE_REOFFER_MS) can upgrade
 =============================*/
-router.patch('/setUserRole', checkJwtToken, async (req, res) => {
+router.patch('/setRole', checkJwtToken, async (req, res) => {
     try {
         const { role } = req.body || {};
         const cleanRole = typeof role === 'string' ? role.trim().toLowerCase() : '';
 
-        if (!ROLES.includes(cleanRole)) {
-            console.error('[ERROR: authRoutes.js, /setUserRole] Invalid role:', role);
-            return res.status(400).json({ message: 'Please select a valid role' });
+        if (!ELEVATED_ROLES.includes(cleanRole)) {
+            console.error('[ERROR: authRoutes.js, /setRole] Invalid role:', role);
+            return res.status(400).json({ message: 'Please select moderator or admin' });
         }
 
         const user = await User.findById(req.user.id).exec();
@@ -258,44 +285,94 @@ router.patch('/setUserRole', checkJwtToken, async (req, res) => {
             return res.status(404).json({ message: 'User not found' });
         }
 
-        if (user.roleSelected) {
-            console.error('[ERROR: authRoutes.js, /setUserRole] Role already selected:', user._id);
-            return res.status(409).json({ message: 'Your role has already been selected and cannot be changed' });
-        }
-
-        if (ELEVATED_ROLES.includes(cleanRole)) {
-            const age = calculateAge(user.dateOfBirth);
-            if (age === null || age < ADMIN_MIN_AGE) {
-                return res.status(403).json({ message: `You must be at least ${ADMIN_MIN_AGE} years old to register as a ${cleanRole}` });
-            }
-            const accountAgeMs = Date.now() - new Date(user.createdAt).getTime();
-            if (!user.createdAt || accountAgeMs < ADMIN_MIN_ACCOUNT_AGE_MS) {
-                return res.status(403).json({ message: `Your account is too new to register as a ${cleanRole}. Please try again later` });
-            }
+        const blockReason = roleOfferBlockReason(user);
+        if (blockReason) {
+            console.error('[ERROR: authRoutes.js, /setRole] Offer unavailable:', user._id, blockReason);
+            return res.status(403).json({ message: blockReason });
         }
 
         /* Conditional update so two simultaneous requests cannot both
-        set a role (only the first one matches roleSelected != true)*/
+        upgrade the user (only the first one still matches role: 'commuter')*/
         const updatedUser = await User.findOneAndUpdate(
-            { _id: user._id, roleSelected: { $ne: true } },
-            { $set: { role: cleanRole, roleSelected: true } },
+            { _id: user._id, role: 'commuter' },
+            { $set: { role: cleanRole, roleOfferStatus: 'accepted', roleOfferRespondedAt: new Date() } },
             { new: true, runValidators: true }
         ).exec();
 
         if (!updatedUser) {
-            return res.status(409).json({ message: 'Your role has already been selected and cannot be changed' });
+            return res.status(409).json({ message: 'Your role has already been changed' });
         }
 
-        console.log(`[SUCCESS: authRoutes.js, /setUserRole] User ${updatedUser._id} registered as ${cleanRole}`);
-        // Issue a fresh token so the role in the token payload matches the database
-        return res.status(200).json({
-            message: `Registered as ${cleanRole}`,
-            token: signToken(updatedUser),
-            user: toPublicUser(updatedUser),
-        });
+        console.log(`[SUCCESS: authRoutes.js, /setRole] User ${updatedUser._id} registered as ${cleanRole}`);
+        return sendUserWithToken(res, updatedUser, `Registered as ${cleanRole}`);
     } catch (error) {
-        console.error('[ERROR: authRoutes.js, /setUserRole] Failed to set role:', error);
+        console.error('[ERROR: authRoutes.js, /setRole] Failed to set role:', error);
         return res.status(500).json({ message: 'Unable to set user role. Please try again later.' });
+    }
+})
+
+/*=============================
+DECLINE THE MODERATOR/ADMIN OFFER
+PATCH /auth/decline
+- The offer is shown again after ROLE_REOFFER_MS
+=============================*/
+router.patch('/decline', checkJwtToken, async (req, res) => {
+    try {
+        const user = await User.findById(req.user.id).exec();
+        if (!user) {
+            return res.status(404).json({ message: 'User not found' });
+        }
+
+        const blockReason = roleOfferBlockReason(user);
+        if (blockReason) {
+            console.error('[ERROR: authRoutes.js, /decline] Offer unavailable:', user._id, blockReason);
+            return res.status(409).json({ message: 'There is no moderator/admin offer to decline' });
+        }
+
+        const updatedUser = await User.findOneAndUpdate(
+            { _id: user._id, role: 'commuter' },
+            { $set: { roleOfferStatus: 'declined', roleOfferRespondedAt: new Date() } },
+            { new: true, runValidators: true }
+        ).exec();
+
+        if (!updatedUser) {
+            return res.status(409).json({ message: 'Your role has already been changed' });
+        }
+
+        console.log(`[SUCCESS: authRoutes.js, /decline] User ${updatedUser._id} declined the role offer`);
+        return sendUserWithToken(res, updatedUser, 'Offer declined');
+    } catch (error) {
+        console.error('[ERROR: authRoutes.js, /decline] Failed to decline offer:', error);
+        return res.status(500).json({ message: 'Unable to decline the offer. Please try again later.' });
+    }
+})
+
+/*=============================
+REMOVE MODERATOR/ADMIN STATUS
+PATCH /auth/clearAdmin
+- Sets the logged-in user back to commuter
+- The offer is shown again after ROLE_REOFFER_MS
+=============================*/
+router.patch('/clearAdmin', checkJwtToken, async (req, res) => {
+    try {
+        const updatedUser = await User.findOneAndUpdate(
+            { _id: req.user.id, role: { $in: ELEVATED_ROLES } },
+            { $set: { role: 'commuter', roleOfferStatus: 'cleared', roleOfferRespondedAt: new Date() } },
+            { new: true, runValidators: true }
+        ).exec();
+
+        if (!updatedUser) {
+            const exists = await User.exists({ _id: req.user.id });
+            return exists
+                ? res.status(409).json({ message: 'You are not a moderator or admin' })
+                : res.status(404).json({ message: 'User not found' });
+        }
+
+        console.log(`[SUCCESS: authRoutes.js, /clearAdmin] User ${updatedUser._id} cleared their elevated role`);
+        return sendUserWithToken(res, updatedUser, 'Moderator/admin status removed');
+    } catch (error) {
+        console.error('[ERROR: authRoutes.js, /clearAdmin] Failed to clear role:', error);
+        return res.status(500).json({ message: 'Unable to remove your status. Please try again later.' });
     }
 })
 

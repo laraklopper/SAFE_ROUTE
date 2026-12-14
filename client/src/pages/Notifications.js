@@ -5,7 +5,7 @@ import Col from 'react-bootstrap/Col';
 import Stack from 'react-bootstrap/Stack';
 import Header from '../components/Header'
 import Footer from '../components/Footer'
-import AdminRegisForm from '../components/AdminRegisForm'
+import AdminRegisForm, { showRolePanel } from '../components/AdminRegisForm'
 import { AlertTriangle } from 'lucide-react';
 
 export default function Notifications({loggedIn, currentUser, setCurrentUser, logout, setError}) {
@@ -28,11 +28,10 @@ export default function Notifications({loggedIn, currentUser, setCurrentUser, lo
       </div>
       <div className="p-2" id='notificationsBlock'>
       <ul id='notificationsList'>
-        {/* MAKE THIS FORM ACCESSIBLE IF THE USER
-           - has been a user for 3 months (1 day for development)
-           - meets the age requirements
-           - is not a moderator or admin user
-            */}
+        {/* ROLE PANEL: shown when the server says the moderator/admin offer is
+           available (age, account age, not declined/cleared in the last 6 months)
+           or the user is already a moderator/admin (option to remove the status) */}
+        {showRolePanel(currentUser) && (
           <li id='roleRegisPanal' className='notifyListItem'>
             <div id='updateRolePanal'>
                 <AdminRegisForm
@@ -42,6 +41,10 @@ export default function Notifications({loggedIn, currentUser, setCurrentUser, lo
                 />
             </div>
           </li>
+        )}
+        {!showRolePanel(currentUser) && (
+          <li className='notifyListItem'>NO NEW NOTIFICATIONS</li>
+        )}
       </ul>
         
       </div>

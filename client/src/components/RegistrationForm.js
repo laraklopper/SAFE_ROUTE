@@ -337,13 +337,14 @@ export default function RegistrationForm(
                         </div>
                         <div className="p-2 ms-auto"/>
                         <div className="p-2" id='mainRegisRoleBlock' hidden>
-                        {/* SET THE USER ROLE TO COMMUTER ON REGISTRATION */}
-                            <label className='regisLabel'>ROLE:</label>
+                        {/* EVERY USER REGISTERS AS A COMMUTER (set by the server).
+                        Eligible users are offered moderator/admin later on the Notifications page */}
+                            <label className='regisLabel' htmlFor='regisRole'>ROLE:</label>
                             <input
                             className='input'
-                            placeholder='COMMUTER'
+                            id='regisRole'
                             readOnly
-                            value={newUserData.role.commuter}/>
+                            value={String(newUserData.role || 'commuter').toUpperCase()}/>
                         </div>
                     </Stack>
                 </div>

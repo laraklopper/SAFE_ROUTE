@@ -118,11 +118,21 @@ const userSchema = new mongoose.Schema({
         enum: ['commuter', 'moderator', 'admin'],
         default: 'commuter',
     },
-    /* Set to true once the user has chosen their role on the
-    role registration form. The choice cannot be changed afterwards.*/
-    roleSelected: {
-        type: Boolean,
-        default: false,
+    /* State of the one-time moderator/admin offer (AdminRegisForm.js)
+    - pending:  not answered yet
+    - accepted: user upgraded via PATCH /auth/setRole
+    - declined: user declined via PATCH /auth/decline
+    - cleared:  user removed their status via PATCH /auth/clearAdmin
+    Declined/cleared offers are offered again after ROLE_REOFFER_MS*/
+    roleOfferStatus: {
+        type: String,
+        enum: ['pending', 'accepted', 'declined', 'cleared'],
+        default: 'pending',
+    },
+    // When the offer was last accepted, declined or cleared
+    roleOfferRespondedAt: {
+        type: Date,
+        default: null,
     },
      /*users must give admin users consent to see fullName and
     contactDetails*/

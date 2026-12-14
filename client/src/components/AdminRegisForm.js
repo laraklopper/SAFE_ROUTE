@@ -1,29 +1,25 @@
-import React, { useCallback, useMemo, useState } from 'react'
+import React, { useCallback, useState } from 'react'
 import '../styles/componentsCss/RoleRegistration.css'
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
-import { ROLE_STATUS, ADMIN_MIN_AGE } from '../util/formUtil';
+import { ADMIN_MIN_AGE } from '../util/formUtil';
 import { API_URL, readJson } from '../util/api';
 import { X } from 'lucide-react';
-/*Form for user role registration
-- subject to age restrictions
-- user Can only select one and selection cannot be changed after submission
-moderator and admin both require user to be atleast 21 years old
+/*Moderator/admin offer (shown on the Notifications page)
+- Every user registers as a commuter
+- Eligible commuters (age ADMIN_MIN_AGE+, account old enough) are offered moderator/admin once
+  - accept:  PATCH /auth/setRole  { role }
+  - decline: PATCH /auth/decline
+- Moderators/admins can remove their status: PATCH /auth/clearAdmin
+- Declined or cleared offers are offered again after 6 months (decided by the server)
 */
 
-// Roles that require the user to be at least ADMIN_MIN_AGE years old
-const ELEVATED_ROLES = ['MODERATOR', 'ADMIN']
+// Roles that can be accepted from the offer
+export const ELEVATED_ROLES = ['MODERATOR', 'ADMIN']
 
-// Age in full years from a date of birth (null if invalid)
-const calculateAge = (dob) => {
-  const date = new Date(dob)
-  if (Number.isNaN(date.getTime())) return null
-  const today = new Date()
-  let age = today.getFullYear() - date.getFullYear()
-  const m = today.getMonth() - date.getMonth()
-  if (m < 0 || (m === 0 && today.getDate() < date.getDate())) age--
-  return age
-}
+// True if the role panel should be shown for this user
+export const showRolePanel = (user) =>
+  Boolean(user?.roleOfferAvailable) || ELEVATED_ROLES.includes(String(user?.role || '').toUpperCase())
 
 export default function AdminRegisForm(
     {
@@ -36,22 +32,13 @@ export default function AdminRegisForm(
     const [submitting, setSubmitting] = useState(false)
     const [success, setSuccess] = useState('')
 
-    const userAge = useMemo(() => calculateAge(currentUser?.dateOfBirth), [currentUser?.dateOfBirth])
-    const meetsElevatedAge = userAge !== null && userAge >= ADMIN_MIN_AGE
-    const roleLocked = Boolean(currentUser?.roleSelected)// Role already chosen, cannot be changed
+    const currentRole = String(currentUser?.role || '').toUpperCase()
+    const isElevated = ELEVATED_ROLES.includes(currentRole)
 
-    const setUserRole = useCallback(async (selectedRole) => {
+    // Shared PATCH request for /auth/setRole, /auth/decline and /auth/clearAdmin
+    const sendRoleRequest = useCallback(async (path, body, successMsg) => {
         setError?.(null)
         setSuccess('')
-
-        if (!ROLE_STATUS.includes(selectedRole)) {
-          setError?.('Please select a role.')
-          return
-        }
-        if (ELEVATED_ROLES.includes(selectedRole) && !meetsElevatedAge) {
-          setError?.(`You must be at least ${ADMIN_MIN_AGE} years old to register as a ${selectedRole.toLowerCase()}.`)
-          return
-        }
 
         const token = localStorage.getItem('token');//Retrieve token from localStorage
         if (!token) {
@@ -61,59 +48,92 @@ export default function AdminRegisForm(
 
         setSubmitting(true)
         try {
-          //Send a PATCH request to the '/auth/setUserRole' endpoint
-          const response = await fetch(`${API_URL}/auth/setUserRole`, {
+          const response = await fetch(`${API_URL}/auth/${path}`, {
             method: 'PATCH',
             mode: 'cors',
             headers: {
               'Content-Type': 'application/json',
               'Authorization': `Bearer ${token}`
             },
-            body: JSON.stringify({ role: selectedRole.toLowerCase() })
+            body: body ? JSON.stringify(body) : undefined
           })
           const data = await readJson(response)
-          if (!response.ok) throw new Error(data?.message || `Failed to register as ${selectedRole.toLowerCase()}`)
+          if (!response.ok) throw new Error(data?.message || 'Request failed')
 
           // Store the refreshed token (it carries the new role) and update the logged-in user
           if (data.token) localStorage.setItem('token', data.token)
           if (data.user) setCurrentUser?.(data.user)
-          setSuccess(`You are now registered as a ${selectedRole.toLowerCase()}.`)
+          setSuccess(successMsg)
           setRole('')
         } catch (error) {
-          console.error('[ERROR: AdminRegisForm.js] Role registration failed:', error)
-          setError?.(error.message || 'Unable to register role. Please try again later.')
+          console.error(`[ERROR: AdminRegisForm.js] /auth/${path} failed:`, error)
+          setError?.(error.message || 'Unable to update your role. Please try again later.')
         } finally {
           setSubmitting(false)
         }
-    },[meetsElevatedAge, setCurrentUser, setError])
+    },[setCurrentUser, setError])
 
+    // ACCEPT: PATCH /auth/setRole
     const handleSubmit = (e) => {
         e.preventDefault()
-        if (submitting || roleLocked) return
-        setUserRole(role)
+        if (submitting) return
+        if (!ELEVATED_ROLES.includes(role)) {
+          setError?.('Please select a role.')
+          return
+        }
+        sendRoleRequest('setRole', { role: role.toLowerCase() }, `You are now registered as a ${role.toLowerCase()}.`)
     }
 
-    // Role already chosen: show it instead of the form
-    if (roleLocked) {
+    // DECLINE: PATCH /auth/decline
+    const handleDecline = () => {
+        if (submitting) return
+        if (!window.confirm('Decline the moderator/admin offer? It will be offered again in 6 months.')) return
+        sendRoleRequest('decline', null, 'Offer declined.')
+    }
+
+    // CLEAR: PATCH /auth/clearAdmin
+    const handleClear = () => {
+        if (submitting) return
+        if (!window.confirm(`Remove your ${currentRole.toLowerCase()} status? You will become a commuter.`)) return
+        sendRoleRequest('clearAdmin', null, 'Your status has been removed. You are now a commuter.')
+    }
+
+    // Moderator/admin: show the role with an option to remove it
+    if (isElevated) {
       return (
         <div id='roleRegisForm' aria-live='polite'>
           {success && <p className='inputMsg'>{success}</p>}
-          <p className='roleRegisLabel'>REGISTERED AS: {String(currentUser?.role || '').toUpperCase()}</p>
-          <p className='inputMsg'>Your role has been set and cannot be changed.</p>
+          <Stack direction="horizontal" gap={3}>
+            <div className="p-2">
+              <p className='roleRegisLabel'>REGISTERED AS: {currentRole}</p>
+            </div>
+            <div className="p-2 ms-auto">
+              <Button
+              variant='warning'
+              id='clearRoleBtn'
+              type='button'
+              onClick={handleClear}
+              disabled={submitting}
+              aria-busy={submitting}
+              >
+                {submitting ? 'REMOVING...' : `REMOVE ${currentRole} STATUS`}
+              </Button>
+            </div>
+          </Stack>
         </div>
       )
     }
 
+    // No offer available (not eligible, already answered, or within the 6 month wait)
+    if (!currentUser?.roleOfferAvailable) {
+      return success ? <p className='inputMsg' aria-live='polite'>{success}</p> : null
+    }
+
   return (
-    <form id='roleRegisForm' method='PATCH' onSubmit={handleSubmit} aria-busy={submitting} aria-labelledby='formTitle'>
+    <form id='roleRegisForm' onSubmit={handleSubmit} aria-busy={submitting} aria-labelledby='formTitle'>
         <p className='visually-hidden' id='formTitle'>ROLE REGISTRATION FORM</p>
            <div id='roleRegisInput'>
            <Stack direction="horizontal" gap={3}>
-           {/* MAKE THIS FORM ACCESSIBLE IF THE USER
-           - has been a user for 3 months (1 day for development)
-           - meets the age requirements
-           - is not a moderator or admin user
-            */}
       <div className="p-2" id='roleRegisBlock1'>
         <label className='roleRegisLabel' htmlFor='selectRole'>REGISTER AS:</label>
         <select
@@ -128,44 +148,25 @@ export default function AdminRegisForm(
         >
             <option value={''}>SELECT</option>
             {ELEVATED_ROLES.map((r) => (
-              <option
-              className='roleOpt'
-                  key={r}
-                  value={r}
-              >
-              {r}
-              </option>
-            ))}
-            {ROLE_STATUS.map((r) => (
-                <option
-                  className='roleOpt'
-                  key={r}
-                  value={r}
-                  disabled={ELEVATED_ROLES.includes(r) && !meetsElevatedAge}
-                >
-                  {r}
-                </option>
+              <option className='roleOpt' key={r} value={r}>{r}</option>
             ))}
         </select>
-       
       </div>
       <div className="p-2"></div>
       <div className="vr" />
       <div className="p-2 ms-auto">
         <p className='inputMsg' id='roleRegisHelp'>
-          SELECT USER ROLE. THIS CANNOT BE CHANGED LATER.
+          YOU ARE ELIGIBLE TO BECOME A MODERATOR OR ADMIN ({ADMIN_MIN_AGE}+).
         </p>
       </div>
     </Stack>
     <Stack direction="horizontal" gap={3}>
       <div className="p-2">
         <p className='inputMsg'>
-          {meetsElevatedAge
-            ? `MODERATOR AND ADMIN REQUIRE AGE ${ADMIN_MIN_AGE}+`
-            : `YOU MUST BE ${ADMIN_MIN_AGE}+ TO REGISTER AS MODERATOR OR ADMIN`}
+          IF YOU DECLINE, THE OFFER WILL BE MADE AGAIN IN 6 MONTHS.
         </p>
       </div>
-     
+
       <div className="p-2 ms-auto">
         <Button
         variant='light'
@@ -176,17 +177,17 @@ export default function AdminRegisForm(
           {submitting ? 'REGISTERING...' : `REGISTER AS ${role || 'ROLE'}`}
         </Button>
       </div>
-       
+
       <div className="vr" />
       <div className="p-2 ">
         <Button
         variant='warning'
         id='exitRoleRegBtn'
         type='button'
-        // onClick={}
+        onClick={handleDecline}
         disabled={submitting}
         >
-          EXIT <X aria-hidden='true' focusable='false'/>
+          DECLINE <X aria-hidden='true' focusable='false'/>
         </Button>
       </div>
     </Stack>

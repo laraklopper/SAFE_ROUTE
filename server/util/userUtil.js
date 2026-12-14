@@ -14,5 +14,7 @@ const USER_MIN_AGE = 16;// All users must be 16 or older to register
 // Admin requirements (AdminRegisForm.js)
 const ADMIN_MIN_AGE = 21;// Admin users must be 21 or older
 const ADMIN_MIN_ACCOUNT_AGE_MS = 24 * 60 * 60 * 1000;// User for 1 day during development (6 months in production)
+// Declined or cleared moderator/admin offers are offered again after this long
+const ROLE_REOFFER_MS = 183 * 24 * 60 * 60 * 1000;// ~6 months
 
-module.exports ={ emailRegex, phoneRegex, PROVINCES, USER_MIN_AGE, ADMIN_MIN_AGE, ADMIN_MIN_ACCOUNT_AGE_MS}
+module.exports ={ emailRegex, phoneRegex, PROVINCES, USER_MIN_AGE, ADMIN_MIN_AGE, ADMIN_MIN_ACCOUNT_AGE_MS, ROLE_REOFFER_MS}
