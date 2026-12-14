@@ -336,7 +336,7 @@ export default function RegistrationForm(
                             </div>
                         </div>
                         <div className="p-2 ms-auto"/>
-                        <div className="p-2" id='mainRegisRoleBlock'>
+                        <div className="p-2" id='mainRegisRoleBlock' hidden>
                         {/* SET THE USER ROLE TO COMMUTER ON REGISTRATION */}
                             <label className='regisLabel'>ROLE:</label>
                             <input

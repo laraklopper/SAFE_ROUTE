@@ -112,6 +112,7 @@ const userSchema = new mongoose.Schema({
     },
     // Field for user role
     // Setup after registration
+    // DEFAULT TO COMMUTER ON REGISTRATION
     role: {
         type: String,
         enum: ['commuter', 'moderator', 'admin'],

@@ -2,8 +2,9 @@ import React, { useCallback, useMemo, useState } from 'react'
 import '../styles/componentsCss/RoleRegistration.css'
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
-import { RequiredMark, ROLE_STATUS, ADMIN_MIN_AGE } from '../util/formUtil';
+import { ROLE_STATUS, ADMIN_MIN_AGE } from '../util/formUtil';
 import { API_URL, readJson } from '../util/api';
+import { X } from 'lucide-react';
 /*Form for user role registration
 - subject to age restrictions
 - user Can only select one and selection cannot be changed after submission
@@ -108,11 +109,15 @@ export default function AdminRegisForm(
         <p className='visually-hidden' id='formTitle'>ROLE REGISTRATION FORM</p>
            <div id='roleRegisInput'>
            <Stack direction="horizontal" gap={3}>
+           {/* MAKE THIS FORM ACCESSIBLE IF THE USER
+           - has been a user for 3 months (1 day for development)
+           - meets the age requirements
+           - is not a moderator or admin user
+            */}
       <div className="p-2" id='roleRegisBlock1'>
         <label className='roleRegisLabel' htmlFor='selectRole'>REGISTER AS:</label>
         <select
         className='input'
-        required
         id='selectRole'
         name='role'
         value={role}
@@ -122,6 +127,15 @@ export default function AdminRegisForm(
         aria-describedby='roleRegisHelp'
         >
             <option value={''}>SELECT</option>
+            {ELEVATED_ROLES.map((r) => (
+              <option
+              className='roleOpt'
+                  key={r}
+                  value={r}
+              >
+              {r}
+              </option>
+            ))}
             {ROLE_STATUS.map((r) => (
                 <option
                   className='roleOpt'
@@ -133,7 +147,7 @@ export default function AdminRegisForm(
                 </option>
             ))}
         </select>
-        <RequiredMark/>
+       
       </div>
       <div className="p-2"></div>
       <div className="vr" />
@@ -151,9 +165,8 @@ export default function AdminRegisForm(
             : `YOU MUST BE ${ADMIN_MIN_AGE}+ TO REGISTER AS MODERATOR OR ADMIN`}
         </p>
       </div>
-      <div className="p-2 ms-auto"/>
-      <div className="vr" />
-      <div className="p-2">
+     
+      <div className="p-2 ms-auto">
         <Button
         variant='light'
         id='roleRegisBtn'
@@ -161,6 +174,19 @@ export default function AdminRegisForm(
         disabled={submitting || !role}
         >
           {submitting ? 'REGISTERING...' : `REGISTER AS ${role || 'ROLE'}`}
+        </Button>
+      </div>
+       
+      <div className="vr" />
+      <div className="p-2 ">
+        <Button
+        variant='warning'
+        id='exitRoleRegBtn'
+        type='button'
+        // onClick={}
+        disabled={submitting}
+        >
+          EXIT <X aria-hidden='true' focusable='false'/>
         </Button>
       </div>
     </Stack>
