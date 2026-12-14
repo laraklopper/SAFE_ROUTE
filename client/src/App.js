@@ -17,6 +17,7 @@ import Profile from './pages/Profile';
 import ProtectedAdminRoute from './protectedRoutes/ProtectedAdminRoute';
 import ManageUsers from './pages/ManageUsers';
 import ManageReports from './pages/ManageReports';
+import ProtectedUserRoleRoute from './protectedRoutes/ProtectedRoleRoute';
 export default function App() {
   const [currentUser, setCurrentUser] = useState(null)// Logged-in user
   // const [users, setUsers] = useState([])// List of all users (only filled in for admins)
@@ -119,11 +120,13 @@ export default function App() {
                 </ProtectedUserRoute>
               }/>
               <Route path='/manageReports' element={
-                <ManageReports/>
+                <ProtectedUserRoleRoute currentUser={currentUser}>
+                    <ManageReports currentUser={currentUser} loggedIn={loggedIn} logout={logout}/>
+                </ProtectedUserRoleRoute>
               }/>
               <Route path='/manageReports' element={
                 <ProtectedAdminRoute currentUser={currentUser}>
-                  <ManageUsers/>
+                  <ManageUsers currentUser={currentUser} loggedIn={loggedIn} logout={logout}/>
                 </ProtectedAdminRoute>
               }/>
               <Route path='*' element={<Navigate to='/' replace/>}/>

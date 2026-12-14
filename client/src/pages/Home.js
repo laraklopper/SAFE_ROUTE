@@ -11,7 +11,7 @@ export default function Home(
 ) {
   return (
     <div>
-      <Header currentUser={currentUser} loggedIn={loggedIn}/>
+      <Header heading={'DASHBOARD'} currentUser={currentUser} loggedIn={loggedIn}/>
       <section>
 
       </section>

@@ -5,7 +5,7 @@ import Footer from '../components/Footer'
 export default function Notifications({loggedIn, currentUser, logout}) {
   return (
     <div id='pageContainer'>
-        <Header loggedIn={loggedIn} currentUser={currentUser}/>
+        <Header heading={'NOTIFICATIONS'} loggedIn={loggedIn} currentUser={currentUser}/>
         <Footer loggedIn={loggedIn} logout={logout}/>
     </div>
   )
