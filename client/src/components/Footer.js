@@ -1,4 +1,5 @@
 import React from 'react'
+import '../styles/componentsCss/Footer.css'
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Stack from 'react-bootstrap/Stack';
@@ -24,6 +25,8 @@ export default function Footer(
       <div className="p-2">
         <Button
         variant='warning'
+        onClick={logout}
+        id='logoutBtn'
         >
             LOGOUT
         </Button>
