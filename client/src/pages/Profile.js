@@ -5,6 +5,7 @@ import Col from 'react-bootstrap/Col';
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import ProfilePanal from '../components/ProfilePanal';
+import EditPassword from '../components/EditPassword';
 
 export default function Profile(
   {loggedIn, currentUser, logout}
@@ -54,7 +55,9 @@ export default function Profile(
           <Row id='updatePswdRow'>
             <Col id='updatePswdCol1'/>
         <Col xs={6} id='updatePswdCol2'>
-          Update password
+          <div>
+            <EditPassword/>
+          </div>
         </Col>
         <Col id='updatePswdCol3'/>
           </Row>
