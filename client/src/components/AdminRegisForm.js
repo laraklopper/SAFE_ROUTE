@@ -21,7 +21,7 @@ export default function AdminRegisForm(
                      const token = localStorage.getItem('token');//Retrieve token from localStorage
           if(!token) return;
           //Send a PATCH request to the '/auth/setAdmin' endpoint
-      const response = await fetch('http://localhost:3001/auth/setRole', {
+      const response = await fetch('http://localhost:3001/auth/setUserRole', {
         method: 'PATCH',
         mode: 'cors',
         headers: {
