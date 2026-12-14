@@ -93,6 +93,12 @@
     margin: 0px;
     padding: 0px;
 }
+#regContactMsg{
+    display: flex;
+    justify-content: flex-end;
+    margin: 0px;
+    padding: 0px;
+}
 /* GROUP 3: ADDRESS */
 #regisGroup3{
     display: flex;

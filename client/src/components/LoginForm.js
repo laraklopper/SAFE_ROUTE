@@ -1,3 +1,4 @@
+// LoginForm.js
 import React, { useMemo, useState } from 'react'
 import '../styles/componentsCss/FormSetup.css'
 import '../styles/componentsCss/LoginForm.css'
@@ -109,13 +110,17 @@ export default function LoginForm(
                         </div>
                     )}
     </Stack>
+    {/* STACK 2: */}
       <Stack gap={3} id='loginStack2'>
       <div className="p-2" id='loginPswdBlock1'>
-        <label className='loginLabel'>PASSWORD:</label>
+      {/* PASSWORD: value */}
+        <label className='loginLabel' htmlFor='loginPswd'>PASSWORD:</label>
         <div className='inputDiv'>
             <input
                 className='input'
                 id='loginPswd'
+                required
+                placeholder='PASSWORD'
                 name='password'
                 value={userData.password}
                 onChange={handleInputChange}

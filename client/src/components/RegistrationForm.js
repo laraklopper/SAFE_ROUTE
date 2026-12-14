@@ -1,6 +1,9 @@
+// RegistrationForm.js
 import React, { useState } from 'react'
+// IMPORT CSS STYLESHEETS
 import '../styles/componentsCss/RegistrationForm.css'
 import '../styles/componentsCss/FormSetup.css'
+// IMPORT BOOTSTRAP COMPONENTS
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
 // import { RequiredMark } from '../util/formUtil';
@@ -45,6 +48,7 @@ export default function RegistrationForm(
   };
 
 
+  //============JSX RENDERING===========================
   return (
     <form id='registrationForm' method='POST' onSubmit={handleRegistration} aria-busy={loading} aria-labelledby='formTitle'>
     <p className='visually-hidden' id='formTitle'>Registration form</p>
@@ -141,6 +145,7 @@ export default function RegistrationForm(
                 {/* STACK 2 */}
                  <Stack gap={3} id='regisStack2'>
       <div className="p-2" id='regisContactBlock1'>
+      {/* EMAIL: value={newUserData.contactDetails.email} */}
          <div className='inputDiv'>
                     <label className='regisLabel'>EMAIL:</label>
                     <input
@@ -152,11 +157,17 @@ export default function RegistrationForm(
                         name='contactDetails.email'
                         value={newUserData.contactDetails.email}
                         onChange={handleInputChange}
+                        onFocus={() => setContactMsg(true)}
+                        onBlur={() => setContactMsg(false)}
+                        // ARIA ATTRIBUTES:
+                        // aria-label=''
+                        aria-required='true'
                     />
                     <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
                 </div>
       </div>
       <div className="p-2" id='regisContactBlock2'>  
+      {/* CONTACT NUMBER: value={newUserData.contactDetails.contactNumber} */}
       <div className='inputDiv'>
                 <label className='regisLabel' htmlFor='regisContactNum'>CONTACT NUMBER:</label>
                 <input
@@ -165,18 +176,24 @@ export default function RegistrationForm(
                         required
                         placeholder='0821234567'
                         pattern='(\+27|0)[6-8][0-9]{8}'
-                  title='South African mobile number, e.g. 0821234567 or +27821234567'
+                        title='South African mobile number, e.g. 0821234567 or +27821234567'
                         name='contactDetails.contactNumber'
-                         value={newUserData.contactDetails.contactNumber}
+                        value={newUserData.contactDetails.contactNumber}
                         onChange={handleInputChange}
+                        onFocus={() => setContactMsg(true)}
+                        onBlur={() => setContactMsg(false)}
                         // ARIA ATTRIBUTES
-                // aria-label=''
-                aria-required='true'
+                        // aria-label=''
+                        aria-required='true'
                     />
                      <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
                 </div>
                 </div>
-      <div className="p-2"></div>
+{contactMsg && (
+<div className="p-2" id='regContactMsg'>
+        <p className='inputMsg'>WE WILL NEVER SHARE YOUR CONTACT DETAILS</p>
+      </div>
+)}
     </Stack>              
             </fieldset>
             {/* GROUP 3 */}
@@ -184,6 +201,7 @@ export default function RegistrationForm(
             {/* STACK 3 */}
                  <Stack gap={3} id='regisStack3'>
       <div className="p-2" id='regisAddBlock1'>
+      {/* CITY/TOWN: value={newUserData.address.city} */}
         <label className='regisLabel' htmlFor='regisCityInput'>CITY/TOWN:</label>
         <div className='inputDiv'>
             <input
@@ -203,6 +221,9 @@ export default function RegistrationForm(
         </div>
       </div>
       <div className="p-2" id='regisAddBlock2'>
+      {/* PROVINCE 
+      select:value={newUserData.address.province}
+      option: value={prov}*/}
         <label className='regisLabel'>PROVINCE:</label>
         <div className='inputDiv'>
             <select
@@ -225,7 +246,7 @@ export default function RegistrationForm(
       </div>
     </Stack>
             </fieldset>
-            {/* GROUP 4 */}
+            {/* GROUP 4:PASSWORD */}
             <fieldset id='regisGroup4'>
             {/* STACK 4 */}
                 <Stack gap={3} direction="horizontal" id='regisStack4'>
@@ -245,6 +266,7 @@ export default function RegistrationForm(
                 onChange={handleInputChange}
                 onFocus={() => setPswdMsg(true)}
                 onBlur={() => setPswdMsg(false)}
+                // ARIA ATTRIBUTES:
                 // aria-label=''
             />
             <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
@@ -266,13 +288,11 @@ export default function RegistrationForm(
         <p className='inputMsg'>PASSWORD MUST BE AT LEAST 8 CHARACTERS LONG AND <br/>CONTAIN AT LEAST ONE SPECIAL CHARACTER.</p>
       </div>
 <div className="p-2 "></div>
-    
       {pswdMsg && (
   <div className="p-2 ms-auto">
       <p className='inputMsg'>WE WILL NEVER SHARE YOUR PASSWORD</p>
       </div>
       )}
-      
     </Stack>
             </fieldset>
             {/* GROUP 5 */}
@@ -335,7 +355,6 @@ export default function RegistrationForm(
         aria-disabled={loading}
         >
         <RotateCcw fontWeight={700} aria-hidden='true' focusable='false'/> CLEAR FORM
-
         </Button>
       </div>
     </Stack>
