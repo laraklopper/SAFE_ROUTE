@@ -42,12 +42,7 @@ export default function Footer(
         <Col/>
       </Row>
                 <Row>
-        <Col/>
-        <Col xs={5}>
-        <span>
-            <h6 className='copyRightText'>© 2026 Route Guidence App. <br/> All rights reserved.</h6>
-        </span>
-        </Col>
+       
         <Col/>
       </Row>
 

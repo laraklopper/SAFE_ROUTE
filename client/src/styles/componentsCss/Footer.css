@@ -7,7 +7,7 @@ Footer.js*/
     align-items: center;
         background-color: #787878;
     width: 100%;
-    margin: 10px 0px 0px 0px;
+    margin: 10px 0px;
     padding: 0px;
 }
 .footerDiv{
@@ -55,4 +55,22 @@ font-weight: 700;
     display: flex;
     margin: 0px;
     padding: 0px;
+}
+#logoutBtn{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+    letter-spacing: 2px;
+     font-family: "Fira Mono", monospace;
+  font-weight: 700;
+  color: #000;
+    width: 180px;
+    height: 40px;
+    border: solid #323A42 2px;
+}
+#logoutBtn:hover{
+    background-color: #323A42;
+    color: #E8F0F6;
 }
