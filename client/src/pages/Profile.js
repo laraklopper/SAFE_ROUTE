@@ -1,13 +1,68 @@
-import React from 'react'
+import React, { useCallback, useState } from 'react'
+import '../styles/pagesCss/Profile.css'
+import Row from 'react-bootstrap/Row';
+import Col from 'react-bootstrap/Col';
 import Header from '../components/Header'
 import Footer from '../components/Footer'
+import ProfilePanal from '../components/ProfilePanal';
 
 export default function Profile(
   {loggedIn, currentUser, logout}
 ) {
+  const [updateProfile, setUpdateProfile] = useState(false)
+  const [updatePassword, setUpdatePassword] = useState(false)
+
+  const toggleEditProfile = useCallback(() => {
+    setUpdateProfile((prev) => !prev)
+    setUpdatePassword(false)
+
+  },[])
+    const toggleEditPassword = useCallback(() => {
+    setUpdatePassword((prev) => !prev)
+    setUpdateProfile(false)
+  },[])
   return (
     <div id='pageContainer'>
       <Header loggedIn={loggedIn} currentUser={currentUser} heading={'PROFILE'}/>
+      <section id='profileSec1'>
+        <div id='userProfileBlock'>
+           <Row id='profilePanalCol'>
+        <Col id='profilePanalRow'>
+          <ProfilePanal
+            currentUser={currentUser}
+            toggleEditPassword={toggleEditPassword}
+            toggleEditProfile={toggleEditProfile}
+            updatePassword={updatePassword}
+            updateProfile={updateProfile}
+          />
+        </Col>
+      </Row>
+      <div>
+
+      
+      {updateProfile && (
+        <div>
+          <Row>
+            <Col>
+              UpdateProfile
+            </Col>
+          </Row>
+        </div>
+      )}
+      {updatePassword && (
+        <div>
+          <Row id='updatePswdRow'>
+            <Col id='updatePswdCol1'/>
+        <Col xs={6} id='updatePswdCol2'>
+          Update password
+        </Col>
+        <Col id='updatePswdCol3'/>
+          </Row>
+        </div>
+      )}
+</div>
+        </div>
+      </section>
       <Footer loggedIn={loggedIn} logout={logout}/>
     </div>
   )

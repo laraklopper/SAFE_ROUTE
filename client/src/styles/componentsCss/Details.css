@@ -1,0 +1,35 @@
+#profilePanal{
+    width: 100%;
+    background-color: gray;
+    display: flex;
+    flex-direction: column;
+    margin: 0px;
+    padding: 10px;
+}
+#panalHeaderStack{
+    width: 100%;
+    margin: 0px;
+    padding: 5px 0px;
+    border-bottom: solid #404040;
+}
+#panalFooterStack{
+    width: 100%;
+    margin: 0px;
+    padding: 5px 0px;
+    border-top: solid #404040;
+}
+#userProfileBody{
+    display: flex;
+    align-items: baseline;
+    margin: 0px;
+    padding: 10px;
+}
+.detailSpan{
+    display: flex;
+    align-items: baseline;
+    margin: 0px;
+    padding: 0px;
+}
+#usernameBlock{
+    
+}

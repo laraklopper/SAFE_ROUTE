@@ -1,0 +1,47 @@
+#profileSec1{
+   display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+    background-color: #1E7B1E;
+    width: 100%;
+    gap: 10px;
+}
+#userProfileBlock{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: 0px;
+    padding: 10px;
+}
+#toggleEditProfileBtn,
+#toggleEditPswdBtn{
+     display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Fira Mono", monospace;
+    font-weight: 700;
+    margin: 0px;
+    gap: 10px;
+    padding: 10px;
+    width: 180px;
+    height: 40px;
+    color: #000;
+    border: solid #323A42 2px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+#toggleEditProfileBtn:hover,
+#toggleEditPswdBtn:hover{
+    color: #E8F0F6;
+    background-color: #323A42;
+}
+#toggleEditProfileBtn:active,
+#toggleEditPswdBtn:active,
+#toggleEditProfileBtn[aria-pressed = true],
+#toggleEditPswdBtn[aria-pressed = true]{
+    color: #E8F0F6;
+    background-color: #323A42;
+    text-decoration: underline;
+}

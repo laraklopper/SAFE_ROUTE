@@ -1,9 +1,14 @@
 import React from 'react'
+import '../styles/componentsCss/Details.css'
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
 export default function ProfilePanal(
     {
-        currentUser
+        currentUser,
+        updateProfile,
+        updatePassword,
+        toggleEditProfile,
+        toggleEditPassword
     }
 ) {
   return (
@@ -16,10 +21,13 @@ export default function ProfilePanal(
         <Button
         variant='warning'
         id='toggleEditProfileBtn'
-        // onClick={}
+        onClick={toggleEditProfile}
         type='button'
+        // ARIA ATTRIBUTES:
+        aria-label={updateProfile ? 'Hide Form' : 'EDIT PROFILE'}
+        aria-pressed={updateProfile}
         >
-            EDIT PROFILE
+            {updateProfile ? 'Hide Form' : 'EDIT PROFILE'}
         </Button>
       </div>
       <div className="vr" />
@@ -27,10 +35,13 @@ export default function ProfilePanal(
         <Button
         variant='warning'
         id='toggleEditPswdBtn'
-        // onClick={}
+        onClick={toggleEditPassword}
         type='button'
+        // ARIA ATTRIBUTES:
+        aria-label={updatePassword ? 'Hide Form' : 'EDIT PASSWORD'}
+        aria-pressed={updatePassword}
         >
-            EDIT PASSWORD
+            {updatePassword ? 'Hide Form' : 'EDIT PASSWORD'}
         </Button>
       </div>
     </Stack>
@@ -39,8 +50,7 @@ export default function ProfilePanal(
       <div className="p-2">
         <span className='detailSpan'>
             <p className='detailLabel'>USERNAME</p>
-            <p className='detailValue'></p>
-
+            <p className='detailValue'>{currentUser.username}</p>
         </span>
       </div>
       <div className="p-2">
