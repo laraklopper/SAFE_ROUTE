@@ -69,7 +69,11 @@ export default function App() {
                 />
               }/>
               <Route path='/reg' element={
-                <Register/>
+                <Register
+                  loggedIn={loggedIn}
+                  currentUser={currentUser}
+                  setError={setError}
+                />
               }/>
             </>
           )}

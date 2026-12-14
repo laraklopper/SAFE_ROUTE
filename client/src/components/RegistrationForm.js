@@ -10,11 +10,19 @@ import { PROVINCES } from '../util/formUtil';
 export default function RegistrationForm(
     {
         newUserData,
-        setNewUserData
+        setNewUserData,
+        addUser,
+        loading
     }
 ) {
     const [showPswd, setShowPswd] = useState(false)
     const [pswdMsg, setPswdMsg] = useState(false)
+    const [contactMsg, setContactMsg] = useState()
+    
+    const handleRegistration = (e) => {
+      e.preventDefault()
+      addUser?.()
+    }
       const handleInputChange = (event) => {
     const { name, type, checked } = event.target;// Get the input name from the changed field
     const value = type === 'checkbox' ? checked : event.target.value;// Checkboxes store true/false
@@ -38,19 +46,20 @@ export default function RegistrationForm(
 
 
   return (
-    <form id='registrationForm'>
+    <form id='registrationForm' method='POST' onSubmit={handleRegistration} aria-busy={loading} aria-labelledby='formTitle'>
+    <p className='visually-hidden' id='formTitle'>Registration form</p>
         <div id='formHeadingBlock'>
             <h3 id='formHeading'>SIGN UP</h3>
         </div>
         {/* ====INPUT======== */}
         <div id='registrationInput'>
-        {/* GROUP 1L */}
+        {/* GROUP 1 */}
             <fieldset id='regisGroup1'>
                 <legend>Basic user details</legend>
                 {/* STACK 1 */}
                 <Stack gap={3} id='regisStack1'>
       <div className="p-2" id='regisUsenameBlock'>
-        <label className='regisLabel'>USERNAME:</label>
+        <label className='regisLabel' htmlFor=''>USERNAME:</label>
         <div className='inputDiv'>
             <input
                 className='input'
@@ -126,7 +135,7 @@ export default function RegistrationForm(
       </div>
     </Stack>
             </fieldset>
-            {/* GROUP 2*/}
+            {/* GROUP 2: CONTACT DETAILS*/}
             <fieldset id='regisGroup2'>
                 <legend>CONTACT DETAIL</legend>
                 {/* STACK 2 */}
@@ -304,8 +313,13 @@ export default function RegistrationForm(
         variant='light'
         id='regisBtn'
         type='submit'
+        disabled={loading}
+        // ARIA ATTRIBUTES:
+        aria-label={loading ? 'Submitting' : 'REGISTER'}
+        aria-disabled={loading}
+        aria-busy={loading}
         >
-            REGISTER
+            {loading ? 'Submitting' : 'REGISTER'}
         </Button>
       </div>
       <div className="vr" />
@@ -315,8 +329,12 @@ export default function RegistrationForm(
         id='clearFormBtn'
         type='button'
         // onClick={}
+        disabled={loading}
+        // ARIA ATTRIBUTES:
+        // aria-label=''
+        aria-disabled={loading}
         >
-        <RotateCcw/> CLEAR FORM
+        <RotateCcw fontWeight={700} aria-hidden='true' focusable='false'/> CLEAR FORM
 
         </Button>
       </div>
