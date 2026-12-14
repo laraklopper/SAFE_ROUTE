@@ -7,6 +7,10 @@ const router = express.Router();
 const jwt = require('jsonwebtoken');// Import the JSON Web Token (JWT) library
 const bcrypt = require('bcrypt');// Import bcrypt to compare hashed passwords
 const User = require('../models/userSchema');
+const { ADMIN_MIN_AGE, ADMIN_MIN_ACCOUNT_AGE_MS } = require('../util/userUtil');
+
+const ROLES = ['commuter', 'moderator', 'admin'];// Roles a user may register as
+const ELEVATED_ROLES = ['moderator', 'admin'];// Roles with age and account-age restrictions
 const {
     registrationRateLimiter,
     loginRateLimiter,
@@ -57,8 +61,21 @@ const toPublicUser = (user) => ({
     address: user.address,
     dateOfBirth: user.dateOfBirth,
     role: user.role,
+    roleSelected: Boolean(user.roleSelected),
     reputation: user.reputation,
+    createdAt: user.createdAt,
 });
+
+// Age in full years from a Date (null if invalid)
+const calculateAge = (dob) => {
+    const date = dob instanceof Date ? dob : new Date(dob);
+    if (Number.isNaN(date.getTime())) return null;
+    const today = new Date();
+    let age = today.getFullYear() - date.getFullYear();
+    const m = today.getMonth() - date.getMonth();
+    if (m < 0 || (m === 0 && today.getDate() < date.getDate())) age--;
+    return age;
+};
 
 /*=============================
 LOGIN
@@ -216,6 +233,69 @@ router.get('/me', checkJwtToken, async (req, res) => {
     } catch (error) {
         console.error('[ERROR: authRoutes.js, /me] Failed to fetch user:', error);
         return res.status(500).json({ message: 'Unable to fetch user' });
+    }
+})
+
+/*=============================
+SET USER ROLE
+PATCH /auth/setUserRole  body: { role: 'commuter' | 'moderator' | 'admin' }
+- A user may only choose their role once
+- Moderators and admins must be at least ADMIN_MIN_AGE years old
+  and have had their account for at least ADMIN_MIN_ACCOUNT_AGE_MS
+=============================*/
+router.patch('/setUserRole', checkJwtToken, async (req, res) => {
+    try {
+        const { role } = req.body || {};
+        const cleanRole = typeof role === 'string' ? role.trim().toLowerCase() : '';
+
+        if (!ROLES.includes(cleanRole)) {
+            console.error('[ERROR: authRoutes.js, /setUserRole] Invalid role:', role);
+            return res.status(400).json({ message: 'Please select a valid role' });
+        }
+
+        const user = await User.findById(req.user.id).exec();
+        if (!user) {
+            return res.status(404).json({ message: 'User not found' });
+        }
+
+        if (user.roleSelected) {
+            console.error('[ERROR: authRoutes.js, /setUserRole] Role already selected:', user._id);
+            return res.status(409).json({ message: 'Your role has already been selected and cannot be changed' });
+        }
+
+        if (ELEVATED_ROLES.includes(cleanRole)) {
+            const age = calculateAge(user.dateOfBirth);
+            if (age === null || age < ADMIN_MIN_AGE) {
+                return res.status(403).json({ message: `You must be at least ${ADMIN_MIN_AGE} years old to register as a ${cleanRole}` });
+            }
+            const accountAgeMs = Date.now() - new Date(user.createdAt).getTime();
+            if (!user.createdAt || accountAgeMs < ADMIN_MIN_ACCOUNT_AGE_MS) {
+                return res.status(403).json({ message: `Your account is too new to register as a ${cleanRole}. Please try again later` });
+            }
+        }
+
+        /* Conditional update so two simultaneous requests cannot both
+        set a role (only the first one matches roleSelected != true)*/
+        const updatedUser = await User.findOneAndUpdate(
+            { _id: user._id, roleSelected: { $ne: true } },
+            { $set: { role: cleanRole, roleSelected: true } },
+            { new: true, runValidators: true }
+        ).exec();
+
+        if (!updatedUser) {
+            return res.status(409).json({ message: 'Your role has already been selected and cannot be changed' });
+        }
+
+        console.log(`[SUCCESS: authRoutes.js, /setUserRole] User ${updatedUser._id} registered as ${cleanRole}`);
+        // Issue a fresh token so the role in the token payload matches the database
+        return res.status(200).json({
+            message: `Registered as ${cleanRole}`,
+            token: signToken(updatedUser),
+            user: toPublicUser(updatedUser),
+        });
+    } catch (error) {
+        console.error('[ERROR: authRoutes.js, /setUserRole] Failed to set role:', error);
+        return res.status(500).json({ message: 'Unable to set user role. Please try again later.' });
     }
 })
 

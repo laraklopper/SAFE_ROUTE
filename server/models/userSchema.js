@@ -117,6 +117,12 @@ const userSchema = new mongoose.Schema({
         enum: ['commuter', 'moderator', 'admin'],
         default: 'commuter',
     },
+    /* Set to true once the user has chosen their role on the
+    role registration form. The choice cannot be changed afterwards.*/
+    roleSelected: {
+        type: Boolean,
+        default: false,
+    },
      /*users must give admin users consent to see fullName and
     contactDetails*/
     adminDataConsent: {

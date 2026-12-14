@@ -1,10 +1,10 @@
 import React, { useCallback, useEffect, useState } from 'react'
-import '../src/App.css';
+import './App.css';
 import Container from 'react-bootstrap/Container';
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import {Bug} from 'lucide-react'
-import { Navigate, Route, Routes, useNavigate } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import Home from './pages/Home';
 import Login from './pages/Login';
 import Register from './pages/Register';
@@ -27,6 +27,13 @@ export default function App() {
   const [error, setError] = useState(null)
 
   const navigate = useNavigate()
+  const { pathname } = useLocation()
+
+  // Clear the global error banner when moving to another page so old errors don't linger
+  useEffect(() => {
+    setError(null)
+  }, [pathname])
+
   const clearSession = useCallback(() => {
     localStorage.removeItem('token')
     localStorage.removeItem('username')
@@ -94,7 +101,7 @@ export default function App() {
         <Routes>
           {loggedIn ? (
             <>
-              <Route exact path='/' element={
+              <Route path='/' element={
                 <ProtectedUserRoute currentUser={currentUser}>
                   <Home
                   loggedIn={loggedIn}
@@ -106,10 +113,16 @@ export default function App() {
               }/>
               <Route path='/notify' element={
                 <ProtectedUserRoute currentUser={currentUser}>
-                  <Notifications loggedIn={loggedIn} currentUser={currentUser} logout={logout}/>
+                  <Notifications
+                    loggedIn={loggedIn}
+                    currentUser={currentUser}
+                    setCurrentUser={setCurrentUser}
+                    logout={logout}
+                    setError={setError}
+                  />
                 </ProtectedUserRoute>
               }/>
-               <Route path='/notifications' element={
+              <Route path='/routeCheck' element={
                 <ProtectedUserRoute currentUser={currentUser}>
                   <RouteCheck loggedIn={loggedIn} currentUser={currentUser} logout={logout}/>
                 </ProtectedUserRoute>
@@ -124,7 +137,7 @@ export default function App() {
                     <ManageReports currentUser={currentUser} loggedIn={loggedIn} logout={logout}/>
                 </ProtectedUserRoleRoute>
               }/>
-              <Route path='/manageReports' element={
+              <Route path='/manageUsers' element={
                 <ProtectedAdminRoute currentUser={currentUser}>
                   <ManageUsers currentUser={currentUser} loggedIn={loggedIn} logout={logout}/>
                 </ProtectedAdminRoute>
@@ -133,7 +146,7 @@ export default function App() {
             </>
           ):(
             <>
-              <Route exact path='/' element={
+              <Route path='/' element={
                 <Login
                   loggedIn={loggedIn}
                   currentUser={currentUser}
