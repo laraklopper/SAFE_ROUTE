@@ -47,64 +47,64 @@ export default function ProfilePanal(
     </Stack>
     <div id='userProfileBody'>
         <Stack gap={3} id='profileBodyStack1'>
-      <div className="p-2">
+      <div className="p-2" id='usernameBlock'>
         <span className='detailSpan'>
             <p className='detailLabel'>USERNAME</p>
             <p className='detailValue'>{currentUser.username}</p>
         </span>
       </div>
-      <div className="p-2">
+      <div className="p-2" id='contactDetailsBlock'>
         <h6 className='nestedDetailsLabel'>CONTACT DETAILS:</h6>
         <div className='detailsGroup'>
              <span className='detailSpan'>
             <p className='detailLabel'>EMAIL:</p>
-            <p className='detailValue'></p>
+            <p className='detailValue'>{currentUser.contactDetails.email}</p>
         </span>
          <span className='detailSpan'>
             <p className='detailLabel'>CONTACT NUMBER:</p>
-            <p className='detailValue'></p>
+            <p className='detailValue'>{currentUser.contactDetails.contactNumber}</p>
         </span>
         </div>
       </div>
-      <div className="p-2">
+      <div className="p-2" id='addressBlock'>
         <h6 className='nestedDetailsLabel'>ADDRESS:</h6>
         <div className='detailsGroup'>
              <span className='detailSpan'>
-            <p className='detailLabel'>EMAIL:</p>
-            <p className='detailValue'></p>
+            <p className='detailLabel'>CITY:</p>
+            <p className='detailValue'>{currentUser.address.city}</p>
         </span>
          <span className='detailSpan'>
-            <p className='detailLabel'>CONTACT NUMBER:</p>
-            <p className='detailValue'></p>
+            <p className='detailLabel'>PROVINCE:</p>
+            <p className='detailValue'>{currentUser.address.province}</p>
         </span>
         </div>
       </div>
     </Stack>
     <Stack gap={3} id='profileBodyStack2'>
-      <div className="p-2">
-        <h6 className='nestedDetailLabel'>FULL NAME:</h6>
+      <div className="p-2" id='fullNameBlock'>
+        <h6 className='nestedDetailsLabel'>FULL NAME:</h6>
         <div className='detailsGroup'>
              <span className='detailSpan'>
             <p className='detailLabel'>FIRST NAME:</p>
-            <p className='detailValue'></p>
+            <p className='detailValue'>{currentUser.fullName.firstName}</p>
         </span>
          <span className='detailSpan'>
             <p className='detailLabel'>LAST NAME:</p>
-            <p className='detailValue'></p>
+            <p className='detailValue'>{currentUser.fullName.lastName}</p>
         </span>
         </div>
       </div>
       <div className="p-2">
          <span className='detailSpan'>
             <p className='detailLabel'>DATE OF BIRTH:</p>
-            <p className='detailValue'></p>
+            <p className='detailValue'>{currentUser.dateOfBirth}</p>
         </span>
       </div>
       <div className="p-2">
-        <div>
+        <div className='nestedGroup'>
              <span className='detailSpan'>
-            <p className='detailLabel'></p>
-            <p className='detailValue'></p>
+            <p className='detailLabel'>ROLE:</p>
+            <p className='detailValue'>{currentUser.role}</p>
         </span>
         {/* Button if currentUser is admin or moderator */}
         <Button
@@ -119,10 +119,17 @@ export default function ProfilePanal(
     </Stack>
     </div>
 <Stack direction="horizontal" gap={3} id='panalFooterStack'>
-      <div className="p-2">First item</div>
-      <div className="p-2 ms-auto">Second item</div>
-      <div className="vr" />
-      <div className="p-2">Third item</div>
+      <div className="p-2"></div>
+      <div className="p-2 ms-auto"></div>
+      <div className="vr" style={{width: '2px'}} />
+      <div className="p-2">
+        <Button
+        variant='danger'
+        id='deleteProfileBtn'
+        >
+            DELETE PROFILE
+        </Button>
+      </div>
     </Stack>
     </div>
   )

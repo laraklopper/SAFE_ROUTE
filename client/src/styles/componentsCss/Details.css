@@ -29,7 +29,57 @@
     align-items: baseline;
     margin: 0px;
     padding: 0px;
+    gap: 10px;
+}
+.nestedDetailsLabel{
+    font-family: "Fira Sans", sans-serif;
+    text-decoration: underline;
+}
+.detailLabel{
+    font-family: "Fira Sans", sans-serif;
+    font-weight: 700;
+    margin: 0px;
+    padding: 0px;
+}
+.detailValue{
+    text-transform: capitalize;
+    font-weight: 700;
+    margin: 0px;
+    padding: 0px;
 }
 #usernameBlock{
-    
+    display: flex;
+}
+.nestedGroup{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 0px;
+    padding: 0px;
+}
+#addressBlock,
+#contactDetailsBlock,
+#fullNameBlock{
+    display: flex;
+    gap: 10px;
+}
+#deleteProfileBtn,
+#clearStatusBtn{
+       display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Fira Mono", monospace;
+    font-weight: 700;
+    margin: 0px;
+    gap: 10px;
+    padding: 10px;
+    width: 180px;
+    height: 40px;
+    color: #000;
+    border: solid #323A42 2px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+#deleteProfileBtn{
+    width: 230px;
 }
