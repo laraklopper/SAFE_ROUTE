@@ -8,9 +8,17 @@
     padding: 10px;
     gap: 10px;
 }
+#showPswdBtn2
 #showPswdBtn{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
     width: 40px;
     height: 40px;
+    margin: 0px;
+    padding: 0px;
 }
 .editPswdLabel{
      font-family: "Fira Mono", monospace;

@@ -51,7 +51,7 @@ export default function EditPassword() {
  <Stack gap={3}>
       <div className="p-2">
         <label className='editPswdLabel'>NEW PASSWORD:</label>
-        <div>
+        <div className='inputDiv'>
             <input
             className='input'
             type={showNewPswd ? 'text' : 'password'}
@@ -61,7 +61,7 @@ export default function EditPassword() {
             />
             <Button
             variant='warning'
-            id='showPswdBtn'
+            id='showPswdBtn2'
             onClick={() => setShowNewPswd((prev) => !prev)}
             >
      {showNewPswd ? (
