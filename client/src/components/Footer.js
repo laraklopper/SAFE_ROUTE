@@ -12,34 +12,55 @@ export default function Footer(
   return (
     <footer id='footer'>
         {loggedIn ? (
-            <div>
+            <div className='footerDiv'>
                 <Row>
                     <Col></Col>
                 </Row>
                 <Row>
                     <Col>
                         <Stack direction="horizontal" gap={3}>
-      <div className="p-2">First item</div>
-      <div className="p-2 ms-auto">Second item</div>
-      <div className="p-2">Third item</div>
+      <div className="p-2"/>
+      <div className="p-2 ms-auto"/>
+      <div className="p-2">
+        <Button
+        variant='warning'
+        >
+            LOGOUT
+        </Button>
+      </div>
     </Stack>
                     </Col>
                 </Row>
                 <Row>
-                    <Col>1 of 1</Col>
-                </Row>
+        <Col/>
+        <Col xs={5}>
+        <span>
+            <h6 className='copyRightText'>© 2026 Route Guidence App. <br/> All rights reserved.</h6>
+        </span>
+        </Col>
+        <Col/>
+      </Row>
 
             </div>
         ):(
-            <div>
+            <div className='footerDiv'>
                 <Row>
                     <Col></Col>
                 </Row>
+                 <Row>
+                
+        <Col/>
+        <Col xs={5}>
+        <span>
+            <h6 className='copyRightText'>© 2026 Route Guidence App. <br/> All rights reserved.</h6>
+        </span>
+        </Col>
+        <Col/>
+      </Row>
                 <Row>
-                    <Col></Col>
-                </Row>
-                <Row>
-                    <Col></Col>
+                    <Col>
+                        
+                    </Col>
                 </Row>
             </div>
         )}
