@@ -10,6 +10,13 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import { MAIN_USER_DATA } from './util/userUtil';
 import { API_URL, readJson } from './util/api';
+import ProtectedUserRoute from './protectedRoutes/ProtectedUserRoute';
+import Notifications from './pages/Notifications';
+import RouteCheck from './pages/RouteCheck';
+import Profile from './pages/Profile';
+import ProtectedAdminRoute from './protectedRoutes/ProtectedAdminRoute';
+import ManageUsers from './pages/ManageUsers';
+import ManageReports from './pages/ManageReports';
 export default function App() {
   const [currentUser, setCurrentUser] = useState(null)// Logged-in user
   // const [users, setUsers] = useState([])// List of all users (only filled in for admins)
@@ -87,11 +94,37 @@ export default function App() {
           {loggedIn ? (
             <>
               <Route exact path='/' element={
-                <Home
+                <ProtectedUserRoute currentUser={currentUser}>
+                  <Home
                   loggedIn={loggedIn}
                   currentUser={currentUser}
                   logout={logout}
                 />
+                </ProtectedUserRoute>
+                
+              }/>
+              <Route path='/notify' element={
+                <ProtectedUserRoute currentUser={currentUser}>
+                  <Notifications loggedIn={loggedIn} currentUser={currentUser} logout={logout}/>
+                </ProtectedUserRoute>
+              }/>
+               <Route path='/notifications' element={
+                <ProtectedUserRoute currentUser={currentUser}>
+                  <RouteCheck loggedIn={loggedIn} currentUser={currentUser} logout={logout}/>
+                </ProtectedUserRoute>
+              }/>
+              <Route path='/profile' element={
+                <ProtectedUserRoute currentUser={currentUser}>
+                  <Profile loggedIn={loggedIn} currentUser={currentUser} logout={logout}/>
+                </ProtectedUserRoute>
+              }/>
+              <Route path='/manageReports' element={
+                <ManageReports/>
+              }/>
+              <Route path='/manageReports' element={
+                <ProtectedAdminRoute currentUser={currentUser}>
+                  <ManageUsers/>
+                </ProtectedAdminRoute>
               }/>
               <Route path='*' element={<Navigate to='/' replace/>}/>
             </>
