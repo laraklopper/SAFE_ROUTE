@@ -1,8 +1,12 @@
-import React from 'react'
+import React, { useState } from 'react'
 import '../styles/componentsCss/RoleRegistration.css'
 import Stack from 'react-bootstrap/Stack';
+import Button from 'react-bootstrap/Button';
 import { ROLE_STATUS } from '../util/formUtil';
 export default function AdminRegisForm() {
+    const [submitting, setSubmitting] = useState('')
+
+    
   return (
     <form id='roleRegisForm'>
         <p className='visually-hidden'>ROLE REGISTRATION FORM</p>
@@ -24,14 +28,24 @@ export default function AdminRegisForm() {
       <div className="p-2"></div>
       <div className="vr" />
       <div className="p-2 ms-auto">
-        <p>SELECT USER ROLE</p>
+        <p className='inputMsg'>SELECT USER ROLE</p>
       </div>
     </Stack>
     <Stack direction="horizontal" gap={3}>
       <div className="p-2">First item</div>
-      <div className="p-2 ms-auto">Second item</div>
+      <div className="p-2 ms-auto"/>
       <div className="vr" />
-      <div className="p-2">Third item</div>
+      <div className="p-2">
+        <Button
+        variant='light'
+        id='roleRegisBtn'
+        type='submit'
+        // disabled={}
+
+        >
+          {submitting ? 'REGISTERING...' : 'REGISTER AS ADMIN'}
+        </Button>
+      </div>
     </Stack>
            </div>
         
