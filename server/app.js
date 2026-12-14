@@ -29,13 +29,20 @@ if (!port) {
 
 // =======GLOBAL MIDDLEWARE===============
 app.use(express.json());
-app.use(cors());
+// Only allow requests from the React client (override with CLIENT_ORIGIN in .env)
+app.use(cors({ origin: process.env.CLIENT_ORIGIN || 'http://localhost:3000' }));
 app.use(helmet());
 app.use(express.urlencoded({extended:true}))
 
 // =======ROUTES===========
 // Prefix all route modules with their base path.
 app.use('/auth', authRoutes);
+
+// Fallback error handler (e.g. malformed JSON bodies) so the client always receives JSON
+app.use((err, req, res, next) => {
+    console.error('[ERROR: app.js] Unhandled error:', err.message);
+    res.status(err.status || 500).json({ message: err.status === 400 ? 'Malformed request body' : 'Internal server error' });
+});
 // ================== MONGOOSE CONFIG ==================
 // Disable strict populate to prevent errors
 // when populating paths that are conditionally defined
@@ -49,6 +56,6 @@ connectDB().then(() => {
         console.info(`[INFO:app.js] server is running on ${port}`)// Log a message in the console indicating the server is running
     })
 }).catch((error) => {
-    console.error('[ERROR: app.js]: Database connection failed');// Log an error message in the console for debugging purposes
-    process.exit();//Exit if connection failed
+    console.error('[ERROR: app.js]: Database connection failed', error);// Log an error message in the console for debugging purposes
+    process.exit(1);//Exit with a failure code if connection failed
 })

@@ -8,20 +8,27 @@ import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
 // import { RequiredMark } from '../util/formUtil';
 import { Asterisk, Eye, EyeOff, RotateCcw } from 'lucide-react';
-import { PROVINCES } from '../util/formUtil';
+import { PROVINCES, USER_MIN_AGE } from '../util/formUtil';
 
 export default function RegistrationForm(
     {
         newUserData,
         setNewUserData,
         addUser,
+        clearForm,
         loading
     }
 ) {
     const [showPswd, setShowPswd] = useState(false)
     const [pswdMsg, setPswdMsg] = useState(false)
-    const [contactMsg, setContactMsg] = useState()
-    
+    const [contactMsg, setContactMsg] = useState(false)
+    // Latest date allowed in the date picker (users must be at least USER_MIN_AGE)
+    const maxDob = (() => {
+      const d = new Date()
+      d.setFullYear(d.getFullYear() - USER_MIN_AGE)
+      return d.toISOString().split('T')[0]
+    })()
+
     const handleRegistration = (e) => {
       e.preventDefault()
       addUser?.()
@@ -63,12 +70,14 @@ export default function RegistrationForm(
                 {/* STACK 1 */}
                 <Stack gap={3} id='regisStack1'>
       <div className="p-2" id='regisUsenameBlock'>
-        <label className='regisLabel' htmlFor=''>USERNAME:</label>
+        <label className='regisLabel' htmlFor='regisUsername'>USERNAME:</label>
         <div className='inputDiv'>
             <input
                 className='input'
-                // id=''
+                id='regisUsername'
                 required
+                minLength={2}
+                maxLength={50}
                 placeholder='USERNAME'
                 autoComplete='username'
                 name='username'
@@ -88,11 +97,15 @@ export default function RegistrationForm(
          <label className='regisLabel' htmlFor='regisFirstName' hidden>FIRST NAME:</label>
          <input
             className='input'
+            id='regisFirstName'
             placeholder='FIRST NAME'
             name='fullName.firstName'
             value={newUserData.fullName.firstName}
+            onChange={handleInputChange}
             required
-            autocomplete='given-name'
+            minLength={2}
+            maxLength={50}
+            autoComplete='given-name'
              // ARIA ATTRIBUTES:
             // aria-label=''
             aria-required='true'
@@ -106,6 +119,8 @@ export default function RegistrationForm(
             className='input'
             required
             id='regisLastName'
+            minLength={3}
+            maxLength={50}
             placeholder='LAST NAME'
             autoComplete='family-name'
             name='fullName.lastName'
@@ -127,6 +142,9 @@ export default function RegistrationForm(
             type='date'
             className='input'
             id='regisDOB'
+            required
+            max={maxDob}
+            autoComplete='bday'
             name='dateOfBirth'
             value={newUserData.dateOfBirth}
             onChange={handleInputChange}
@@ -147,9 +165,10 @@ export default function RegistrationForm(
       <div className="p-2" id='regisContactBlock1'>
       {/* EMAIL: value={newUserData.contactDetails.email} */}
          <div className='inputDiv'>
-                    <label className='regisLabel'>EMAIL:</label>
+                    <label className='regisLabel' htmlFor='regisEmail'>EMAIL:</label>
                     <input
                         className='input'
+                        id='regisEmail'
                         required
                         type='email'
                         autoComplete='email'
@@ -173,6 +192,8 @@ export default function RegistrationForm(
                 <input
                         className='input'
                         id='regisContactNum'
+                        type='tel'
+                        autoComplete='tel'
                         required
                         placeholder='0821234567'
                         pattern='(\+27|0)[6-8][0-9]{8}'
@@ -208,7 +229,7 @@ export default function RegistrationForm(
                 className='input'
                 id='regisCityInput'
                 required
-                // autoComplete=''
+                autoComplete='address-level2'
                 placeholder='CITY/TOWN'
                 name='address.city'
                 value={newUserData.address.city}
@@ -224,10 +245,11 @@ export default function RegistrationForm(
       {/* PROVINCE 
       select:value={newUserData.address.province}
       option: value={prov}*/}
-        <label className='regisLabel'>PROVINCE:</label>
+        <label className='regisLabel' htmlFor='regisProvince'>PROVINCE:</label>
         <div className='inputDiv'>
             <select
             className='input'
+            id='regisProvince'
             required
             name='address.province'
             value={newUserData.address.province}
@@ -279,8 +301,7 @@ export default function RegistrationForm(
                 // ARIA ATTRIBUTES:
                 aria-label={showPswd ? 'Hide password' : 'Show password'}
                 aria-pressed={showPswd}
-                aria-expanded={showPswd}
-                aria-controls=''
+                aria-controls='regisPassword'
             >
                 {showPswd ? <EyeOff aria-hidden='true' /> : <Eye aria-hidden='true' />}
             </Button>
@@ -300,7 +321,7 @@ export default function RegistrationForm(
             {/* STACK 5 */}
 <Stack direction="horizontal" gap={3} id='regisStack5'>
       <div className="p-2" id='regisCheckbox'>
-         <p className='regisLabel'><u>I CONSENT TO ALL USERS KNOWING MY DETAILS:</u></p>
+         <label className='regisLabel' htmlFor='regisAdminConsent'><u>I CONSENT TO ADMIN USERS SEEING MY DETAILS:</u></label>
          <div id='checkBoxDiv'>
             <input
                 type='checkbox'
@@ -348,10 +369,12 @@ export default function RegistrationForm(
         variant='danger'
         id='clearFormBtn'
         type='button'
-        // onClick={}
+        onClick={() => {
+          setShowPswd(false)
+          clearForm?.()
+        }}
         disabled={loading}
         // ARIA ATTRIBUTES:
-        // aria-label=''
         aria-disabled={loading}
         >
         <RotateCcw fontWeight={700} aria-hidden='true' focusable='false'/> CLEAR FORM

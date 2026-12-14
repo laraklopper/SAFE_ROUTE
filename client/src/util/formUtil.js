@@ -6,6 +6,12 @@ export const ADMIN_STATUS = ['YES', 'NO']
 
 export const PROVINCES = ['Eastern Cape', 'Free State', 'Gauteng', 'KwaZulu-Natal', 'Limpopo', 'Mpumalanga', 'Northern Cape', 'North West', 'Western Cape']
 
-export const RequiredMark = () => {
+// Same rules as the server (server/models/userSchema.js and routes/middleware.js)
+export const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+export const PHONE_REGEX = /^(\+27|0)[6-8][0-9]{8}$/
+export const PASSWORD_REGEX = /^(?=.*[^A-Za-z0-9]).{8,}$/
+
+// Red asterisk used to mark required fields
+export const RequiredMark = () => (
     <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
-}
+)

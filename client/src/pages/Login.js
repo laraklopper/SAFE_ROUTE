@@ -7,6 +7,7 @@ import Header from '../components/Header'
 import LoginForm from '../components/LoginForm';
 import { useNavigate } from 'react-router-dom';
 import Footer from '../components/Footer';
+import { API_URL, readJson } from '../util/api';
 export default function Login({
   loggedIn,
   currentUser,
@@ -21,7 +22,7 @@ export default function Login({
 
   const navigate = useNavigate()
   const submitLogin = useCallback(async () => {
-      const username = userData.username.trim()
+    const username = String(userData.username || '').trim()
     const { password } = userData
     // Don't send the request if a field is empty (the form also shows inline errors)
     if (!username || !password) {
@@ -31,7 +32,7 @@ export default function Login({
     try {
       setError(null)
       setLoading(true)
-      const response = await fetch('http://localhost:3001/auth/login', {
+      const response = await fetch(`${API_URL}/auth/login`, {
         method: 'POST',
         mode: 'cors',
         headers: {
@@ -39,7 +40,7 @@ export default function Login({
         },
         body: JSON.stringify({username, password })
       })
-      const data = await response.json().catch(() => ({}));// Safely parse JSON (avoid crash if server returns non-JSON)
+      const data = await readJson(response);// Safely parse JSON (avoid crash if server returns non-JSON)
       if (response.ok && data.token) {
         localStorage.setItem('token', data.token)
          localStorage.setItem('username', data.user?.username || username)

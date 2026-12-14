@@ -4,7 +4,7 @@ file using the dotenv package*/
 require('dotenv').config();
 // Import Required modules and packages
 const jwt = require('jsonwebtoken');// Import the JSON Web Token (JWT) library
-const rateLimit = require('express-rate-limit');// Import the express-rate-limit package
+const { rateLimit } = require('express-rate-limit');// Import the express-rate-limit package
 const bcrypt = require('bcrypt');// Import the bcrypt library
 
 // Extract enviromental variables
@@ -173,7 +173,8 @@ const checkPassword = (req, res, next) => {
             });
     }
     // Regular expression used to validate password strength
-    const passwordRegex = /^(?=.*[!@#$%^&*(),.?":{}|<>])[A-Za-z\d!@#$%^&*(),.?":{}|<>]{8,}$/;
+    // At least 8 characters, at least one character that is not a letter or digit
+    const passwordRegex = /^(?=.*[^A-Za-z0-9]).{8,}$/;
 
     //Conditional rendering to test the password against the regular expression
     if (!passwordRegex.test(pwd)) {

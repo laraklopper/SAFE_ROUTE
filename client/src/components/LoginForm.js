@@ -48,6 +48,7 @@ export default function LoginForm(
     }
     const handleSubmit = (e) => {
         e.preventDefault()
+        setTouched({ username: true, password: true })// Reveal inline errors for any empty field
         submitLogin()
     }
 
@@ -71,7 +72,7 @@ export default function LoginForm(
        <div id='loginInput'>
         <Stack gap={3} id='loginStack1'>
       <div className="p-2" id='loginUsernameBlock1'>
-        <label className='loginLabel'>USERNAME:</label>
+        <label className='loginLabel' htmlFor='loginUsername'>USERNAME:</label>
         <input
             className='input'
             id='loginUsername'
@@ -87,10 +88,10 @@ export default function LoginForm(
                                 setTouched((prev)=> ({...prev, username: true}))}}
                             // ARIA ATTRIBUTES:
                             aria-required="true"
-                            aria-label='Username'
+                            aria-invalid={showUsernameError ? 'true' : 'false'}
                             aria-describedby={[
                                 usernameMsg ? usernameHelpId : null,
-                                usernameEmpty ? usernameErrorId : null,
+                                showUsernameError ? usernameErrorId : null,
                             ]
                                 .filter(Boolean)
                                 .join(' ')}
@@ -119,7 +120,9 @@ export default function LoginForm(
             <input
                 className='input'
                 id='loginPswd'
+                type={showPswd ? 'text' : 'password'}
                 required
+                autoComplete='current-password'
                 placeholder='PASSWORD'
                 name='password'
                 value={userData.password}
@@ -130,16 +133,14 @@ export default function LoginForm(
                                 setTouched((prev) => ({...prev, password: true}))
                             }}
                             // ARIA ATTRIBUTES:
-                            aria-label='password'
                             aria-required="true"
-                            aria-invalid={passwordEmpty ? 'true' : 'false'}
+                            aria-invalid={showPasswordError ? 'true' : 'false'}
                             aria-describedby={[
                                 passwordMsg ? passwordHelpId : null,
-                                passwordEmpty ? passwordErrorId : null,
+                                showPasswordError ? passwordErrorId : null,
                             ]
                                 .filter(Boolean)
                                 .join(' ')}
-                            inputMode="text"
             />
             <Button 
             variant='warning'
@@ -147,6 +148,9 @@ export default function LoginForm(
             id='showLoginPswd' 
             onClick={() => setShowPswd((prev) => !prev)}
             type='button'
+            aria-label={showPswd ? 'Hide password' : 'Show password'}
+            aria-pressed={showPswd}
+            aria-controls='loginPswd'
             >
                 {showPswd ? (
                     <>

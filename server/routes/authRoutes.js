@@ -4,9 +4,16 @@ file using the dotenv package*/
 require('dotenv').config()
 const express = require('express');
 const router = express.Router();
-const jwt = require('jwt');
+const jwt = require('jsonwebtoken');// Import the JSON Web Token (JWT) library
+const bcrypt = require('bcrypt');// Import bcrypt to compare hashed passwords
 const User = require('../models/userSchema');
-const { registrationRateLimiter, checkPassword } = require('./middleware');
+const {
+    registrationRateLimiter,
+    loginRateLimiter,
+    checkPassword,
+    hashPassword,
+    checkJwtToken
+} = require('./middleware');
 // Extract environmental variables (with safe fallbacks for local dev)
 const rawSecretKey = process.env.JWT_SECRET_KEY;// JWT secret key
 const rawExpiration = process.env.JWT_EXPIRATION;// JWT expiration time
@@ -16,24 +23,23 @@ const expirationTime = rawExpiration || '12h';// Fallback expiration time
 const jwtAlgorithm = rawAlgorithm || 'HS256';// Fallback JWT algorithm
 
 //=====CHECK IF ALL THE ENVIRONMENTAL VARIABLES A PRESENT=========
-// Conditional rendering to check if the environmental variables are missing
+// Each check is independent so every missing variable gets reported
 if (!rawSecretKey) {
-    console.warn("[WARNING: userRoute.js]: JWT_SECRET_KEY not set. Using fallback key.");// Log a warning message in the console for debugging purposes
+    console.warn("[WARNING: authRoutes.js]: JWT_SECRET_KEY not set. Using fallback key.");
 }
-// Conditional rendering to check if the environmental variables are missing
-else if (!rawExpiration) {
-    console.warn('[WARNING: userRoute.js] Missing exiration time, using fallback time')// Log a warning message in the console for debugging purposes
+if (!rawExpiration) {
+    console.warn('[WARNING: authRoutes.js] Missing expiration time, using fallback time');
 }
-// Conditional rendering to check if the environmental variables are missing
-else if (!rawAlgorithm) {
-    console.warn('[WARNING: userRoute.js] Missing jwt algorithm, using fallback algorithm.'); // Log a warning message in the console for debugging purposes
+if (!rawAlgorithm) {
+    console.warn('[WARNING: authRoutes.js] Missing jwt algorithm, using fallback algorithm.');
 }
 
-// Sign a JWT carrying the user's id and current admin status
+// Sign a JWT carrying the user's id and role
 const signToken = (user) => jwt.sign(
     {
         id: user._id,// Set the user id in the token payload
-        isAdmin: user.admin === true,// Store the user's admin status in the token payload
+        role: user.role,// Store the user's role in the token payload
+        isAdmin: user.role === 'admin',// Convenience flag for admin checks
     },
     secretKey,// Use the secret key to sign the token
     {
@@ -41,20 +47,31 @@ const signToken = (user) => jwt.sign(
         algorithm: jwtAlgorithm// Set the JWT algorithm
     }
 );
-router.post('/login', async (req, res) => {
+
+// Shape the user data sent back to the client (never includes the password)
+const toPublicUser = (user) => ({
+    id: user._id,
+    username: user.username,
+    fullName: user.fullName,
+    contactDetails: user.contactDetails,
+    address: user.address,
+    dateOfBirth: user.dateOfBirth,
+    role: user.role,
+    reputation: user.reputation,
+});
+
+/*=============================
+LOGIN
+POST /auth/login
+=============================*/
+router.post('/login', loginRateLimiter, async (req, res) => {
     try {
         const {username, password} = req.body || {};
 
-       // Conditional rendering to check that both email and password are present
-        if (!username || !password) {
-            console.error('[ERROR: authRoutes.js, /login] username and password are required');// Log an error message in the console for debugging purposes
-            return res.status(400).json({ message: 'username and password are required' });// Send a 400 (Bad Request) status code with a  JSON message
-        }
-
         // Reject non-string values (e.g. { "$gt": "" }) so req.body cannot be used to inject Mongo query operators
-        if (typeof username !== 'string' || typeof password !== 'string') {
-            console.error('[ERROR: authRoutes.js, /login] username and password must be strings');// Log an error message in the console for debugging purposes
-            return res.status(400).json({ message: 'username and password are required' });// Send a 400 (Bad Request) status code with a  JSON message
+        if (typeof username !== 'string' || typeof password !== 'string' || !username.trim() || !password) {
+            console.error('[ERROR: authRoutes.js, /login] username and password are required');
+            return res.status(400).json({ message: 'Username and password are required' });
         }
 
         //Find the user by username and include the password field
@@ -62,94 +79,143 @@ router.post('/login', async (req, res) => {
             .select('+password')//Include the password
             .exec();//Execute the query
 
-        // Conditional rendering to check if user exists
-        // Use the same status/message as an incorrect password so usernames cannot be enumerated
+        // Use the same status/message for unknown user and wrong password so usernames cannot be enumerated
         if (!user) {
-            console.error('[ERROR: authRoutes.js, /login] User not found');// Log an error message in the console for debugging purposes
-            return res.status(401).json({// Send a 401 (Unauthorized) status code with a JSON message
-                 message: 'Invalid credentials' //JSON message
-                });
+            console.error('[ERROR: authRoutes.js, /login] User not found');
+            return res.status(401).json({ message: 'Invalid credentials' });
         }
 
-        /*/ Compare the submitted password against the stored bcrypt hash(usePlaintext for development)
+        // Compare the submitted password against the stored bcrypt hash
         const isPasswordValid = await bcrypt.compare(password, user.password);
         if (!isPasswordValid) {
-            console.error('[ERROR: authRoutes.js, /login] Incorrect password'); // Log the error
-            return res.status(401).json({// Return a 401 Unauthorized response
-                message: 'Invalid credentials' //JSON message
-            });
-        }*/
-          //PLAINTEXT COMPARISON
-          if (password !== user.password) {
             console.error('[ERROR: authRoutes.js, /login] Incorrect password');
             return res.status(401).json({ message: 'Invalid credentials' });
-          }
-         
-     
+        }
 
+        const token = signToken(user);// Generate JWT Token
+        console.log('[SUCCESS: authRoutes.js, /login] User logged in:', user._id);
+        return res.status(200).json({// Send a 200 (OK) status code with the token and user details
+            token,
+            user: toPublicUser(user),
+        });
     } catch (error) {
-        
+        console.error('[ERROR: authRoutes.js, /login] Login failed:', error);
+        return res.status(500).json({ message: 'Login failed. Please try again later.' });
     }
 })
 
-router.post('/register', registrationRateLimiter, checkPassword,async (req, res) => {
+/*=============================
+REGISTER
+POST /auth/register
+=============================*/
+router.post('/register', registrationRateLimiter, checkPassword, async (req, res, next) => {
     try {
         const {
             username,
-            fullName = {},
-            contactDetails ={},
+            fullName,
+            contactDetails,
             dateOfBirth,
-            address = {},
+            address,
             password,
-            adminDataConsent 
-        } = req.body()
+            adminDataConsent
+        } = req.body || {};
 
-           const { firstName, lastName } = fullName || {};// Exract the firstName and lastName from fullName
-        const { email, contactNumber } = contactDetails || {};
-const {city, province} = address = {}
+        const { firstName, lastName } = fullName || {};// Extract the firstName and lastName from fullName
+        const { email, contactNumber } = contactDetails || {};// Extract the email and contactNumber from contactDetails
+        const { city, province } = address || {};// Extract the city and province from address
+
         // Conditional rendering to check for required fields
         const missingFields = [];// Create an empty array to store the names of any required fields that are missing
-             if (!username) missingFields.push('Username');
+        if (!username) missingFields.push('Username');
         if (!firstName) missingFields.push('First Name');
         if (!lastName) missingFields.push('Last Name');
-        if (!dateOfBirth) missingFields.push('Date of Birth'); 
+        if (!dateOfBirth) missingFields.push('Date of Birth');
         if (!email) missingFields.push('Email');
-        if (!contactNumber) missingFields.push('contactNumber');
-        if (!city) missingFields.push('city');
+        if (!contactNumber) missingFields.push('Contact Number');
+        if (!city) missingFields.push('City/Town');
         if (!province) missingFields.push('Province');
         if (!password) missingFields.push('Password');
-        if (!adminDataConsent) missingFields.push('adminDataConsent')
+        if (adminDataConsent !== true) missingFields.push('Consent');
 
-
-         // Conditional rendering to check for missing fields
         if (missingFields.length > 0) {
             console.error(`[ERROR: authRoutes.js, /register] Missing required fields: ${missingFields.join(', ')}`);
-            return res.status(400).json(// Send a 400 (Bad Request) status code with a  JSON message
+            return res.status(400).json(
                 { message: `All required fields must be provided. Missing: ${missingFields.join(', ')}` });
         }
-        // PLAINTEXT PASSWORD (development purposes)
 
-        const newUser = new User({
-            username,
-            fullName : {firstName, lastName},
-            contactDetails : {email, contactNumber},
+        // Reject non-string values so they cannot be used for Mongo query injection in the duplicate check
+        const stringFields = [username, firstName, lastName, email, contactNumber, city, province, dateOfBirth];
+        if (stringFields.some((v) => typeof v !== 'string')) {
+            return res.status(400).json({ message: 'Invalid field values' });
+        }
+
+        req.cleanUser = {
+            username: username.trim(),
+            fullName: { firstName, lastName },
+            contactDetails: { email: email.trim().toLowerCase(), contactNumber: contactNumber.trim() },
             dateOfBirth,
-            address : {city, province},
-            password,
-            adminDataConsent 
-        })
+            address: { city, province },
+            adminDataConsent,
+            // role and reputation are never taken from the request; the schema defaults apply
+        };
+        return next();// Continue to password hashing + save
+    } catch (error) {
+        console.error('[ERROR: authRoutes.js, /register] Validation failed:', error);
+        return res.status(500).json({ message: 'Registration failed. Please try again later.' });
+    }
+}, hashPassword, async (req, res) => {
+    try {
+        const newUser = new User({ ...req.cleanUser, password: req.body.password });// password is now a bcrypt hash
 
         const savedUser = await newUser.save();// Save the new user to the database
         console.log('[INFO: authRoutes.js, /register] New user saved:', savedUser._id);
 
         const token = signToken(savedUser);// Generate JWT Token
-         return res.status(201).json({// Send a 201 (Created) status code with the JWT token and user details
+        return res.status(201).json({// Send a 201 (Created) status code with the JWT token and user details
             token,
-            userId: savedUser._id,
-            fullName: savedUser.fullName,
+            user: toPublicUser(savedUser),
         });
     } catch (error) {
-        // error
+        // Mongoose schema validation errors -> 400 with the first readable message
+        if (error.name === 'ValidationError') {
+            const messages = Object.values(error.errors).map((e) => e.message);
+            console.error('[ERROR: authRoutes.js, /register] Validation error:', messages);
+            return res.status(400).json({ message: messages.join('. ') });
+        }
+        // Duplicate unique field (username, email or contact number) -> 409 Conflict
+        if (error.code === 11000) {
+            const field = Object.keys(error.keyPattern || error.keyValue || {})[0] || 'field';
+            const labels = {
+                username: 'Username',
+                'contactDetails.email': 'Email address',
+                'contactDetails.contactNumber': 'Contact number',
+            };
+            console.error('[ERROR: authRoutes.js, /register] Duplicate field:', field);
+            return res.status(409).json({ message: `${labels[field] || field} is already registered` });
+        }
+        // Invalid date string etc.
+        if (error.name === 'CastError') {
+            return res.status(400).json({ message: `Invalid value for ${error.path}` });
+        }
+        console.error('[ERROR: authRoutes.js, /register] Registration failed:', error);
+        return res.status(500).json({ message: 'Registration failed. Please try again later.' });
+    }
+})
+
+/*=============================
+CURRENT USER
+GET /auth/me  (restores a session from a stored token)
+=============================*/
+router.get('/me', checkJwtToken, async (req, res) => {
+    try {
+        const user = await User.findById(req.user.id).exec();
+        if (!user) {
+            return res.status(404).json({ message: 'User not found' });
+        }
+        return res.status(200).json({ user: toPublicUser(user) });
+    } catch (error) {
+        console.error('[ERROR: authRoutes.js, /me] Failed to fetch user:', error);
+        return res.status(500).json({ message: 'Unable to fetch user' });
     }
 })
 

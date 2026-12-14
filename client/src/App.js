@@ -1,31 +1,70 @@
-import React, { useCallback, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import '../src/App.css';
 import Container from 'react-bootstrap/Container';
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import {Bug} from 'lucide-react'
-import { Route, Routes, useNavigate } from 'react-router-dom';
+import { Navigate, Route, Routes, useNavigate } from 'react-router-dom';
 import Home from './pages/Home';
 import Login from './pages/Login';
 import Register from './pages/Register';
-import { INITIAL_USER_DATA, MAIN_USER_DATA } from './util/userUtil';
+import { MAIN_USER_DATA } from './util/userUtil';
+import { API_URL, readJson } from './util/api';
 export default function App() {
   const [currentUser, setCurrentUser] = useState(null)// Logged-in user
   // const [users, setUsers] = useState([])// List of all users (only filled in for admins)
-  const [userData, setUserData] = useState(INITIAL_USER_DATA);
+  const [userData, setUserData] = useState(MAIN_USER_DATA);// Login form data (username + password)
   const [loggedIn, setLoggedIn] = useState(false)
+  const [checkingSession, setCheckingSession] = useState(() => Boolean(localStorage.getItem('token')))
   const [error, setError] = useState(null)
 
   const navigate = useNavigate()
-  const logout = useCallback(() => {
+  const clearSession = useCallback(() => {
     localStorage.removeItem('token')
     localStorage.removeItem('username')
     localStorage.removeItem('loggedIn')
     setLoggedIn(false)
     setCurrentUser(null)
     setUserData(MAIN_USER_DATA)
+  }, [])
+
+  const logout = useCallback(() => {
+    clearSession()
+    setError(null)
     navigate('/')
-  },[navigate])
+  },[clearSession, navigate])
+
+  // Restore the session on page refresh if a valid token is stored
+  useEffect(() => {
+    const token = localStorage.getItem('token')
+    if (!token) return
+    let cancelled = false
+    const restoreSession = async () => {
+      try {
+        const response = await fetch(`${API_URL}/auth/me`, {
+          headers: { Authorization: `Bearer ${token}` }
+        })
+        const data = await readJson(response)
+        if (cancelled) return
+        if (response.ok && data.user) {
+          setCurrentUser(data.user)
+          setLoggedIn(true)
+        } else {
+          clearSession()// Expired or invalid token
+        }
+      } catch (err) {
+        console.error('[ERROR: App.js] Unable to restore session:', err)
+      } finally {
+        if (!cancelled) setCheckingSession(false)
+      }
+    }
+    restoreSession()
+    return () => { cancelled = true }
+  }, [clearSession])
+
+  if (checkingSession) {
+    return <p style={{textAlign: 'center', marginTop: '2rem'}} aria-live='polite'>Loading...</p>
+  }
 
   return (
     <>
@@ -54,6 +93,7 @@ export default function App() {
                   logout={logout}
                 />
               }/>
+              <Route path='*' element={<Navigate to='/' replace/>}/>
             </>
           ):(
             <>
@@ -75,6 +115,7 @@ export default function App() {
                   setError={setError}
                 />
               }/>
+              <Route path='*' element={<Navigate to='/' replace/>}/>
             </>
           )}
         </Routes>

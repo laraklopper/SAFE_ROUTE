@@ -24,7 +24,7 @@ const userSchema = new mongoose.Schema({
             type: String,
             required: [true, 'User First Name is required'],
             trim: true,
-            minlength: [2, 'First name must be at least 3 characters long'],
+            minlength: [2, 'First name must be at least 2 characters long'],
             maxlength: [50, 'First name cannot exceed 50 characters'],
         },
         //Field for lastName
@@ -42,6 +42,7 @@ const userSchema = new mongoose.Schema({
         email: {
             type: String,
             required: [true, 'Email address is required'],
+            unique: true,
             lowercase: true,
             trim: true,
             validate: {
@@ -79,27 +80,29 @@ const userSchema = new mongoose.Schema({
                 }
                 return age >= 16;
             },
-            message: 'User must be at least 13 years old',
+            message: 'User must be at least 16 years old',
         },
     },
     address: {
         city :{
             type: String,
-            required: true,
+            required: [true, 'City/town is required'],
             trim: true
         },
         province: {
             type: String,
-            enum: PROVINCES,
-            required: true,
+            enum: {values: PROVINCES, message: '{VALUE} is not a valid province'},
+            required: [true, 'Province is required'],
         },
     },
-    reputation: {},
+    reputation: {
+        type: Number,
+        default: 0,
+    },
     /*Field for user password
      *required for login
-     Plaintext password used during development
-     hash password using custom middleware function used 
-     in Routes files.*/
+     Stored as a bcrypt hash (hashed by the hashPassword
+     middleware in routes/middleware.js before saving)*/
     password: {
         type: String,
         required: [true, 'User password is required'],
@@ -111,8 +114,8 @@ const userSchema = new mongoose.Schema({
     // Setup after registration
     role: {
         type: String,
-        enum: ['commuter', 'moderator', 'admin '],
-        default: commuter,
+        enum: ['commuter', 'moderator', 'admin'],
+        default: 'commuter',
     },
      /*users must give admin users consent to see fullName and
     contactDetails*/

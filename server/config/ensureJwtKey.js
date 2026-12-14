@@ -20,7 +20,8 @@ function ensureEnvHasKey(content, keyLine) {
     );
 };
 
-function ensureJwtSecret({failIfMissingInProd = true}) {
+// Default to an empty options object so ensureJwtSecret() can be called with no arguments
+function ensureJwtSecret({failIfMissingInProd = true} = {}) {
     const nodeEnv = (process.env.NODE_ENV || 'development').toLowerCase();
     let jwtKey = (process.env.JWT_SECRET_KEY || '').trim();
 
