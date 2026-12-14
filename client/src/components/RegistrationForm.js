@@ -336,7 +336,15 @@ export default function RegistrationForm(
                             </div>
                         </div>
                         <div className="p-2 ms-auto"/>
-                        <div className="p-2"/>
+                        <div className="p-2" id='mainRegisRoleBlock'>
+                        {/* SET THE USER ROLE TO COMMUTER ON REGISTRATION */}
+                            <label className='regisLabel'>ROLE:</label>
+                            <input
+                            className='input'
+                            placeholder='COMMUTER'
+                            readOnly
+                            value={newUserData.role.commuter}/>
+                        </div>
                     </Stack>
                 </div>
             </div>
