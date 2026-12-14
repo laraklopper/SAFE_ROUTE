@@ -49,7 +49,7 @@ export default function Register(
       }
     },[setError, setLoading, navigate])
 
-    
+
   return (
     <div id='pageContainer'>
       <Header currentUser={currentUser} loggedIn={loggedIn}/>
@@ -64,6 +64,8 @@ export default function Register(
               <RegistrationForm
                 newUserData={newUserData}
                 setNewUserData={setNewUserData}
+                addUser={addUser}
+                loading={loading}
               />
             </div>
           </Col>
