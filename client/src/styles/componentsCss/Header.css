@@ -46,7 +46,28 @@ LAYOUT
     margin: 0px;
     padding: 0px 0px 5px 0px;
     gap: 10px;
+    width: 100%;
     border-bottom:solid #323A42 2px;
+}
+#navbar{
+    display: flex;
+    list-style-type: none;
+    margin: 0px;
+    padding: 0px 0px 5px 0px;
+    gap: 10px;
+    width: 100%;
+    /* border-bottom:solid #323A42 2px; */
+}
+#navBlock{
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    background-color: #D4D5D6;
+    border-radius: 5px;
+    padding: 5px 0px;
+    border-bottom:solid #323A42 3px;
+
 }
 .headingSpan{
     display: flex;

@@ -31,8 +31,8 @@ export default function Header(
         <Col></Col>
       </Row>
                  <Row id='headerRow3'>
-                 <Col/>
-                    <Col xs={12} md={10}>
+                 <Col id='navCol1'/>
+                    <Col xs={12} md={10} id='navCol2'>
          
                         <nav className='navigation'>
                             <ul id='navbar'>
@@ -53,7 +53,7 @@ export default function Header(
                             </ul>
                         </nav>
                     </Col>
-                    <Col/>
+                    <Col id='navCol3'/>
       </Row>
             </div>
         ):(
