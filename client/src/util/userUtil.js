@@ -90,4 +90,33 @@ export const emptyProfileForm = {
   adminDataConsent: false
 }
 
+/* Build the PATCH /users/editProfile body from the edit form.
+Only fields the user typed into are included (empty fields are left unchanged).
+Returns { updates, error } - error is a message string or null */
+export const buildProfileUpdates = (data) => {
+  const username = (data.username || '').trim()
+  const firstName = (data.fullName?.firstName || '').trim()
+  const lastName = (data.fullName?.lastName || '').trim()
+  const email = (data.contactDetails?.email || '').trim().toLowerCase()
+  const contactNumber = (data.contactDetails?.contactNumber || '').replace(/\s+/g, '')
+  const city = (data.address?.city || '').trim()
+  const province = data.address?.province || ''
+
+  if (username && (username.length < 2 || username.length > 50)) return { error: 'Username must be between 2 and 50 characters.' }
+  if (firstName && firstName.length < 2) return { error: 'First name must be at least 2 characters long.' }
+  if (lastName && lastName.length < 3) return { error: 'Last name must be at least 3 characters long.' }
+  if (email && !EMAIL_REGEX.test(email)) return { error: 'Please enter a valid email address.' }
+  if (contactNumber && !PHONE_REGEX.test(contactNumber)) return { error: 'Please enter a valid South African mobile number (e.g. 0821234567).' }
+  if (province && !PROVINCES.includes(province)) return { error: 'Please select a valid province.' }
+  if (data.adminDataConsent !== true) return { error: 'You must consent to admin users seeing your details.' }
+
+  const updates = {}
+  if (username) updates.username = username
+  if (firstName || lastName) updates.fullName = { ...(firstName && { firstName }), ...(lastName && { lastName }) }
+  if (email || contactNumber) updates.contactDetails = { ...(email && { email }), ...(contactNumber && { contactNumber }) }
+  if (city || province) updates.address = { ...(city && { city }), ...(province && { province }) }
+
+  if (Object.keys(updates).length === 0) return { error: 'No changes to save. Fill in at least one field.' }
+  return { updates: { ...updates, adminDataConsent: true }, error: null }
+}
 

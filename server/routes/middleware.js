@@ -63,6 +63,30 @@ const checkJwtToken = (req, res, next) => {
         );
     }
 }
+/*=============================
+ADMIN CHECK MIDDLEWARE
+ ====================================*/
+/*Middleware to only allow admin users through. Must run after checkJwtToken.
+The role is read from the database (not the token), so a user who removed
+their admin status cannot keep using an older token that still says 'admin'*/
+const requireAdmin = async (req, res, next) => {
+    try {
+        const User = require('../models/userSchema');// Required here to keep middleware.js free of model imports at load time
+        const user = await User.findById(req.user?.id).select('role').exec();
+        if (!user) {
+            console.error('[ERROR: middleware.js, requireAdmin] User not found');
+            return res.status(404).json({ success: false, message: 'User not found.' });
+        }
+        if (user.role !== 'admin') {
+            console.warn(`[WARN: middleware.js, requireAdmin] User ${req.user.id} is not an admin`);
+            return res.status(403).json({ success: false, message: 'Access denied. Admins only.' });// 403 (Forbidden)
+        }
+        return next();// Call the next middleware or route handler
+    } catch (error) {
+        console.error('[ERROR: middleware.js, requireAdmin]', error.message);
+        return res.status(500).json({ success: false, message: 'Internal Server Error' });
+    }
+}
 /*================================
 REQUEST LIMIT MIDDLEWARE
 ===============================*/
@@ -208,4 +232,4 @@ const passwordUpdateRateLimiter = rateLimit({
 AGE VALIDATION MIDDLEWARE
 ========================*/
 
-module.exports = {checkJwtToken, generalRateLimiter, loginRateLimiter, registrationRateLimiter, passwordUpdateRateLimiter, hashPassword, checkPassword}
+module.exports = {checkJwtToken, generalRateLimiter, loginRateLimiter, registrationRateLimiter, passwordUpdateRateLimiter, hashPassword, checkPassword, requireAdmin, SALT_ROUNDS}

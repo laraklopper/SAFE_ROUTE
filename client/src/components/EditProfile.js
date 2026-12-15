@@ -86,18 +86,21 @@ const handleConsentChange = (event) => {
                 <Stack direction="horizontal" gap={3} id='editProfileStack1'>
       <div className="p-2" id='editUsernameBlock'>
       {/* USERNAME: value={editUserData.username}*/}
-        <label className='editUserLabel'>EDIT USERNAME</label>
+        <label className='editUserLabel' htmlFor='editUserNameInput'>EDIT USERNAME</label>
         <div className='inputDiv'>
             <input
                 className='input'
                 id='editUserNameInput'
-                placeholder={currentUser.username || 'USERNAME'}
+                type='text'
+                autoComplete='username'
+                placeholder={currentUser?.username || 'USERNAME'}
                 name='username'
                 value={editUserData.username}
                 onChange={handleInputChange}
+                minLength={2}
+                maxLength={50}
                 // ARIA ATTRIBUTES:
-                // aria-label=''
-                aria-required='true'
+                aria-required='false'
             />
         </div>
       </div>
@@ -111,13 +114,13 @@ const handleConsentChange = (event) => {
         <label className='editUserLabel'>EDIT FULL NAME:</label>
         {/* FIRST NAME value={editUserData.fullName.firstName}*/}
         <div className='inputDiv'>
-            <label className='editUserLabel' htmlFor='' hidden>EDIT FIRST NAME:</label>
+            <label className='editUserLabel' htmlFor='editFirstNameInput' hidden>EDIT FIRST NAME:</label>
             <input
                 className='input'
                 type='text'
-                // id=''
+                id='editFirstNameInput'
                 autoComplete='given-name'
-                placeholder={currentUser.fullName.firstName || 'FIRST NAME'}
+                placeholder={currentUser?.fullName?.firstName || 'FIRST NAME'}
                 name='fullName.firstName'
                 value={editUserData.fullName.firstName}
                 onChange={handleInputChange}
@@ -128,12 +131,13 @@ const handleConsentChange = (event) => {
         </div> 
         {/* LAST NAME value={editUserData.fullName.lastName} */}
         <div className='inputDiv'>
-            <label className='editUserLabel' htmlFor='' hidden>EDIT LAST NAME:</label>
+            <label className='editUserLabel' htmlFor='editLastNameInput' hidden>EDIT LAST NAME:</label>
             <input
                 className='input'
-                // id=''
+                type='text'
+                id='editLastNameInput'
                 autoComplete='family-name'
-                placeholder={currentUser.fullName.lastName || 'LAST NAME'}
+                placeholder={currentUser?.fullName?.lastName || 'LAST NAME'}
                 name='fullName.lastName'
                 value={editUserData.fullName.lastName}
                 onChange={handleInputChange}
@@ -153,13 +157,14 @@ const handleConsentChange = (event) => {
                  <Stack direction="horizontal" gap={3} id='editProfileStack3'>
       <div className="p-2" id='editContactBlock1'>
       {/* EMAIL: value={} */}
-        <label className='editUserLabel'>EDIT EMAIL:</label>
+        <label className='editUserLabel' htmlFor='editEmailInput'>EDIT EMAIL:</label>
         <div className='inputDiv'>
             <input
             className='input'
             type='email'
-            // autoComplete=''
-            placeholder={currentUser.contactDetails.email}
+            id='editEmailInput'
+            autoComplete='email'
+            placeholder={currentUser?.contactDetails?.email || 'EMAIL'}
             name='contactDetails.email'
             value={editUserData.contactDetails.email}
             onChange={handleInputChange}
@@ -176,14 +181,16 @@ const handleConsentChange = (event) => {
     {/* STACK 4 */}
      <Stack direction="horizontal" gap={3} id='editProfileStack4'>
       <div className="p-2" id='editContactBlock2'>
-        <label className='editUserLabel'>EDIT CONTACT NUMBER:</label>
+        <label className='editUserLabel' htmlFor='editContactNumberInput'>EDIT CONTACT NUMBER:</label>
         <div className='inputDiv'>
             <input
             className='input'
-            type='email'
-            placeholder={currentUser.contactDetails.email}
-            name='contactDetails.email'
-            value={editUserData.contactDetails.email}
+            type='tel'
+            id='editContactNumberInput'
+            autoComplete='tel'
+            placeholder={currentUser?.contactDetails?.contactNumber || 'CONTACT NUMBER'}
+            name='contactDetails.contactNumber'
+            value={editUserData.contactDetails.contactNumber}
             onChange={handleInputChange}
             onFocus={() => setContactMsg(true)}
             onBlur={() => setContactMsg(false)}
@@ -208,12 +215,13 @@ const handleConsentChange = (event) => {
                 <Stack gap={3} id='editProfileStack5'>
                 {/* CITY/TOWN : value={editUserData.address.city}*/}
       <div className="p-2" id='editAddressBlock1'>
-        <label className='editUserLabel' htmlFor=''>UPDATE CITY/TOWN:</label>
+        <label className='editUserLabel' htmlFor='editCityInput'>UPDATE CITY/TOWN:</label>
         <input
         className='input'
-        // id=''
-        // autoComplete=''
-        placeholder={currentUser.address.city}
+        type='text'
+        id='editCityInput'
+        autoComplete='address-level2'
+        placeholder={currentUser?.address?.city || 'CITY/TOWN'}
         name='address.city'
         value={editUserData.address.city}
         onChange={handleInputChange}
@@ -227,21 +235,21 @@ const handleConsentChange = (event) => {
       option= value={''}
       option= value={prov}
       */}
-        <label className='editUserLabel' htmlFor=''>UPDATE PROVINCE:</label>
+        <label className='editUserLabel' htmlFor='editProvinceSelect'>UPDATE PROVINCE:</label>
             <select
             className='input'
-            // id=''
-            name='address.city'
+            id='editProvinceSelect'
+            name='address.province'
             value={editUserData.address.province}
             onChange={handleInputChange}
             // ARIA ATTRIBUTES:
-            // aria-label=''
             aria-required='false'
             >
-                <option value={''}>{currentUser.address.province}</option>
-                {PROVINCES.map && ((prov) => {
+                {/* Empty value = keep the current province */}
+                <option value={''}>{currentUser?.address?.province || 'SELECT PROVINCE'}</option>
+                {PROVINCES.map((prov) => (
                     <option key={prov} value={prov}>{prov}</option>
-                })}
+                ))}
             </select>
       </div>
     </Stack>
@@ -255,7 +263,7 @@ const handleConsentChange = (event) => {
         <label className='editUserLabel'><u>I CONSENT TO ADMIN USERS SEEING MY DETAILS:</u></label>
         <div className='checkBoxDiv'>
             <input
-                type='checkBox'
+                type='checkbox'
                 required
                 name='adminDataConsent'
                 checked={editUserData.adminDataConsent}

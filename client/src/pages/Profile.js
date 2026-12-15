@@ -12,14 +12,16 @@ import Footer from '../components/Footer'
 import ProfilePanal from '../components/ProfilePanal';
 import EditPassword from '../components/EditPassword';
 import EditProfile from '../components/EditProfile';
-import { emptyProfileForm } from '../util/userUtil';
+import { buildProfileUpdates, emptyProfileForm } from '../util/userUtil';
+import { API_URL, readJson } from '../util/api';
 
 //====MAIN PROFILE FUNCTION COMPONENT========
 export default function Profile(//Export default Profile.js Function component
   {//PROPS PASSED FROM PARENT COMPONENT (App.js)
     loggedIn, 
-    currentUser, 
-    logout, 
+    currentUser,
+    setCurrentUser,
+    logout,
     setError
   }
 ) {
@@ -41,36 +43,59 @@ export default function Profile(//Export default Profile.js Function component
   },[])
   
   //==========REQUESTS/CALLBACKS===================
+  /*Sends a PATCH request to /users/editProfile with only the fields the
+  user filled in. On success the logged-in user is replaced with the
+  updated user returned by the server and the form is cleared*/
   const editProfile = useCallback(async () => {
     setError?.(null)// Clear old errors
+    // Validate and build the request body before sending
+    const { updates, error: validationError } = buildProfileUpdates(editUserData)
+    if (validationError) {
+      setError?.(validationError)
+      alert(validationError)
+      return false
+    }
+    const token = localStorage.getItem('token')
+    if (!token) {
+      const msg = 'User is not authenticated. Please log in again.'
+      setError?.(msg)
+      alert(msg)
+      return false
+    }
     setLoadingEdit(true)// Display loading state while saving
     try {
-      const token = localStorage.getItem('token')
-      const response = await fetch('http://localhost:3001/users/editUser', {
+      const response = await fetch(`${API_URL}/users/editProfile`, {
         method: 'PATCH',//HTTP Request method
         mode: 'cors',
         headers: {
           'Content-Type': 'application/json',//Specify the Content-Type in the payload as JSON
           'Authorization':`Bearer ${token}`,
         },
-        body: JSON.stringify(editUserData)
-
+        body: JSON.stringify(updates)
       })
-       const data = await response.json().catch(() => ({}));// Safely parse JSON (avoid crash if server returns non-JSON)
+      const data = await readJson(response);// Safely parse JSON (avoid crash if server returns non-JSON)
       /* Conditional rendering to check if the response
          is not successful (status code is not in the range 200-299)*/
       if (!response.ok) {
-        setError?.(data.message || 'Failed to update profile.')
+        const msg = data.message || 'Failed to update profile.'
+        setError?.(msg)
+        alert(msg)
         return false
       }
+      if (data.user) setCurrentUser?.(data.user)// Show the new details straight away
+      setEditUserData(emptyProfileForm)// Clear the form (no confirm prompt)
+      setUpdateProfile(false)// Close the edit panel
+      console.log('[SUCCESS: Profile.js] Profile updated')
+      alert(data.message || 'Profile updated successfully.')
+      return true
     } catch (error) {
-      console.error('Error updating profile:', error);//Log an error message in the console for debugging purposes
+      console.error('[ERROR: Profile.js, editProfile]', error);//Log an error message in the console for debugging purposes
       setError?.('An error occurred while updating your profile.')// Set the error state to display the error in the UI
       return false
     }finally{
       setLoadingEdit(false);
     }
-  },[setError, editUserData])
+  },[setError, setCurrentUser, editUserData])
 
   /*Sends a DELETE request to /users/deleteUser/:id. The server deletes
   the logged-in user's profile (the id must match the JWT), then the
@@ -78,15 +103,16 @@ export default function Profile(//Export default Profile.js Function component
   const deleteProfile = useCallback(async() => {
      setError?.(null)// Clear old errors
     const token = localStorage.getItem('token')
+    const userId = currentUser?.id || currentUser?._id// The server sends 'id' (toPublicUser)
     //Conditional rendering to check if token and user exist
-    if (!token || !currentUser?._id) {
+    if (!token || !userId) {
       const msg = 'User is not authenticated. Please log in again.'
       setError?.(msg)
       alert(msg)
       return
     }
     try {
-      const response = await fetch(`http://localhost:3001/users/deleteUser/${currentUser._id}`, {
+      const response = await fetch(`${API_URL}/users/deleteUser/${userId}`, {
         method: 'DELETE',//HTTP request method
         mode: 'cors',
         headers: {
@@ -108,11 +134,12 @@ export default function Profile(//Export default Profile.js Function component
       alert(data.message || 'Profile deleted successfully.')
       logout?.()// Clear the token and stored user, then redirect to the login page
     } catch (error) {
-      setError()
-      console.error();
-      
+      const msg = 'An error occurred while deleting your profile.'
+      setError?.(msg)// Set the error state to display the error in the UI
+      console.error('[ERROR: Profile.js, deleteProfile]', error)
+      alert(msg)
     }
-  },[setError, currentUser._id, logout])
+  },[setError, currentUser?.id, currentUser?._id, logout])
   //=====================================================
   return (
     <div id='pageContainer' role='main'>
@@ -159,6 +186,7 @@ export default function Profile(//Export default Profile.js Function component
               <div id='editPswdFormPanal'>
                 <EditPassword
                   setError={setError}
+                  onSuccess={() => setUpdatePassword(false)}// Close the panel after a successful change
                 />
               </div>
             </Col>

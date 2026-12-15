@@ -3,9 +3,12 @@ import '../styles/componentsCss/EditPswdForm.css'
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
 import { Eye, EyeOff, RotateCcw } from 'lucide-react';
+import { API_URL, readJson } from '../util/api';
+import { PASSWORD_REGEX } from '../util/formUtil';
 export default function EditPassword(
-    {
-        setError
+    {//PROPS PASSED FROM PARENT COMPONENT(Profile.js)
+        setError,
+        onSuccess// Optional: called after the password is changed (e.g. close the panel)
     }
 ) {
     const [currentPswd, setCurrentPswd] = useState('')
@@ -18,12 +21,8 @@ export default function EditPassword(
     const [loading, setLoading] = useState(false)// Used to disable buttons and display a loading message while saving.
 
 
-    const isStrongPassword =useCallback((pwd)=> {
-        return /^(?=.*[!@#$%^&*(),.?":{}|<>])[A-Za-z\d!@#$%^&*(),.?":{}|<>]{8,}$/ //Regex pattern to check for at least 8 characters and one special character
-            .test(
-                String(pwd || '')// Ensure pwd is a string before testing
-            );
-    },[])
+    // Same rule as the server's checkPassword middleware: 8+ characters and one special character
+    const isStrongPassword = (pwd) => PASSWORD_REGEX.test(String(pwd || ''))
      //Function to reset editPassword form
     const resetForm = useCallback(() => {
         const confirmReset = window.confirm(
@@ -61,7 +60,13 @@ export default function EditPassword(
                 return;// Exit the function early
             }
             const token = localStorage.getItem('token')
-            const response = await fetch ('http://localhost:3001/users/editPassword',{
+            if (!token) {
+                const msg = 'User is not authenticated. Please log in again.'
+                setError?.(msg)
+                alert(msg)
+                return
+            }
+            const response = await fetch (`${API_URL}/users/editPassword`,{
                 method: 'PATCH',//HTTP request method
                 mode: 'cors',// Enable Cross-origin resource sharing
                 headers: {
@@ -69,11 +74,11 @@ export default function EditPassword(
                     'Authorization': `Bearer ${token}`,// Attach JWT token for authorization
                 },
                 body: JSON.stringify({// Convert the password data to a JSON string
-                    currentPswd,
+                    currentPassword: currentPswd,// Server expects 'currentPassword'
                     newPassword
                 })
             })
-             const data = await response.json().catch(() => ({}));// Safely parse the JSON response (avoid crash if server returns non-JSON)
+            const data = await readJson(response);// Safely parse the JSON response (avoid crash if server returns non-JSON)
               if (!response.ok) {
                 const errorMessage = data.message || 'Failed to change password.';
                 setError?.(errorMessage);// Set the error state to display the error in the UI
@@ -85,9 +90,11 @@ export default function EditPassword(
             setCurrentPswd('');
             setNewPassword('');
             setError?.(null);//Clear any previous error messages
-            console.log('[SUCCESS: EditPasswordForm.js] Password successfully changed');
-            setLoading(false);// Set loading to false after successful response
-            alert('Password changed successfully.');
+            setShowCurrPswd(false);
+            setShowNewPswd(false);
+            console.log('[SUCCESS: EditPassword.js] Password successfully changed');
+            alert(data.message || 'Password changed successfully.');
+            onSuccess?.();// Let the parent close the panel
         } catch (error) {
             const msg = error?.message || 'An error occurred while changing the password.';
             setError?.(msg);
@@ -96,7 +103,7 @@ export default function EditPassword(
         }finally{
             setLoading(false)
         }
-    },[currentPswd, newPassword, setError, isStrongPassword])
+    },[currentPswd, newPassword, setError, onSuccess])
     //====================================
   return (
     <form id='editPswdForm' method='PATCH' onSubmit={editPswd} aria-busy={loading} aria-labelledby='formHeading'>
@@ -158,6 +165,8 @@ export default function EditPassword(
                 className='input'
                 placeholder='NEW PASSWORD'
                 required
+                minLength={8}
+                autoComplete='new-password'
                 type={showNewPswd ? 'text' : 'password'}
                 name='newPassword'
                 value={newPassword}
@@ -172,6 +181,7 @@ export default function EditPassword(
                 id='showPswdBtn2'
                 onClick={() => setShowNewPswd((prev) => !prev)}
                 // ARIA ATTRIBUTES:
+                aria-label={showNewPswd ? 'Hide Password': 'Show Password'}
                 aria-pressed={showNewPswd}
                 aria-expanded={showNewPswd}
                 >

@@ -17,4 +17,50 @@ const ADMIN_MIN_ACCOUNT_AGE_MS = 24 * 60 * 60 * 1000;// User for 1 day during de
 // Declined or cleared moderator/admin offers are offered again after this long
 const ROLE_REOFFER_MS = 183 * 24 * 60 * 60 * 1000;// ~6 months
 
-module.exports ={ emailRegex, phoneRegex, PROVINCES, USER_MIN_AGE, ADMIN_MIN_AGE, ADMIN_MIN_ACCOUNT_AGE_MS, ROLE_REOFFER_MS}
+// =========USER HELPERS============
+// Age in full years from a Date (null if invalid)
+const calculateAge = (dob) => {
+    const date = dob instanceof Date ? dob : new Date(dob);
+    if (Number.isNaN(date.getTime())) return null;
+    const today = new Date();
+    let age = today.getFullYear() - date.getFullYear();
+    const m = today.getMonth() - date.getMonth();
+    if (m < 0 || (m === 0 && today.getDate() < date.getDate())) age--;
+    return age;
+};
+
+/* Reason the user cannot receive the moderator/admin offer right now,
+or null if the offer is available. Used by /setRole, /decline and toPublicUser */
+const roleOfferBlockReason = (user) => {
+    if (user.role !== 'commuter') return 'You already have an elevated role';
+    const age = calculateAge(user.dateOfBirth);
+    if (age === null || age < ADMIN_MIN_AGE) return `You must be at least ${ADMIN_MIN_AGE} years old to become a moderator or admin`;
+    const createdAt = user.createdAt ? new Date(user.createdAt).getTime() : NaN;
+    if (Number.isNaN(createdAt) || Date.now() - createdAt < ADMIN_MIN_ACCOUNT_AGE_MS) {
+        return 'Your account is too new to become a moderator or admin. Please try again later';
+    }
+    const status = user.roleOfferStatus || 'pending';
+    if (status === 'declined' || status === 'cleared') {
+        const respondedAt = user.roleOfferRespondedAt ? new Date(user.roleOfferRespondedAt).getTime() : 0;
+        if (Date.now() - respondedAt < ROLE_REOFFER_MS) return 'The moderator/admin offer is not available yet';
+    }
+    return null;
+};
+const isRoleOfferAvailable = (user) => roleOfferBlockReason(user) === null;
+
+// Shape the user data sent back to the client (never includes the password)
+const toPublicUser = (user) => ({
+    id: user._id,
+    username: user.username,
+    fullName: user.fullName,
+    contactDetails: user.contactDetails,
+    address: user.address,
+    dateOfBirth: user.dateOfBirth,
+    role: user.role,
+    roleOfferStatus: user.roleOfferStatus || 'pending',
+    roleOfferAvailable: isRoleOfferAvailable(user),// Show the moderator/admin offer notification
+    reputation: user.reputation,
+    createdAt: user.createdAt,
+});
+
+module.exports ={ emailRegex, phoneRegex, PROVINCES, USER_MIN_AGE, ADMIN_MIN_AGE, ADMIN_MIN_ACCOUNT_AGE_MS, ROLE_REOFFER_MS, calculateAge, roleOfferBlockReason, isRoleOfferAvailable, toPublicUser}
