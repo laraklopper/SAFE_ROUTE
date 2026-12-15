@@ -1,36 +1,137 @@
-import React, { useState } from 'react'
+import React, { useCallback, useState } from 'react'
 import '../styles/componentsCss/EditPswdForm.css'
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
-import { Eye, EyeOff } from 'lucide-react';
-export default function EditPassword() {
-    const [showCurrPswd, setShowCurrPswd] = useState(false)
+import { Eye, EyeOff, RotateCcw } from 'lucide-react';
+export default function EditPassword(
+    {
+        setError
+    }
+) {
     const [currentPswd, setCurrentPswd] = useState('')
+    const [showCurrPswd, setShowCurrPswd] = useState(false)
     const [newPassword, setNewPassword] = useState('')
-
     const [showNewPswd, setShowNewPswd] = useState(false)
+    
+    const [pswdMsg, setPswdMsg] = useState(false)
+    // Tracks whether the password update request is in progress.
+    const [loading, setLoading] = useState(false)// Used to disable buttons and display a loading message while saving.
+
+
+    const isStrongPassword =useCallback((pwd)=> {
+        return /^(?=.*[!@#$%^&*(),.?":{}|<>])[A-Za-z\d!@#$%^&*(),.?":{}|<>]{8,}$/ //Regex pattern to check for at least 8 characters and one special character
+            .test(
+                String(pwd || '')// Ensure pwd is a string before testing
+            );
+    },[])
+     //Function to reset editPassword form
+    const resetForm = useCallback(() => {
+        const confirmReset = window.confirm(
+            "Are you sure you want to clear the form?"
+        )
+        if (!confirmReset) return;// If user cancels, exit the function
+        setCurrentPswd('');
+        setNewPassword('')
+        setError?.(null)
+    },[setError])
+
+    //===========REQUESTS/CALLBACKS=================
+    const editPswd = useCallback(async (e) => {
+        e.preventDefault()//Prevent default form submission
+        setLoading(true)
+        setError?.(null)
+        try {
+              if (!currentPswd || !newPassword) {
+                const msg = 'Both current and new passwords are required.';
+                setError?.(msg);// Set the error state to display the error in the UI
+                alert(msg);// Alert the user of the error
+                return;// Exit the function early
+            }
+              if (newPassword === currentPswd) {
+                const msg = 'New password must be different from the current password.';// Error message
+                setError?.(msg);// Set the error state to display the error in the UI
+                alert(msg);// Alert user of error
+                return;// Exit the function early
+            }
+              if (!isStrongPassword(newPassword)) {
+                const msg = //Message for weak password
+                    'New password must be at least 8 characters long and include at least one special character.';
+                setError?.(msg);// Set the error state to display the error in the UI
+                alert(msg);// Alert user of error
+                return;// Exit the function early
+            }
+            const token = localStorage.getItem('token')
+            const response = await fetch ('http://localhost:3001/users/editPassword',{
+                method: 'PATCH',//HTTP request method
+                mode: 'cors',// Enable Cross-origin resource sharing
+                headers: {
+                    'Content-Type': 'application/json',// Specify the Content-Type in the request payload
+                    'Authorization': `Bearer ${token}`,// Attach JWT token for authorization
+                },
+                body: JSON.stringify({// Convert the password data to a JSON string
+                    currentPswd,
+                    newPassword
+                })
+            })
+             const data = await response.json().catch(() => ({}));// Safely parse the JSON response (avoid crash if server returns non-JSON)
+              if (!response.ok) {
+                const errorMessage = data.message || 'Failed to change password.';
+                setError?.(errorMessage);// Set the error state to display the error in the UI
+                alert(errorMessage);// Alert user of error
+                return;// Exit the function early
+            }
+
+            // Clear form fields directly — avoids the window.confirm in resetForm
+            setCurrentPswd('');
+            setNewPassword('');
+            setError?.(null);//Clear any previous error messages
+            console.log('[SUCCESS: EditPasswordForm.js] Password successfully changed');
+            setLoading(false);// Set loading to false after successful response
+            alert('Password changed successfully.');
+        } catch (error) {
+            const msg = error?.message || 'An error occurred while changing the password.';
+            setError?.(msg);
+            console.error('[ERROR: EditPasswordForm.js, editPassword]', msg);
+            alert('Error changing password');// Alert user of error
+        }finally{
+            setLoading(false)
+        }
+    },[currentPswd, newPassword, setError, isStrongPassword])
+    //====================================
   return (
-    <form id='editPswdForm' method='PATCH'>
-        <div>
-            <h3>EDIT PASSWORD:</h3>
+    <form id='editPswdForm' method='PATCH' onSubmit={editPswd} aria-busy={loading} aria-labelledby='formHeading'>
+        <div id='formHeadingBlock'>
+            <h3 id='formHeading'>EDIT PASSWORD:</h3>
         </div>
         <div id='editPasswordInput'>
-         <Stack gap={3}>
-      <div className="p-2">
-        <label>CURRENT PASSWORD:</label>
+        {/* STACK 1 */}
+         <Stack gap={3} id='editPswdStack1'>
+      <div className="p-2" id='currentPswdBlock1'>
+        <label className='editPswdLabel'>CURRENT PASSWORD:</label>
         <div className='inputDiv'>
             <input
                 className='input'
                 type={showCurrPswd ? 'text' : 'password'}
                 placeholder='CURRENT PASSWORD'
+                required
+                autoComplete='current-password'
                 name='currentPswd'
                 value={currentPswd}
                 onChange={(e) => setCurrentPswd(e.target.value)}
+                onFocus={() => setPswdMsg(true)}
+                onBlur={() => setPswdMsg(false)}
+                // ARIA ATTRIBUTES:
+                // aria-label=''
+                aria-required='true'
             />
             <Button
             variant='warning'
             id='showPswdBtn'
             onClick={() => setShowCurrPswd((prev) => !prev)}
+            aria-label={showCurrPswd ? 'Hide Password': 'Show Password'}
+            aria-pressed={showCurrPswd}
+            aria-expanded={showCurrPswd}
+            // aria-controls=''
             >
             {showCurrPswd ? (
                 <>
@@ -38,52 +139,92 @@ export default function EditPassword() {
                 </>
             ): (
                 <>
-<Eye/>
+                    <Eye/>
                 </>
             )}
                 
             </Button>
         </div>
       </div>
-      <div className="p-2">Second item</div>
-      <div className="p-2">Third item</div>
-    </Stack>
- <Stack gap={3}>
-      <div className="p-2">
-        <label className='editPswdLabel'>NEW PASSWORD:</label>
-        <div className='inputDiv'>
-            <input
-            className='input'
-            type={showNewPswd ? 'text' : 'password'}
-            name='newPassword'
-            value={newPassword}
-            onChange={(e) => setNewPassword(e.target.value)}
-            />
-            <Button
-            variant='warning'
-            id='showPswdBtn2'
-            onClick={() => setShowNewPswd((prev) => !prev)}
-            >
-     {showNewPswd ? (
-                <>
-                    <EyeOff/>
-                </>
-            ): (
-                <>
-<Eye/>
-                </>
+      {/* Error message */}
+      {/* <div className="p-2" id='currentPswdError'></div> */}
+        </Stack>
+        {/* STACK 2 */}
+        <Stack gap={3} id='editPswdStack2'>
+        <div className="p-2" id='editNewPswdBlock1'>
+            <label className='editPswdLabel'>NEW PASSWORD:</label>
+            <div className='inputDiv'>
+                <input
+                className='input'
+                type={showNewPswd ? 'text' : 'password'}
+                name='newPassword'
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                onFocus={() => setPswdMsg(true)}
+                onBlur={() => setPswdMsg(false)}
+                // ARIA ATTRIBUTES:
+                
+                />
+                <Button
+                variant='warning'
+                id='showPswdBtn2'
+                onClick={() => setShowNewPswd((prev) => !prev)}
+                // ARIA ATTRIBUTES:
+                aria-pressed={showNewPswd}
+                aria-expanded={showNewPswd}
+                >
+                {showNewPswd ? (
+                    <>
+                        <EyeOff aria-hidden='true' focusable='false'/>
+                    </>
+                    ): (
+                    <>
+                        <Eye aria-hidden='true' focusable='false'/>
+                    </>
+                )}
+                </Button>
+            </div>
+        </div>
+        {/* Error Message */}
+        {/* <div className="p-2">Second item</div> */}
+        </Stack>
+        {/* STACK 3 */}
+            <Stack gap={3} id='editPswdStack4'>
+                <div className="p-2">
+                    <label>CONFIRM PASSWORD</label>
+                </div>
+                
+                {pswdMsg && (
+                <div className="p-2" aria-live='polite'>
+                    <h6 className='msgText' aria-label='Password Message Text'>
+                        We will never share <br/>your password
+                    </h6>
+                </div>
             )}
-            </Button>
+            </Stack>
         </div>
+        {/* ========END OF INPUT============== */}
+        {/* STACK 4 */}
+         <Stack gap={3} id='editPswdStack4'>
+      <div className="p-2">
+        <Button
+        variant='light'
+        id='editPswdBtn'
+        type='submit'
+        disabled={loading}
+        />
       </div>
-      <div className="p-2">Second item</div>
-      <div className="p-2">Third item</div>
-    </Stack>
-        </div>
-         <Stack gap={3}>
-      <div className="p-2">First item</div>
-      <div className="p-2">Second item</div>
-      <div className="p-2">Third item</div>
+      <div className="p-2">
+        <Button
+        variant='danger'
+        id='clearFormBtn'
+        onClick={resetForm}
+        type='button'
+        >
+            <RotateCcw aria-hidden='true' focusable='false'/> RESET FORM
+        </Button>
+      </div>
+    
     </Stack>
     </form>
   )

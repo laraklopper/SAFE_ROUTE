@@ -8,7 +8,7 @@ import ProfilePanal from '../components/ProfilePanal';
 import EditPassword from '../components/EditPassword';
 
 export default function Profile(
-  {loggedIn, currentUser, logout}
+  {loggedIn, currentUser, logout, setError}
 ) {
   const [updateProfile, setUpdateProfile] = useState(false)
   const [updatePassword, setUpdatePassword] = useState(false)
@@ -38,32 +38,34 @@ export default function Profile(
           />
         </Col>
       </Row>
-      <div>
-
-      
+      <div id='editPanal'>
       {updateProfile && (
-        <div>
+        <div id='editProfilePanal'>
           <Row>
             <Col>
+            <div id='editProfileFormPanal'>
               UpdateProfile
+            </div>
             </Col>
           </Row>
         </div>
       )}
       {updatePassword && (
-        <div>
+        <div id='editPswdPanal'>
           <Row id='updatePswdRow'>
             <Col id='updatePswdCol1'/>
         <Col xs={6} id='updatePswdCol2'>
-          <div>
-            <EditPassword/>
+          <div id='editPswdFormPanal'>
+            <EditPassword
+              setError={setError}
+            />
           </div>
         </Col>
         <Col id='updatePswdCol3'/>
           </Row>
         </div>
       )}
-</div>
+      </div>
         </div>
       </section>
       <Footer loggedIn={loggedIn} logout={logout}/>
