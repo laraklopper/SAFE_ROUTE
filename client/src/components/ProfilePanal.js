@@ -2,6 +2,7 @@ import React from 'react'
 import '../styles/componentsCss/Details.css'
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
+import { dateDisplay } from '../util/dateFunctions';
 export default function ProfilePanal(
     {
         currentUser,
@@ -97,7 +98,7 @@ export default function ProfilePanal(
       <div className="p-2">
          <span className='detailSpan'>
             <p className='detailLabel'>DATE OF BIRTH:</p>
-            <p className='detailValue'>{currentUser.dateOfBirth}</p>
+            <p className='detailValue'>{dateDisplay(currentUser.dateOfBirth)}</p>
         </span>
       </div>
       <div className="p-2">
