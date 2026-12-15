@@ -10,7 +10,7 @@ All routes require a valid JWT token in the Authorization header for user author
 */
 const express = require('express');
 const User = require('../models/userSchema');
-const { checkJwtToken, checkPassword } = require('./middleware');
+const { checkJwtToken, checkPassword, generalRateLimiter } = require('./middleware');
 
 const router = express.Router()
 
@@ -46,11 +46,36 @@ router.get('/fetchUsers' , checkJwtToken, async (req, res) => {
     }
 })
 
+
+/*──────────────────────────── PATCH ROUTES ───────────────────────────────────
+   PATCH: UPDATE — Used to partially update information in the database
+────────────────────────────────────────────────────────────────────────────────*/
 router.patch('/editProfile', async (req,res) => {
     try {
-        
+       const userId = req.user.userId; 
+       const body = req.body || {};
+
+       const updates = {};// Dotted paths so only the sent nested fields are changed, e.g. { 'address.city': 'Durban' }
+        // Conditional rendering to check that there is something to update
+       if (Object.keys(updates).length === 0) {
+            console.error('[ERROR: userRoutes.js, /editProfile] No changes sent');
+            return res.status(400).json({ success: false, message: 'No changes to save.' });
+        }
+const updatedUser = await User.findByIdAndUpdate(
+            userId,
+            {$set: updates}
+)
+             // Conditional rendering to check if user exists
+        if (!updatedUser) {
+            console.error('[ERROR: userRoutes.js, /editProfile] User not found');
+            return res.status(404).json({ success: false, message: 'User not found.' });
+        }
+
+        console.log(`[SUCCESS: userRoutes.js, /editProfile] Profile updated for user: ${userId}`, Object.keys(updates));
+        return res.status(200).json({ success: true, message: 'Profile updated successfully.', user: updatedUser });
     } catch (error) {
-        
+        console.error('[ERROR: userRoutes.js, /editProfile]', error.message);
+        return res.status(500).json({ success: false, message: 'Internal Server Error' });
     }
 })
 // Route to update user password
@@ -72,8 +97,33 @@ router.patch('/editPassword', checkJwtToken, checkPassword, async (req, res) => 
             return res.status(200).json({ message: 'Password changed successfully.' });// Return a success response
 
     } catch (error) {
-        onsole.error('[ERROR: userRoutes.js, /editPassword]', error.message);
+        console.error('[ERROR: userRoutes.js, /editPassword]', error.message);
             res.status(500).json({ success: false, message: 'Internal Server Error' });
+    }
+})
+
+/*──────────────────────────── DELETE ROUTES ──────────────────────────────────
+   DELETE: DELETE — Used to remove information from the database
+────────────────────────────────────────────────────────────────────────────────*/
+router.delete('/deleteUser/:id', generalRateLimiter, checkJwtToken, async (req,res) => {
+    try {
+       const userId = req.user.userId;// Set by generateToken in middleware.js
+                // Conditional rendering to make sure users can only delete their own profile
+        if (req.params.id !== String(userId)) {
+            console.error(`[ERROR: userRoutes.js, DELETE /deleteUser] User ${userId} tried to delete user ${req.params.id}`);
+            return res.status(403).json({ success: false, message: 'You can only delete your own profile.' });
+        }
+        const deletedUser = await User.findByIdAndDelete(userId);
+         if (!deletedUser) {
+            console.error('[ERROR: userRoutes.js, DELETE /deleteUser] User not found');
+            return res.status(404).json({ success: false, message: 'User not found.' });
+        }
+
+        console.log(`[SUCCESS: userRoutes.js, DELETE /deleteUser] Profile deleted for user: ${userId}`);
+        return res.status(200).json({ success: true, message: 'Profile deleted successfully.' });
+    } catch (error) {
+        console.error('[ERROR: userRoutes.js, DELETE /deleteUser]', error.message);
+        return res.status(500).json({ success: false, message: 'Error deleting profile.' });
     }
 })
 module.exports = router
