@@ -15,3 +15,17 @@ export const PASSWORD_REGEX = /^(?=.*[^A-Za-z0-9]).{8,}$/
 export const RequiredMark = () => (
     <Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' />
 )
+
+export const ALERT_BODY = {
+    anonymous: false,
+    category: '',
+    description: '',
+    location: '',// Optional readable location (street, suburb, landmark)
+    address: {
+        city: '',
+        province: '',
+    },
+    date: '',// YYYY-MM-DD, date the incident happened
+    media: [],// File objects from the media input
+    // isVerified: false
+}
