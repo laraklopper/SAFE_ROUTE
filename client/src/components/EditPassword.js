@@ -156,6 +156,8 @@ export default function EditPassword(
             <div className='inputDiv'>
                 <input
                 className='input'
+                placeholder='NEW PASSWORD'
+                required
                 type={showNewPswd ? 'text' : 'password'}
                 name='newPassword'
                 value={newPassword}
@@ -163,7 +165,7 @@ export default function EditPassword(
                 onFocus={() => setPswdMsg(true)}
                 onBlur={() => setPswdMsg(false)}
                 // ARIA ATTRIBUTES:
-                
+                aria-label='NEW PASSWORD'
                 />
                 <Button
                 variant='warning'
@@ -184,37 +186,33 @@ export default function EditPassword(
                 )}
                 </Button>
             </div>
-        </div>
-        {/* Error Message */}
-        {/* <div className="p-2">Second item</div> */}
-        </Stack>
-        {/* STACK 3 */}
-            <Stack gap={3} id='editPswdStack4'>
-                <div className="p-2">
-                    <label>CONFIRM PASSWORD</label>
-                </div>
-                
-                {pswdMsg && (
+               {pswdMsg && (
                 <div className="p-2" aria-live='polite'>
                     <h6 className='msgText' aria-label='Password Message Text'>
                         We will never share <br/>your password
                     </h6>
                 </div>
             )}
-            </Stack>
+        </div>
+        {/* Error Message */}
+        {/* <div className="p-2">Second item</div> */}
+        </Stack>
         </div>
         {/* ========END OF INPUT============== */}
-        {/* STACK 4 */}
-         <Stack gap={3} id='editPswdStack4'>
-      <div className="p-2">
+        {/* STACK 3 */}
+         <Stack gap={3} id='editPswdStack3'>
+      <div className="p-2" id='submitBtnBlock'>
         <Button
         variant='light'
         id='editPswdBtn'
         type='submit'
         disabled={loading}
-        />
+        aria-label={loading ? 'Submitting' : 'CHANGE PASSWORD'}
+        >
+            {loading ? 'Submitting' : 'CHANGE PASSWORD'}
+        </Button>
       </div>
-      <div className="p-2">
+      <div className="p-2" id='clearBtnBlock'>
         <Button
         variant='danger'
         id='clearFormBtn'
