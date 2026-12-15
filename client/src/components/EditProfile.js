@@ -5,7 +5,7 @@ import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
 import { MapPin, Phone, RotateCcw } from 'lucide-react';
 import { emptyProfileForm } from '../util/userUtil';
-import { RequiredMark } from '../util/formUtil';
+import { PROVINCES, RequiredMark } from '../util/formUtil';
 
 export default function EditProfile(
     {currentUser}
@@ -162,10 +162,31 @@ const handleConsentChange = (event) => {
             <fieldset id='editProfileGroup3'>
                 <legend><MapPin aria-hidden='true' focusable='false'/>Edit Address Details</legend>
                 {/* STACK 5 */}
-                <Stack direction="horizontal" gap={3} id='editProfileStack5'>
-      <div className="p-2"></div>
-      <div className="p-2 ms-auto">Second item</div>
-      <div className="p-2">Third item</div>
+                <Stack gap={3} id='editProfileStack5'>
+      <div className="p-2" id='editAddressBlock1'>
+        <label className='editUserLabel'>UPDATE CITY/TOWN:</label>
+        <input
+        className='input'
+        name=''
+        value={editUserData.address.city}
+        placeholder={currentUser.address.city}
+        />
+      </div>
+      <div className="p-2" id='editAddressBlock2'>
+        <label className='editUserLabel'>UPDATE PROVINCE:</label>
+            <select
+            className='input'
+            // id=''
+            name='address.city'
+            value={editUserData.address.province}
+            onChange={handleInputChange}
+            >
+                <option>{currentUser.address.province}</option>
+                {PROVINCES.map && ((prov) => {
+                    <option key={prov} value={prov}>{prov}</option>
+                })}
+            </select>
+      </div>
     </Stack>
             </fieldset>
             {/* GROUP 4 */}

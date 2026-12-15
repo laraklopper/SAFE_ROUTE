@@ -120,6 +120,14 @@
      letter-spacing: 2px;
      text-transform: uppercase;
 }
+#editAddressBlock1,
+#editAddressBlock2{
+        display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0px;
+    padding: 0px;
+}
 /* GROUP 4 */
 #editProfileGroup4{
      display: flex;
