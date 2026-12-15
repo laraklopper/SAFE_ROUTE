@@ -7,12 +7,15 @@ import Footer from '../components/Footer'
 import ProfilePanal from '../components/ProfilePanal';
 import EditPassword from '../components/EditPassword';
 import EditProfile from '../components/EditProfile';
+import { emptyProfileForm } from '../util/userUtil';
 
 export default function Profile(
   {loggedIn, currentUser, logout, setError}
 ) {
+  const [editUserData, setEditUserData] = useState(emptyProfileForm)
   const [updateProfile, setUpdateProfile] = useState(false)
   const [updatePassword, setUpdatePassword] = useState(false)
+  const [loadingEdit, setLoadingEdit] = useState(false)
 
   const toggleEditProfile = useCallback(() => {
     setUpdateProfile((prev) => !prev)
@@ -22,6 +25,16 @@ export default function Profile(
     const toggleEditPassword = useCallback(() => {
     setUpdatePassword((prev) => !prev)
     setUpdateProfile(false)
+  },[])
+  
+  const editProfile = useCallback(() => {
+    setError?.(null)// Clear old errors
+    setLoadingEdit(true)// Display loading state while saving
+    try {
+      
+    } catch (error) {
+      
+    }
   },[])
   return (
     <div id='pageContainer' role='main'>
@@ -48,6 +61,10 @@ export default function Profile(
             <div id='editProfileFormPanal'>
               <EditProfile
                 currentUser={currentUser}
+                editProfile={editProfile}
+                loadingEdit={loadingEdit}
+               editUserData={editUserData}
+                setEditUserData={setEditUserData}
               />
             </div>
             </Col>

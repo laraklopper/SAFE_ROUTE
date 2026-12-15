@@ -45,6 +45,14 @@ router.get('/fetchUsers' , checkJwtToken, async (req, res) => {
         return res.status(500).json({ message: 'Internal Server Error', error: error.message });// Return a 500 (Internal Server Error) status code with a message
     }
 })
+
+router.patch('/editProfile', async (req,res) => {
+    try {
+        
+    } catch (error) {
+        
+    }
+})
 // Route to update user password
 router.patch('/editPassword', checkJwtToken, checkPassword, async (req, res) => {
     try {

@@ -1,24 +1,40 @@
+//EditProfile.js
+//IMPORT REQUIRED MODULES AND PACKAGES
 import React, { useCallback, useState } from 'react'
+// IMPORT CSS STYLESHEETS
 import '../styles/componentsCss/EditProfileForm.css'
 import '../styles/componentsCss/FormSetup.css'
+// IMPORT BOOTSTRAP COMPONENTS
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
+// IMPORT ICONS FROM LUCIDE-REACT
 import { MapPin, Phone, RotateCcw } from 'lucide-react';
+// IMPORT UTILITY FUNCTIONS
 import { emptyProfileForm } from '../util/userUtil';
 import { PROVINCES, RequiredMark } from '../util/formUtil';
 
-export default function EditProfile(
-    {currentUser}
+//EditProfile function component
+export default function EditProfile(//Export default EditProfile.js function component
+    {//PROPS PASSED FROM PARENT COMPONENT(Profile.js)
+        currentUser, 
+        editUserData, 
+        setEditUserData, 
+        editProfile, 
+        loadingEdit
+    }
 ) {
-    const [editUserData, setEditUserData] = useState(emptyProfileForm)
+    //===========STATE VARIABLES==================
     const [contactMsg, setContactMsg] = useState(false)
 
-    
+    //========EVENT LISTENERS===================
+  //Function to clear form
     const resetForm = useCallback(() => {
          const confirmClear = window.confirm('Are you sure you want to clear the form?');
-    if (!confirmClear) return;// If user cancels, exit the function
-    setEditUserData(emptyProfileForm)
-    },[])
+        if (!confirmClear) return;// If user cancels, exit the function
+        setEditUserData(emptyProfileForm)
+    },[setEditUserData])
+
+    //Function to handle input changes
     const handleInputChange = (event) => {
     const { name, value } = event.target;
     if (name.includes('.')) {// Check if the input name represents a nested object field
@@ -31,13 +47,14 @@ export default function EditProfile(
         }
       }))
     } else {
-        // Update normal top-level (not nested) fields
+    // Update normal top-level (not nested) fields
       setEditUserData((prev) => ({
          ...prev, 
          [name]: value 
         }))
     }
   }
+  //Function to handle changes in the consent checkbox
 const handleConsentChange = (event) => {
     const { checked } = event.target;
     setEditUserData((prev) => ({ 
@@ -46,19 +63,29 @@ const handleConsentChange = (event) => {
     }))
   }
 
+  //Function for form submission
+  const handleUpdate = (e) => {
+    e.preventDefault()
+    editProfile()
+  }
 
+  //=================JSX RENDERING=============================//
   return (
-    <form id='editProfileForm'>
+    <form id='editProfileForm' onSubmit={handleUpdate} method='PATCH' aria-labelledby='formTitle' aria-busy={loadingEdit}>
+    {/* --------Screen Reader Heading------------ */}
+    <p className='visually-hidden' id='formTitle'>EDIT PROFILE FORM:</p>
         <div id='formHeadingBlock'>
             <h3 id='formHeaing'>EDIT PROFILE:</h3>
         </div>
+        {/* =======INPUT=================== */}
         <div id='editProfileInput'>
+        {/* GROUP 1: Edit username + FullName */}
             <fieldset id='editProfileGroup1'>
                 <legend>Basic User Details</legend>
                 {/* STACK 1 */}
                 <Stack direction="horizontal" gap={3} id='editProfileStack1'>
       <div className="p-2" id='editUsernameBlock'>
-      {/* USERNAME: */}
+      {/* USERNAME: value={editUserData.username}*/}
         <label className='editUserLabel'>EDIT USERNAME</label>
         <div className='inputDiv'>
             <input
@@ -68,6 +95,9 @@ const handleConsentChange = (event) => {
                 name='username'
                 value={editUserData.username}
                 onChange={handleInputChange}
+                // ARIA ATTRIBUTES:
+                // aria-label=''
+                aria-required='true'
             />
         </div>
       </div>
@@ -86,11 +116,14 @@ const handleConsentChange = (event) => {
                 className='input'
                 type='text'
                 // id=''
+                autoComplete='given-name'
                 placeholder={currentUser.fullName.firstName || 'FIRST NAME'}
                 name='fullName.firstName'
                 value={editUserData.fullName.firstName}
                 onChange={handleInputChange}
                 // ARIA ATTRIBUTES:
+                // aria-label=''
+                aria-required='false'
             />
         </div> 
         {/* LAST NAME value={editUserData.fullName.lastName} */}
@@ -99,11 +132,13 @@ const handleConsentChange = (event) => {
             <input
                 className='input'
                 // id=''
+                autoComplete='family-name'
                 placeholder={currentUser.fullName.lastName || 'LAST NAME'}
                 name='fullName.lastName'
                 value={editUserData.fullName.lastName}
                 onChange={handleInputChange}
                 // ARIA ATTRIBUTES:
+                aria-required='false'
             />
         </div>
       </div>
@@ -111,17 +146,19 @@ const handleConsentChange = (event) => {
       <div className="p-2"/>
     </Stack>
             </fieldset>
-            {/* GROUP 2 */}
+            {/* GROUP 2 : CONTACT DETAILS*/}
             <fieldset id='editProfileGroup2'>
             <legend> <Phone size={16} fontWeight={700} aria-hidden='true' focusable='false'/> Edit Contact Details</legend>
                  {/* STACK 3 */}
                  <Stack direction="horizontal" gap={3} id='editProfileStack3'>
       <div className="p-2" id='editContactBlock1'>
+      {/* EMAIL: value={} */}
         <label className='editUserLabel'>EDIT EMAIL:</label>
         <div className='inputDiv'>
             <input
             className='input'
             type='email'
+            // autoComplete=''
             placeholder={currentUser.contactDetails.email}
             name='contactDetails.email'
             value={editUserData.contactDetails.email}
@@ -169,25 +206,39 @@ const handleConsentChange = (event) => {
                 <legend><MapPin aria-hidden='true' focusable='false'/>Edit Address Details</legend>
                 {/* STACK 5 */}
                 <Stack gap={3} id='editProfileStack5'>
+                {/* CITY/TOWN : value={editUserData.address.city}*/}
       <div className="p-2" id='editAddressBlock1'>
-        <label className='editUserLabel'>UPDATE CITY/TOWN:</label>
+        <label className='editUserLabel' htmlFor=''>UPDATE CITY/TOWN:</label>
         <input
         className='input'
-        name=''
-        value={editUserData.address.city}
+        // id=''
+        // autoComplete=''
         placeholder={currentUser.address.city}
+        name='address.city'
+        value={editUserData.address.city}
+        onChange={handleInputChange}
+        // ARIA ATTRIBUTES:
+        // aria-label=''
+        aria-required='false'
         />
       </div>
       <div className="p-2" id='editAddressBlock2'>
-        <label className='editUserLabel'>UPDATE PROVINCE:</label>
+      {/* UPDATE PROVINCE: select: value={editUserData.address.province} 
+      option= value={''}
+      option= value={prov}
+      */}
+        <label className='editUserLabel' htmlFor=''>UPDATE PROVINCE:</label>
             <select
             className='input'
             // id=''
             name='address.city'
             value={editUserData.address.province}
             onChange={handleInputChange}
+            // ARIA ATTRIBUTES:
+            // aria-label=''
+            aria-required='false'
             >
-                <option>{currentUser.address.province}</option>
+                <option value={''}>{currentUser.address.province}</option>
                 {PROVINCES.map && ((prov) => {
                     <option key={prov} value={prov}>{prov}</option>
                 })}
@@ -195,7 +246,7 @@ const handleConsentChange = (event) => {
       </div>
     </Stack>
             </fieldset>
-            {/* GROUP 4 */}
+            {/* GROUP 4: admin data consent + hidden readonly role */}
             <fieldset id='editProfileGroup4'>
                 <legend>REQUIRED Admin data consent</legend>
                 {/* STACK 6 */}
@@ -219,8 +270,9 @@ const handleConsentChange = (event) => {
       <div className="p-2 ms-auto"/>
       <div className="p-2"/>
     </Stack>
-    {/* STACK 8 */}
-    <Stack direction="horizontal" gap={3} id='editProfileStack8'>
+    {/* STACK 8 (hidden)*/}
+    <Stack direction="horizontal" gap={3} id='editProfileStack8' hidden>
+    {/* ROLE value={currentUser.role} (hidden) */}
       <div className="p-2" id='editRoleBlock'>
         <label className='editUserLabel'>ROLE:</label>
         <div className='inputDiv'>
@@ -257,9 +309,11 @@ const handleConsentChange = (event) => {
         variant='light'
         id='editProfileBtn'
         type='submit'
-        // disabled={}
+        disabled={loadingEdit}
+        // ARIA ATTRIBUTES
+        aria-label={loadingEdit ? 'Updating profile...': 'EDIT PROFILE'}
         >
-            EDIT PROFILE
+            {loadingEdit ? 'Updating profile...': 'EDIT PROFILE'}
         </Button>
       </div>
       <div className="vr" />
@@ -267,7 +321,12 @@ const handleConsentChange = (event) => {
         <Button
         variant='danger'
         id='clearFormBtn'
+        type='button'
         onClick={resetForm}
+        disabled={loadingEdit}
+        // ARIA ATTRIBUTES:
+        aria-disabled={loadingEdit}
+        aria-label='RESET EDIT PROFILE FORM'
         >
             <RotateCcw aria-hidden='true' focusable='false'/>RESET FORM
         </Button>
