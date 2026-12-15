@@ -10,7 +10,7 @@ All routes require a valid JWT token in the Authorization header for user author
 */
 const express = require('express');
 const User = require('../models/userSchema');
-const { checkJwtToken } = require('./middleware');
+const { checkJwtToken, checkPassword } = require('./middleware');
 
 const router = express.Router()
 
@@ -45,5 +45,27 @@ router.get('/fetchUsers' , checkJwtToken, async (req, res) => {
         return res.status(500).json({ message: 'Internal Server Error', error: error.message });// Return a 500 (Internal Server Error) status code with a message
     }
 })
+// Route to update user password
+router.patch('/editPassword', checkJwtToken, checkPassword, async (req, res) => {
+    try {
+         const { currentPassword, newPassword } = req.body || {};
+         const user = await User.findById(userId)
+                .select('+password')// Include the password field for comparison
+                .exec();// Execute the query
+                // Conditional rendering to check if user exists
+            if (!user) {
+                console.error('[ERROR: userRoutes.js, /editPassword] User not found');
+                return res.status(404).json({ message: 'User not found.' });
+            }
+            user.password = newPassword;
+            await user.save();// Save the updated user
 
+            console.log(`[INFO: userRoutes.js, /editPassword] Password updated for user: ${userId}`);
+            return res.status(200).json({ message: 'Password changed successfully.' });// Return a success response
+
+    } catch (error) {
+        onsole.error('[ERROR: userRoutes.js, /editPassword]', error.message);
+            res.status(500).json({ success: false, message: 'Internal Server Error' });
+    }
+})
 module.exports = router
