@@ -35,13 +35,24 @@
     justify-content: center;
     gap: 5px;
 }
+#reqInfoBlock{
+    display: flex;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+    gap: 5px;
+}
 /* TEXT */
+.reqInfoText,
 .inputMsg{
     margin: 0px;
     padding: 0px;
       font-family: "EB Garamond", serif;
       letter-spacing: 1px;
       font-weight: 600;
+}
+.reqInfoText{
+    text-transform: uppercase;
 }
 #clearFormBtn{
     display: flex;

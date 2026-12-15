@@ -13,5 +13,5 @@ export const PASSWORD_REGEX = /^(?=.*[^A-Za-z0-9]).{8,}$/
 
 // Red asterisk used to mark required fields
 export const RequiredMark = () => (
-    <small><Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' /></small>
+    <Asterisk color='#C22419' fontWeight={700} size={12} aria-hidden='true' focusable='false' />
 )
