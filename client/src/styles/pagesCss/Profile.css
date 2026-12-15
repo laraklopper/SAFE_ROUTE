@@ -16,12 +16,34 @@
     margin: 0px;
     padding: 10px;
 }
+#editPanal{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+#editProfilePanal{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: 0px;
+    padding: 10px;
+    
+}
+#editProfileFormPanal{
+    width: 100%;
+    margin: 0px;
+    padding: 10px;
+    background-color: #9E9E9E;
+}
+#editProfileCol2,
 #updatePswdCol2{
     display: flex;
     justify-content: center;
     margin: 0px;
     padding: 0px;
 }
+#editProfileCol1,
+#editProfileCol3,
 #updatePswdCol1,
 #updatePswdCol3{
     margin: 0px;

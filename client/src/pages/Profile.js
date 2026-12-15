@@ -42,12 +42,14 @@ export default function Profile(
       <div id='editPanal'>
       {updateProfile && (
         <div id='editProfilePanal'>
-          <Row>
-            <Col>
+          <Row id='editProfileRow'>
+          <Col id='editProfileCol1'/>
+            <Col md={10} xs={12} id='editProfileCol2'>
             <div id='editProfileFormPanal'>
               <EditProfile/>
             </div>
             </Col>
+            <Col id='editProfileCol3'/>
           </Row>
         </div>
       )}
