@@ -1,24 +1,50 @@
 const mongoose = require('mongoose');
-const { CATEGORIES, pointSchema, ALERT_STATUSES } = require('../util/alertUtil');
+const { CATEGORIES, pointSchema, ALERT_STATUSES, ALERT_LIVE_DAYS, DAY_MS } = require('../util/alertUtil');
 const { PROVINCES } = require('../util/userUtil');
 
 const alertSchema = new mongoose.Schema({
+    //Field for User who reported the alert
+    reportedBy: {
+        type: mongoose.SchemaTypes.ObjectId,
+        ref: 'User',
+        required: true,
+    },
+    //Optional field if user who reported the alert wants to be kept anonymous
+    //(reporter is hidden from other users except admin + moderator users)
+    isAnonymous: {
+        type: Boolean,
+        default: false
+    }, 
+    // Field for alert category
     category: {
         type: String,
         enum: CATEGORIES,
         required: [true, 'alert category is required'],
         trim: true,
     },
+    // Field for alert description
     description: {
         type: String,
         required: [true, 'alert description is required'],
         trim: true,
         maxlength: 500,
     },
+    // Field for alert date (when the incident happened, not when it was reported)
+    alertDate: {
+        type: Date,
+        required: [true, 'alert date is required'],
+        // Reject dates in the future
+        validate: {
+            validator: (d) => d <= new Date(),
+            message: 'alert date cannot be in the future' 
+        },
+    },//When it happened
+    //GEOGRAPHIC COORDINATES
     location: {
         type: pointSchema,
         required: [true, 'alert location is required'],
     },
+    // =========NESTED ADDRESS OBJECT============
     address: {
         city: {
             type: String,
@@ -34,28 +60,6 @@ const alertSchema = new mongoose.Schema({
                 enum: PROVINCES,
             },
         },
-        // Field for alert date (when the incident happened, not when it was reported)
-        alertDate: {
-            type: Date,
-            required: [true, 'alert date is required'],
-            // Reject dates in the future
-            validate: {
-                validator: (d) => d <= new Date(),
-                message: 'alert date cannot be in the future' 
-            },
-    },//When it happened
-    //Field for User who reported the alert
-    reportedBy: {
-        type: mongoose.SchemaTypes.ObjectId,
-        ref: 'User',
-        required: true,
-    },
-    //Optional field if user who reported the alert wants to be kept anonymous
-    //(reporter is hidden from other users except admin + moderator users)
-    isAnonymous: {
-        type: Boolean,
-        default: false
-    },
       //Field for how many users confirmed the alert/report
     //(should match confirmedBy.length so it can be read without loading the array)
     confirmationCount: {
@@ -76,23 +80,48 @@ const alertSchema = new mongoose.Schema({
             type: mongoose.SchemaTypes.ObjectId,
             ref: 'User',
         },
-        verificationDate: {
-             type: Date,
-              validate: {
+        //Field for verification date (cannot be in the future)
+        date:{
+            type: Date,
+            validate: {
                 validator: (d) => d <= new Date(),
                 message: 'verification cannot be in the future' },
         },
+        //Field for alert status (one of ALERT_STATUSES, starts as 'pending')
         status: {
             type: String,
             enum: ALERT_STATUSES,
             default: 'pending'
         },
     },
-    // expiryDate: {
-    //     type: Date
-    // },
+    expiryDate: {
+        type: Date
+    },
 }, {
     timestamps: true,
     toJSON: {virtuals: true},
     toObject: {virtuals: true}
 })
+
+// Before validation: if no expiry date is set, give the alert a default
+// expiry of ALERT_LIVE_DAYS after the incident date.
+alertSchema.pre('validate', function () {
+  if (!this.expiresAt && this.alertDate) {
+    this.expiresAt = new Date(this.alertDate.getTime() + ALERT_LIVE_DAYS * DAY_MS); // default: 7 days live
+  }
+});
+
+// ---------- Query helpers ----------
+// Chainable filter for alerts that should show on the live feed:
+// verified and not yet expired. Usage: Alert.find().live()
+/*alertSchema.query.live = function () {
+  return this.where({ 'verification.status': 'verified', expiresAt: { $gt: new Date() } }); // Alert.find().live()
+};*/
+
+// ---------- Methods ----------
+/*Safe JSON for a given viewer: hides reporter on anonymous alerts unless viewer is admin or the moderator.
+viewer is usually req.user from checkJwtToken ({ userId, username, isAdmin })*/
+alertSchema.methods.toPublicJSON = function (params) {
+    
+}
+module.exports = mongoose.model('Alert', alertSchema)

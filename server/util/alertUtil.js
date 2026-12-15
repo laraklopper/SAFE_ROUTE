@@ -3,7 +3,7 @@ const mongoose = require('mongoose');
 
 const CATEGORIES = ['Robbery', 'Hijacking ', 'Accident', 'Road Closure', 'Flooding', 'Pothole', 'Taxi-violence', 'Other']
 const ALERT_STATUSES = ['pending', 'verified', 'resolved', 'dismissed'];
-
+const ALERT_LIVE_DAYS = 7; // days an alert stays on the live feed
 // One day in milliseconds (used to calculate the expiry date)
 const DAY_MS = 24 * 60 * 60 * 1000;
 const isLngLat = ([lng, lat] = []) =>
@@ -28,4 +28,4 @@ const pointSchema = new mongoose.Schema({
   { _id: false } // no _id on the sub-document
 )
 
-module.exports = {pointSchema, DAY_MS, ALERT_STATUSES, CATEGORIES}
+module.exports = {pointSchema, DAY_MS, ALERT_STATUSES, CATEGORIES, ALERT_LIVE_DAYS}
