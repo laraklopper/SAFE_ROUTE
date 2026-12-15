@@ -186,8 +186,26 @@ const checkPassword = (req, res, next) => {
     return next();// Call the next middleware or route handler
 }
 
+/*Rate limiter middleware to limit password updates*/
+const passwordUpdateRateLimiter = rateLimit({
+    windowMs: 60 * 60 * 1000, // 1 hour
+    max: 3, // Limit each IP to 3 password updates per hour
+    message: 'Too many password update attempts, please try again later',//Counts all password update attempts
+    standardHeaders: true,
+    legacyHeaders: false,
+    handler: (req, res) => {
+        console.warn(`[WARN: middleware.js, passwordUpdateRateLimiter] Rate limit exceeded for IP: ${req.ip}`);
+        res.status(429).json({//Respond with a 429 (To many requests) status code and an error message
+            success: false,// Indicate that the request was unsuccessful
+            message: 'Too many password update attempts, please try again in an hour',// User-friendly error message
+            retryAfter: Math.ceil(// Calculate how many minutes remain before another login attempt is allowed
+                (req.rateLimit.resetTime - Date.now()) / 1000 / 60
+            ) + ' minutes'// minutes until reset
+        });
+    },
+});
 /*====================================
 AGE VALIDATION MIDDLEWARE
 ========================*/
 
-module.exports = {checkJwtToken, generalRateLimiter, loginRateLimiter, registrationRateLimiter, hashPassword, checkPassword}
+module.exports = {checkJwtToken, generalRateLimiter, loginRateLimiter, registrationRateLimiter, passwordUpdateRateLimiter, hashPassword, checkPassword}
