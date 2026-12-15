@@ -23,7 +23,7 @@ export default function Profile(
     setUpdateProfile(false)
   },[])
   return (
-    <div id='pageContainer'>
+    <div id='pageContainer' role='main'>
       <Header loggedIn={loggedIn} currentUser={currentUser} heading={'PROFILE'}/>
       <section id='profileSec1'>
         <div id='userProfileBlock'>
@@ -54,14 +54,14 @@ export default function Profile(
         <div id='editPswdPanal'>
           <Row id='updatePswdRow'>
             <Col id='updatePswdCol1'/>
-        <Col xs={6} id='updatePswdCol2'>
-          <div id='editPswdFormPanal'>
-            <EditPassword
-              setError={setError}
-            />
-          </div>
-        </Col>
-        <Col id='updatePswdCol3'/>
+            <Col xs={6} id='updatePswdCol2'>
+              <div id='editPswdFormPanal'>
+                <EditPassword
+                  setError={setError}
+                />
+              </div>
+            </Col>
+            <Col id='updatePswdCol3'/>
           </Row>
         </div>
       )}
