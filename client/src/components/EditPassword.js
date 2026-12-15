@@ -14,7 +14,7 @@ export default function EditPassword() {
         <div>
             <h3>EDIT PASSWORD:</h3>
         </div>
-        <div>
+        <div id='editPasswordInput'>
          <Stack gap={3}>
       <div className="p-2">
         <label>CURRENT PASSWORD:</label>

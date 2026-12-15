@@ -11,9 +11,21 @@
 #userProfileBlock{
     display: flex;
     flex-direction: column;
+    gap: 10px;
     width: 100%;
     margin: 0px;
     padding: 10px;
+}
+#updatePswdCol2{
+    display: flex;
+    justify-content: center;
+    margin: 0px;
+    padding: 0px;
+}
+#updatePswdCol1,
+#updatePswdCol3{
+    margin: 0px;
+    padding: 0px;
 }
 #toggleEditProfileBtn,
 #toggleEditPswdBtn{

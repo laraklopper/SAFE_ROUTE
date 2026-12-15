@@ -8,6 +8,16 @@
     padding: 10px;
     gap: 10px;
 }
+#editPasswordInput{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0px;
+  padding: 5px;
+  background-color: #BFBFBF;
+  border-radius: 8px;
+  width: 80%;
+}
 #showPswdBtn2
 #showPswdBtn{
     display: flex;
