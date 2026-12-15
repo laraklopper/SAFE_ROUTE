@@ -6,6 +6,7 @@ import Header from '../components/Header'
 import Footer from '../components/Footer'
 import ProfilePanal from '../components/ProfilePanal';
 import EditPassword from '../components/EditPassword';
+import EditProfile from '../components/EditProfile';
 
 export default function Profile(
   {loggedIn, currentUser, logout, setError}
@@ -44,7 +45,7 @@ export default function Profile(
           <Row>
             <Col>
             <div id='editProfileFormPanal'>
-              UpdateProfile
+              <EditProfile/>
             </div>
             </Col>
           </Row>
