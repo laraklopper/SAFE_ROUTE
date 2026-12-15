@@ -90,6 +90,7 @@
      font-weight: 700;
      letter-spacing: 2px;
 }
+/* STACK 3 */
 #editContactBlock1,
 #editContactBlock2{
     display: flex;
@@ -121,6 +122,7 @@
      letter-spacing: 2px;
      text-transform: uppercase;
 }
+/* STACK 5  */
 #editAddressBlock1,
 #editAddressBlock2{
         display: flex;
@@ -151,6 +153,7 @@
      font-weight: 700;
      letter-spacing: 2px;
 }
+/* STACK 6 */
 #editConsentBlock{
     display: flex;
     align-items: center;
@@ -172,3 +175,24 @@
 #editRoleBlock input{
     text-transform: capitalize;
 }
+/* BUTTON: https://react-bootstrap.netlify.app/docs/components/buttons */
+ #editProfileBtn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Fira Mono", monospace;
+    font-weight: 700;
+    margin: 0px;
+    gap: 10px;
+    padding: 0px;
+    width: 180px;
+    height: 40px;
+    color: #000;
+    border: solid #323A42 2px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+ }
+  #editProfileBtn:hover{
+     color: #E8F0F6;
+    background-color: #323A42;
+ }
