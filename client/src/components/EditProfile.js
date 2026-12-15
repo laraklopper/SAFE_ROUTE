@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useCallback, useState } from 'react'
 import '../styles/componentsCss/EditProfileForm.css'
 import '../styles/componentsCss/FormSetup.css'
 import Stack from 'react-bootstrap/Stack';
@@ -13,6 +13,12 @@ export default function EditProfile(
     const [editUserData, setEditUserData] = useState(emptyProfileForm)
     const [contactMsg, setContactMsg] = useState(false)
 
+    
+    const resetForm = useCallback(() => {
+         const confirmClear = window.confirm('Are you sure you want to clear the form?');
+    if (!confirmClear) return;// If user cancels, exit the function
+    setEditUserData(emptyProfileForm)
+    },[])
     const handleInputChange = (event) => {
     const { name, value } = event.target;
     if (name.includes('.')) {// Check if the input name represents a nested object field
@@ -260,7 +266,9 @@ const handleConsentChange = (event) => {
       <div className="p-2">
         <Button
         variant='danger'
-        id='clearFormBtn'>
+        id='clearFormBtn'
+        onClick={resetForm}
+        >
             <RotateCcw aria-hidden='true' focusable='false'/>RESET FORM
         </Button>
       </div>
