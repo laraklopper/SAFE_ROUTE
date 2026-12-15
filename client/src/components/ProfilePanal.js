@@ -3,20 +3,35 @@ import '../styles/componentsCss/Details.css'
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
 import { dateDisplay } from '../util/dateFunctions';
-export default function ProfilePanal(
-    {
+import { Trash } from 'lucide-react';
+//ProfilePanal Function Component
+export default function ProfilePanal(//Export default ProfilePanal.js Function component
+    {//PROPS PASSED FROM PARENT COMPONENT (Profile.js)
         currentUser,
         updateProfile,
         updatePassword,
         toggleEditProfile,
-        toggleEditPassword
+        toggleEditPassword,
+        deleteProfile
     }
 ) {
+
+    
+    // Confirm before deleting the profile
+  const handleDeleteProfile = () => {
+    if (!deleteProfile) return
+    const confirmDelete = window.confirm(
+      'Delete your profile? This cannot be undone'
+    )
+    if (confirmDelete) deleteProfile()
+  }
+
+  //============JSX RENDERING=============
   return (
     <div id='profilePanal' role='region'>
         <Stack direction="horizontal" gap={3} id='panalHeaderStack'>
       <div className="p-2">
-        <h4>{currentUser.username}</h4>
+        <h4 className='panalHeading'>{currentUser.username}</h4>
       </div>
       <div className="p-2 ms-auto">
         <Button
@@ -28,7 +43,7 @@ export default function ProfilePanal(
         aria-label={updateProfile ? 'Hide Form' : 'EDIT PROFILE'}
         aria-pressed={updateProfile}
         >
-            {updateProfile ? 'Hide Form' : 'EDIT PROFILE'}
+            {updateProfile ? 'Close Form' : 'EDIT PROFILE'}
         </Button>
       </div>
       <div className="vr" />
@@ -127,8 +142,11 @@ export default function ProfilePanal(
         <Button
         variant='danger'
         id='deleteProfileBtn'
+        type='button'
+        onClick={handleDeleteProfile}
+        // ARIA ATTRIBUTES:
         >
-            DELETE PROFILE
+            DELETE PROFILE<Trash aria-hidden='true' focusable='false'/>
         </Button>
       </div>
     </Stack>

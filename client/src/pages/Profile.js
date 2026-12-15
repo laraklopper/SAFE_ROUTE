@@ -1,5 +1,10 @@
+//Profile.js
+// IMPORT REQUIRED MODULES AND PACKAGES
 import React, { useCallback, useState } from 'react'
+// IMPORT CSS STYLESHEETS
+import '../styles/pagesCss/PageSetup.css'
 import '../styles/pagesCss/Profile.css'
+// IMPORT BOOTSTRAP COMPONENTS
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Header from '../components/Header'
@@ -9,14 +14,22 @@ import EditPassword from '../components/EditPassword';
 import EditProfile from '../components/EditProfile';
 import { emptyProfileForm } from '../util/userUtil';
 
-export default function Profile(
-  {loggedIn, currentUser, logout, setError}
+//====MAIN PROFILE FUNCTION COMPONENT========
+export default function Profile(//Export default Profile.js Function component
+  {//PROPS PASSED FROM PARENT COMPONENT (App.js)
+    loggedIn, 
+    currentUser, 
+    logout, 
+    setError
+  }
 ) {
+  //=========STATE VARIABLES=================
   const [editUserData, setEditUserData] = useState(emptyProfileForm)
   const [updateProfile, setUpdateProfile] = useState(false)
   const [updatePassword, setUpdatePassword] = useState(false)
   const [loadingEdit, setLoadingEdit] = useState(false)
 
+  //=======EVENT LISTENERS================
   const toggleEditProfile = useCallback(() => {
     setUpdateProfile((prev) => !prev)
     setUpdatePassword(false)
@@ -27,15 +40,80 @@ export default function Profile(
     setUpdateProfile(false)
   },[])
   
-  const editProfile = useCallback(() => {
+  //==========REQUESTS/CALLBACKS===================
+  const editProfile = useCallback(async () => {
     setError?.(null)// Clear old errors
     setLoadingEdit(true)// Display loading state while saving
     try {
-      
+      const token = localStorage.getItem('token')
+      const response = await fetch('http://localhost:3001/users/editUser', {
+        method: 'PATCH',//HTTP Request method
+        mode: 'cors',
+        headers: {
+          'Content-Type': 'application/json',//Specify the Content-Type in the payload as JSON
+          'Authorization':`Bearer ${token}`,
+        },
+        body: JSON.stringify(editUserData)
+
+      })
+       const data = await response.json().catch(() => ({}));// Safely parse JSON (avoid crash if server returns non-JSON)
+      /* Conditional rendering to check if the response
+         is not successful (status code is not in the range 200-299)*/
+      if (!response.ok) {
+        setError?.(data.message || 'Failed to update profile.')
+        return false
+      }
     } catch (error) {
+      console.error('Error updating profile:', error);//Log an error message in the console for debugging purposes
+      setError?.('An error occurred while updating your profile.')// Set the error state to display the error in the UI
+      return false
+    }finally{
+      setLoadingEdit(false);
+    }
+  },[setError, editUserData])
+
+  /*Sends a DELETE request to /users/deleteUser/:id. The server deletes
+  the logged-in user's profile (the id must match the JWT), then the
+  user is logged out. UserProfile.js asks for confirmation first*/
+  const deleteProfile = useCallback(async() => {
+     setError?.(null)// Clear old errors
+    const token = localStorage.getItem('token')
+    //Conditional rendering to check if token and user exist
+    if (!token || !currentUser?._id) {
+      const msg = 'User is not authenticated. Please log in again.'
+      setError?.(msg)
+      alert(msg)
+      return
+    }
+    try {
+      const response = await fetch(`http://localhost:3001/users/deleteUser/${currentUser._id}`, {
+        method: 'DELETE',//HTTP request method
+        mode: 'cors',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`// Attach JWT token for authorization
+        }
+      })
+
+      const data = await response.json().catch(() => ({}));// Safely parse JSON (avoid crash if server returns non-JSON)
+      if (!response.ok) {
+        const errorMessage = data.message || 'Failed to delete profile.'
+        setError?.(errorMessage)
+        console.error('[ERROR: Profile.js, deleteProfile]', errorMessage)
+        alert(errorMessage)
+        return
+      }
+
+      console.log('[SUCCESS: Profile.js] Profile deleted')
+      alert(data.message || 'Profile deleted successfully.')
+      logout?.()// Clear the token and stored user, then redirect to the login page
+    } catch (error) {
+      setError()
+      console.error();
       
     }
-  },[])
+  },[setError, currentUser._id, logout])
+  //=====================================================
   return (
     <div id='pageContainer' role='main'>
       <Header loggedIn={loggedIn} currentUser={currentUser} heading={'PROFILE'}/>
@@ -49,6 +127,7 @@ export default function Profile(
             toggleEditProfile={toggleEditProfile}
             updatePassword={updatePassword}
             updateProfile={updateProfile}
+            deleteProfile={deleteProfile}
           />
         </Col>
       </Row>
