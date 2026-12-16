@@ -27,3 +27,4 @@ export const ALERT_BODY = {
     },
     date: '',// YYYY-MM-DD, date the incident happened
 }
+export const CATEGORIES = ['Robbery', 'Hijacking ', 'Accident', 'Road Closure', 'Flooding', 'Pothole', 'Taxi-violence', 'Other']
