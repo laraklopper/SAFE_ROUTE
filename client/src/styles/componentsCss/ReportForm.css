@@ -49,6 +49,14 @@
      letter-spacing: 2px;
      text-transform: uppercase;
 }
+#reportFormStack1,
+#reportFormStack2{
+    display: flex;
+
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
 #reportedByBlock{
     display: flex;
     align-items: center;
@@ -79,15 +87,26 @@
      font-weight: 700;
      letter-spacing: 2px;
 }
+/* STACK 2, 4, 5 : https://react-bootstrap.netlify.app/docs/layout/stack */
+#reportFormStack3,
+#reportFormStack4,
+#reportFormStack5{
+    display: flex;
+    margin: 0px;
+    padding: 0px;
+    align-items: center;
+    margin: 0px;
+}
 #reportCategoryBlock,
 #reportDescriptionBlock,
 #reportDateBlock{
     display: flex;
-    align-items: center;
+    align-items: baseline;
     margin: 0px;
     padding: 0px;
+    gap: 10px;
 }
-/* GROUP 3 */
+/* GROUP 3 : INCEDENT LOCATION*/
 #incidentGroup3{
        display: flex;
     flex-direction: column;
@@ -110,12 +129,21 @@
      letter-spacing: 2px;
      text-transform: uppercase;
 }
+/* STACK 5, 6, 7 : https://react-bootstrap.netlify.app/docs/layout/stack */
+#reportFormStack6,
+#reportFormStack7,
+#reportFormStack8{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
 #geoLocateBlock1,
 #geoLocateBlock2{
     display: flex;
     align-items: baseline;
     margin: 0px;
     padding: 0px;
+    gap: 10px;
 
 }
 #reportCityBlock,
@@ -123,6 +151,7 @@
     display: flex;
     margin: 0px;
     padding: 0px;
+    gap: 10px;
     align-items: baseline;
 }
 /* GROUP 4 */
@@ -130,7 +159,10 @@
     display: flex;
     justify-content: center;
     width: 100%;
+    margin: 0px;
+    padding: 10px 0px;
 }
+/* STACK 9 : https://react-bootstrap.netlify.app/docs/layout/stack */
 #reportFormStack9{
     display: flex;
     align-items: center;

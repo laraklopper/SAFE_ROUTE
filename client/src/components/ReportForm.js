@@ -138,6 +138,7 @@ export default function ReportForm(
               <option key={cat} value={cat}>{cat}</option>
             )) }
           </select>
+          <RequiredMark/>
         </div>
       </div>
       <div className="p-2 ms-auto"/>
@@ -145,19 +146,25 @@ export default function ReportForm(
     </Stack>
     {/* STACK 4 */}
     <Stack direction="horizontal" gap={3} id='reportFormStack4'>
-          <div className="p-2">
+    {/* DESCRIPTION value={newAlertData.description}*/}
+          <div className="p-2" id='reportDescriptionBlock'>
             <label className='reportFormLabel' htmlFor=''>DESCRIPTION:</label>
-            <div>
+            <div className='inputDiv'>
               <textarea
-              className='textInput'
+              className='inputText'
+              required
+              id='alertDescriptionInput'
+              placeholder='Incident Description'
               name='description'
               value={newAlertData.description}
               rows={3}
+              // ARIA ATTRIBUTES
               />
+              <RequiredMark/>
             </div>
           </div>
-          <div className="p-2 ms-auto">Second item</div>
-          <div className="p-2">Third item</div>
+          <div className="p-2 ms-auto"/>
+          <div className="p-2"/>
         </Stack>
         {/* STACK 5 */}
     <Stack direction="horizontal" gap={3} id='reportFormStack5'>
