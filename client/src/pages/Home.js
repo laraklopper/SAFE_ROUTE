@@ -4,6 +4,7 @@ import Footer from '../components/Footer'
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Button from 'react-bootstrap/Button';
+import ReportForm from '../components/ReportForm';
 export default function Home(
   {
     loggedIn,
@@ -21,10 +22,11 @@ export default function Home(
          <Row>
         <Col/>
         <Col xs={5}>
-          <div>
+          <div id='toggleReportFormBlock'>
             <Button
             variant='light'
             id='toggleReportFormBtn'
+            onClick={toggleReportForm}
             // aria-label=''
             aria-pressed={showReportForm}
             aria-expanded={showReportForm}
@@ -37,11 +39,13 @@ export default function Home(
         <Col/>
       </Row>
       {showReportForm && (
-<div>
+<div id='reportFormPanal'>
 <Row id='reportFormRow'>
         <Col/>
-        <Col md={10} xs={12}>
-          <div></div>
+        <Col md={8} xs={12}>
+          <div id='reportIncidentPanal'>
+            <ReportForm currentUser={currentUser}/>
+          </div>
         </Col>
         <Col/>
       </Row>
