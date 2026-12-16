@@ -25,7 +25,7 @@ export default function Home(
     setLoadingAlert(true)
     try {
       const token = localStorage.getItem('token')
-      const response = await fetch('http://localhost:3001/alert/addIncident', {
+      const response = await fetch('http://localhost:3001/alerts/addIncident', {
         method: 'POST',
         mode: 'cors',
         headers: {
