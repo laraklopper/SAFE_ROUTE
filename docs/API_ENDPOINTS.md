@@ -42,6 +42,12 @@ const router = express.Router();// Create Express router instance
 
 module.exports = router;// Export the router to be used in other parts of the application
 ```
+
+|**ROUTER:**| **MOUNTED AT**|
+|------|----------|
+|*[authRoutes.js](../server/routes/authRoutes.js)*| /auth |
+|*[userRoutes.js](../server/routes/userRoutes.js)*|/users|
+|*[alertRoutes.js](../server/routes/alertRoutes.js)*|/alerts|
 ## 2. APPLICATION API SUMMARY
 
 | METHOD | ENDPOINT  | DESCRIPTION/PURPOSE | AUTH |
