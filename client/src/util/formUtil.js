@@ -30,3 +30,9 @@ export const ALERT_BODY = {
     date: '',// YYYY-MM-DD, date the incident happened
 }
 export const CATEGORIES = ['Robbery', 'Hijacking ', 'Accident', 'Road Closure', 'Flooding', 'Pothole', 'Taxi-violence', 'Other']
+// Today's date as YYYY-MM-DD in local time (used as the default and max date)
+export const todayISO = () => {
+    const now = new Date();
+    const offset = now.getTimezoneOffset() * 60000;
+    return new Date(now.getTime() - offset).toISOString().slice(0, 10);
+}

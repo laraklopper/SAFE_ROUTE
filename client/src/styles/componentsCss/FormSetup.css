@@ -24,6 +24,15 @@
     text-align: center;
     border: solid #404040 2px;
 }
+.inputText{
+    display: flex;
+    font-family: "Fira Mono", monospace;
+    font-weight: 700;
+    width: 200px;
+    border-radius: 5px;
+    overflow-y: scroll;
+}
+.inputText:focus-visible,
 .input:focus-visible{
     outline: none;
     border: none;

@@ -21,7 +21,7 @@
     flex-direction: column;
     margin: 0px;
     padding: 10px 5px;
-    width: 100%;
+    width: 90%;
     background-color: #bfbfbf;
     overflow-y: scroll;
     gap: 10px;
@@ -49,6 +49,13 @@
      letter-spacing: 2px;
      text-transform: uppercase;
 }
+#reportedByBlock{
+    display: flex;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+    gap: 10px;
+}
 /* GROUP 2 */
 #incidentGroup2{
        display: flex;
@@ -71,6 +78,14 @@
      text-transform: uppercase;
      font-weight: 700;
      letter-spacing: 2px;
+}
+#reportCategoryBlock,
+#reportDescriptionBlock,
+#reportDateBlock{
+    display: flex;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
 }
 /* GROUP 3 */
 #incidentGroup3{
@@ -95,8 +110,58 @@
      letter-spacing: 2px;
      text-transform: uppercase;
 }
+#geoLocateBlock1,
+#geoLocateBlock2{
+    display: flex;
+    align-items: baseline;
+    margin: 0px;
+    padding: 0px;
 
+}
+#reportCityBlock,
+#reportProvBlock{
+    display: flex;
+    margin: 0px;
+    padding: 0px;
+    align-items: baseline;
+}
 /* GROUP 4 */
 #incidentGroup4{
+    display: flex;
+    justify-content: center;
     width: 100%;
+}
+#reportFormStack9{
+    display: flex;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+    width: 90%;
+}
+/* BUTTON: https://react-bootstrap.netlify.app/docs/components/buttons */
+#addIncidentBtn,
+#useLocationBtn{
+      display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 230px;
+    height: 40px;
+    font-family: "Fira Mono", monospace;
+  font-weight: 700;
+    text-transform: uppercase;
+    color: #000;
+    margin: 0px;
+    gap: 5px;
+    letter-spacing: 2px;
+    padding: 0px;
+    margin: 0px;
+    border: solid 2px #323A42;
+}
+#addIncidentBtn{
+    width: 180px;
+}
+#addIncidentBtn:hover,
+#useLocationBtn:hover{
+    color: #E8F0F6;
+    background:#323A42;
 }

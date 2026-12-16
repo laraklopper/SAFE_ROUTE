@@ -66,13 +66,15 @@ export default function Home(
 <div id='reportFormPanal'>
 <Row id='reportFormRow'>
         <Col id='reportFormCol1'/>
-        <Col md={8} xs={12} id='reportFormCol2'>
+        <Col md={10} xs={12} id='reportFormCol2'>
           <div id='reportIncidentPanal'>
             <ReportForm 
             setNewAlertData={setNewAlertData}
             loadingAlert={loadingAlert}
             newAlertData={newAlertData}
-            currentUser={currentUser}/>
+            currentUser={currentUser}
+              addIncident={addIncident}
+            />
           </div>
         </Col>
         <Col id='reportFormCol3'/>

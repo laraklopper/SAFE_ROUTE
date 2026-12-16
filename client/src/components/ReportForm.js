@@ -3,7 +3,7 @@ import '../styles/componentsCss/ReportForm.css'
 import '../styles/componentsCss/FormSetup.css'
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
-import {RequiredMark } from '../util/formUtil';
+import {PROVINCES, RequiredMark, todayISO } from '../util/formUtil';
 import { LocateFixed, MapPin, RotateCcwIcon } from 'lucide-react';
 import {CATEGORIES} from '../util/formUtil'
 export default function ReportForm(
@@ -11,23 +11,67 @@ export default function ReportForm(
     newAlertData,
     setNewAlertData,
     currentUser,
-    loadingAlert
+    loadingAlert,
+    addIncident
   }
 ) {
     const [locating, setLocating] = useState()// true while the browser looks up the location
-    // const [locationMsg, setLocationMsg] = useState('')// Status message for the location lookup
+    const [locationMsg, setLocationMsg] = useState('')// Status message for the location lookup
+
+     //Function to handleForm input changes
+    const handleInputChange = (event) => {
+        const { name, type, checked } = event.target;
+        const value = type === 'checkbox' ? checked : event.target.value;
+        setNewAlertData((prev) => ({
+            ...prev,
+            [name]: value
+        }))
+    }
     const resetForm = () => {
       const confirmClear = window.confirm('Are you sure you want to clear the form?');
         if (!confirmClear) return;// If user cancels, exit the function
         setNewAlertData('')
     }
+    const fillMyLocation = () => {
+      if(!navigator.geolocation){ 
+        setLocationMsg('Location is not supported by this browser. Enter the coordinates manually.')
+        return
+      }
+      setLocating(true)
+      setLocationMsg('Finding your location...')
+      navigator.geolocation.getCurrentPosition(
+       (position) => {
+                setNewAlertData((prev) => ({
+                    ...prev,
+                    latitude: position.coords.latitude.toFixed(6),
+                    longitude: position.coords.longitude.toFixed(6)
+                }))
+                setLocationMsg('Location added.')
+                setLocating(false)
+            },
+            (error) => {
+                console.error('[ERROR: ReportForm.js, fillMyLocation]', error.message)
+                setLocationMsg(error.code === error.PERMISSION_DENIED
+                    ? 'Location permission denied. Enter the coordinates manually.'
+                    : 'Unable to find your location. Enter the coordinates manually.')
+                setLocating(false)
+            },
+            { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+      )
+    }
+
+    const handleSubmit = (e) => {
+      e.preventDefault()
+      addIncident()
+      setLocationMsg('')
+    }
   return (
-    <form id='incidentReportForm'>
+    <form id='incidentReportForm' method='POST' onSubmit={handleSubmit}>
         <div id='formHeaingBlock'>
             <h3 id='formHeading'>REPORT INCIDENT</h3>
         </div>
         <div id='reportFormInput'>
-        {/* GROUP1: */}
+        {/* GROUP1: USERNAME + OPTIONAL ANONYMOUS CHECKBOX */}
           <fieldset id='incidentGroup1'>
             <legend>User Details</legend>
             {/* STACK 1 */}
@@ -51,30 +95,43 @@ export default function ReportForm(
                   </div>
                 </div>
                 <div className="p-2 ms-auto"/>
-                <div className="p-2">Third item</div>
+                <div className="p-2"/>
              </Stack>
              {/* STACK 2 */}
             <Stack direction="horizontal" gap={3} id='reportFormStack2'>
               <div className="p-2">
-                <label className='reportFormLabel'>ANONYMOUS:</label>
+                <label className='reportFormLabel' htmlFor='anonymousCheckbox'>ANONYMOUS:</label>
                 <input
                   type='checkbox'
+                  id='anonymousCheckbox'
+                  name='anonymous'
+                  checked={newAlertData.anonymous}
+                  // ARIA ATTRIBUTES:
+                  aria-required='false'
                 />
               </div>
-              <div className="p-2 ms-auto">Second item</div>
-              <div className="p-2">Third item</div>
+              <div className="p-2 ms-auto"/>
+              <div className="p-2">
+                <p className='inputMsg'>INCIDENT REPORTS CAN BE MADE ANONYMOUS</p>
+              </div>
             </Stack>
           </fieldset>
-          {/* GROUP 2 */}
+          {/* GROUP 2: Incident details: CATEGORY + DESCRIPTION + DATE */}
           <fieldset id='incidentGroup2'>
             <legend>Incident Details</legend>
             {/* STACK 3 */}
             <Stack direction="horizontal" gap={3} id='reportFormStack3'>
-      <div className="p-2">
-        <label className='reportFormLabel'>CATEGORY:</label>
+      <div className="p-2" id='reportCategoryBlock'>
+      {/* CATEGORY: value={newAlertData.category} */}
+        <label className='reportFormLabel' htmlFor='incidentCategorySelect'>CATEGORY:</label>
         <div className='inputDiv'>
           <select
           className='input'
+          id='incidentCategorySelect'
+          required
+          name='category'
+          value={newAlertData.category}
+          onChange={handleInputChange}
           >
             <option>SELECT</option>
             {CATEGORIES.map((cat) => (
@@ -83,25 +140,36 @@ export default function ReportForm(
           </select>
         </div>
       </div>
-      <div className="p-2 ms-auto">Second item</div>
-      <div className="p-2">Third item</div>
+      <div className="p-2 ms-auto"/>
+      <div className="p-2"/>
     </Stack>
     {/* STACK 4 */}
     <Stack direction="horizontal" gap={3} id='reportFormStack4'>
-          <div className="p-2">First item</div>
+          <div className="p-2">
+            <label className='reportFormLabel' htmlFor=''>DESCRIPTION:</label>
+            <div>
+              <textarea
+              className='textInput'
+              name='description'
+              value={newAlertData.description}
+              rows={3}
+              />
+            </div>
+          </div>
           <div className="p-2 ms-auto">Second item</div>
           <div className="p-2">Third item</div>
         </Stack>
         {/* STACK 5 */}
     <Stack direction="horizontal" gap={3} id='reportFormStack5'>
-      <div className="p-2">
-        <label className='reportFormLable'>DATE:</label>
+      <div className="p-2" id='reportDateBlock'>
+        <label className='reportFormLabel'>DATE:</label>
         <div className='inputDiv'>
           <input
           className='input'
           // id=''
           type='date'
           required
+          max={todayISO()}
           name='date'
           value={newAlertData.date}
           />
@@ -120,30 +188,46 @@ export default function ReportForm(
             <legend><MapPin aria-hidden='true' focusable='false'/>Incident Location</legend>
             {/* STACK 6 */}
             <Stack direction="horizontal" gap={3} id='reportFormStack6'>
-      <div className="p-2">
+      <div className="p-2" id='geoLocateBlock1'>
         {/* LATITUDE */}
-          <label className='reportLabel' htmlFor='reportLatitudeInput'>LATITUDE:</label>
+          <label className='reportFormLabel' htmlFor='reportLatitudeInput'>LATITUDE:</label>
           <div className='inputDiv'>
-
+          <input
+            className='input'
+            id='reportLatitudeInput'
+            type='number'
+            step='any'
+            min={-90}
+            max={90}
+            required
+            placeholder='-26.204100'
+            name='latitude'
+            value={newAlertData.latitude}
+            // onChange={}
+            // ARIA ATTRIBUTES:
+            aria-required='true'
+          />
+          <RequiredMark/>
           </div>
       </div>
-      <div className="p-2">
+      <div className="p-2" id='geoLocateBlock2'>
         {/* LONGITUDE: */}
-        <label className='reportLabel' htmlFor='reportLongitudeInput'>LONGITUDE:</label>
+        <label className='reportFormLabel' htmlFor='reportLongitudeInput'>LONGITUDE:</label>
         <div className='inputDiv'>
           <input
             className='input'
              id='reportLongitudeInput'
-                                    type='number'
-                                    step='any'
-                                    min={-180}
-                                    max={180}
-                                     required
-                                    placeholder='28.047300'
-                                    // name='longitude'
-                                    value={newAlertData.longitude}
-
+              type='number'
+              step='any'
+              min={-180}
+              max={180}
+                required
+              placeholder='28.047300'
+              name='longitude'
+              value={newAlertData.longitude}
+              // onChange={}
           />
+          <RequiredMark/>
         </div>
       </div>
       <div className="p-2 ms-auto">
@@ -156,29 +240,74 @@ export default function ReportForm(
         aria-label='Use my current location for latitude and longitude'
         >
         <LocateFixed size={16} aria-hidden='true' focusable='false' /> 
-
+            {locating ? 'LOCATING...' : 'USE MY LOCATION'}
         </Button>
       </div>
     </Stack>
     {/* STACK 7 */}
         <Stack direction="horizontal" gap={3} id='reportFormStack7'>
-      <div className="p-2">First item</div>
-      <div className="p-2 ms-auto">Second item</div>
-      <div className="p-2">Third item</div>
+      <div className="p-2" id='reportCityBlock'>
+        <label className='reportFormLabel' htmlFor='reportCityInput'>CITY/TOWN:</label>
+        <div className='inputDiv'>
+          <input
+          className='input'
+            id='reportCityInput'
+            required
+            placeholder='CITY/TOWN'
+            name='address.city'
+            value={newAlertData.address.city}
+            onChange={handleInputChange}
+            // ARIA ATTRIBUTES:
+            // aria-label=''
+            aria-required='true'
+          />
+          <RequiredMark/>
+        </div>
+      </div>
+      <div className="p-2 ms-auto"/>
+      <div className="p-2"/>
+    </Stack>
+    {/* STACK 8 */}
+     <Stack direction="horizontal" gap={3} id='reportFormStack8'>
+      <div className="p-2" id='reportProvBlock'>
+        <label className='reportFormLabel'>PROVINCE:</label>
+        <div className='inputDiv'>
+            <select 
+              className='input' 
+              id=''
+              required
+              name='address.province'
+              value={newAlertData.address.province}
+              onChange={handleInputChange}
+              >
+            <option value={''}>SELECT</option>
+            {PROVINCES.map((prov) => (
+              <option key={prov} value={prov}>{prov}</option>
+            ))}
+            </select>
+            <RequiredMark/>
+        </div>
+      </div>
+      <div className="p-2 ms-auto"/>
+      <div className="p-2"/>
     </Stack>
           </fieldset>
         </div>
         {/* ================= */}
         <div id='incidentGroup4'>
         {/* STACK 8 */}
-          <Stack direction="horizontal" gap={3} id='reportFormStack8'>
-            <div className="p-2">First item</div>
+          <Stack direction="horizontal" gap={3} id='reportFormStack9'>
+            <div className="p-2" id='reqInfoBlock'>
+              <RequiredMark/><p className='reqInfoText'>Indicates required information</p>
+            </div>
             <div className="p-2 ms-auto">
               <Button
               variant='light'
               id='addIncidentBtn'
               type='submit'
-              disabled={loadingAlert}
+              onClick={fillMyLocation}
+                                disabled={locating || loadingAlert}
+                                // ARIA ATTRIBUTES
               >
               {loadingAlert ? 'Adding incident...': 'ADD INCIDENT'}
               </Button>
