@@ -30,7 +30,7 @@ export default function ReportForm(
           <fieldset id='incidentGroup1'>
             <legend>User Details</legend>
             {/* STACK 1 */}
-             <Stack direction="horizontal" gap={3}>
+             <Stack direction="horizontal" gap={3} id='reportFormStack1'>
                 <div className="p-2" id='reportedByBlock'>
                   <label className='reportFormLabel'>USERNAME:</label>
                   <div className='inputDiv'>
@@ -53,9 +53,12 @@ export default function ReportForm(
                 <div className="p-2">Third item</div>
              </Stack>
              {/* STACK 2 */}
-            <Stack direction="horizontal" gap={3}>
+            <Stack direction="horizontal" gap={3} id='reportFormStack2'>
               <div className="p-2">
                 <label className='reportFormLabel'>ANONYMOUS:</label>
+                <input
+                  type='checkbox'
+                />
               </div>
               <div className="p-2 ms-auto">Second item</div>
               <div className="p-2">Third item</div>
@@ -65,17 +68,39 @@ export default function ReportForm(
           <fieldset id='incidentGroup2'>
             <legend>Incident Details</legend>
             {/* STACK 3 */}
-            <Stack gap={3}>
-      <div className="p-2">First item</div>
-      <div className="p-2">Second item</div>
+            <Stack direction="horizontal" gap={3} id='reportFormStack3'>
+      <div className="p-2">
+        <label className='reportFormLabel'>CATEGORY:</label>
+        <div>
+          <select>
+            
+          </select>
+        </div>
+      </div>
+      <div className="p-2 ms-auto">Second item</div>
       <div className="p-2">Third item</div>
     </Stack>
+    {/* STACK 4 */}
+    <Stack direction="horizontal" gap={3} id='reportFormStack4'>
+          <div className="p-2">First item</div>
+          <div className="p-2 ms-auto">Second item</div>
+          <div className="p-2">Third item</div>
+        </Stack>
+        {/* STACK 5 */}
+    <Stack direction="horizontal" gap={3} id='reportFormStack5'>
+      <div className="p-2">
+        
+      </div>
+      <div className="p-2 ms-auto">Second item</div>
+      <div className="p-2">Third item</div>
+    </Stack>
+
           </fieldset>
           {/* GROUP 3: */}
           <fieldset id='incidentGroup3'>
             <legend><MapPin aria-hidden='true' focusable='false'/>Incident Location</legend>
-            {/* STACK 5 */}
-            <Stack direction="horizontal" gap={3}>
+            {/* STACK 6 */}
+            <Stack direction="horizontal" gap={3} id='reportFormStack6'>
       <div className="p-2">First item</div>
       <div className="p-2 ms-auto">Second item</div>
       <div className="p-2">
@@ -84,17 +109,18 @@ export default function ReportForm(
         </Button>
       </div>
     </Stack>
-    {/* STACK 6 */}
-     <Stack gap={3}>
+    {/* STACK 7 */}
+        <Stack direction="horizontal" gap={3} id='reportFormStack7'>
       <div className="p-2">First item</div>
-      <div className="p-2">Second item</div>
+      <div className="p-2 ms-auto">Second item</div>
       <div className="p-2">Third item</div>
     </Stack>
           </fieldset>
 
         </div>
         <div id='incidentGroup4'>
-          <Stack direction="horizontal" gap={3}>
+        {/* STACK 8 */}
+          <Stack direction="horizontal" gap={3} id='reportFormStack8'>
             <div className="p-2">First item</div>
             <div className="p-2 ms-auto">
               <Button
