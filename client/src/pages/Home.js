@@ -7,6 +7,7 @@ import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Button from 'react-bootstrap/Button';
 import ReportForm from '../components/ReportForm';
+import { ALERT_BODY } from '../util/formUtil'
 export default function Home(
   {
     loggedIn,
@@ -15,6 +16,8 @@ export default function Home(
   }
 ) {
   const [showReportForm, setShowReportForm] = useState(false)
+  const [newAlertData, setNewAlertData] = useState(ALERT_BODY)
+  const [loadingAlert, setLoadingAlert] = useState(false)
 
   const toggleReportForm = () => setShowReportForm((prev) => !prev)
   return (
