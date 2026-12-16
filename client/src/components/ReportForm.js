@@ -1,22 +1,24 @@
-import React, { useState } from 'react'
+import React from 'react'
 import '../styles/componentsCss/ReportForm.css'
 import '../styles/componentsCss/FormSetup.css'
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
-import { ALERT_BODY, RequiredMark } from '../util/formUtil';
-import { RotateCcwIcon } from 'lucide-react';
+import {RequiredMark } from '../util/formUtil';
+import { MapPin, RotateCcwIcon } from 'lucide-react';
 
 export default function ReportForm(
   {
-    currentUser
+    newAlertData,
+    setNewAlertData,
+    currentUser,
+    loadingAlert
   }
 ) {
-    const [addAlertData, setAddAlertData] = useState(ALERT_BODY)
-
+    
     const resetForm = () => {
       const confirmClear = window.confirm('Are you sure you want to clear the form?');
         if (!confirmClear) return;// If user cancels, exit the function
-        setAddAlertData(ALERT_BODY)
+        setNewAlertData('')
     }
   return (
     <form id='incidentReportForm'>
@@ -27,6 +29,7 @@ export default function ReportForm(
         {/* GROUP1: */}
           <fieldset id='incidentGroup1'>
             <legend>User Details</legend>
+            {/* STACK 1 */}
              <Stack direction="horizontal" gap={3}>
                 <div className="p-2" id='reportedByBlock'>
                   <label className='reportFormLabel'>USERNAME:</label>
@@ -49,6 +52,7 @@ export default function ReportForm(
                 <div className="p-2 ms-auto"/>
                 <div className="p-2">Third item</div>
              </Stack>
+             {/* STACK 2 */}
             <Stack direction="horizontal" gap={3}>
               <div className="p-2">
                 <label className='reportFormLabel'>ANONYMOUS:</label>
@@ -56,6 +60,36 @@ export default function ReportForm(
               <div className="p-2 ms-auto">Second item</div>
               <div className="p-2">Third item</div>
             </Stack>
+          </fieldset>
+          {/* GROUP 2 */}
+          <fieldset id='incidentGroup2'>
+            <legend>Incident Details</legend>
+            {/* STACK 3 */}
+            <Stack gap={3}>
+      <div className="p-2">First item</div>
+      <div className="p-2">Second item</div>
+      <div className="p-2">Third item</div>
+    </Stack>
+          </fieldset>
+          {/* GROUP 3: */}
+          <fieldset id='incidentGroup3'>
+            <legend><MapPin aria-hidden='true' focusable='false'/>Incident Location</legend>
+            {/* STACK 5 */}
+            <Stack direction="horizontal" gap={3}>
+      <div className="p-2">First item</div>
+      <div className="p-2 ms-auto">Second item</div>
+      <div className="p-2">
+        <Button>
+
+        </Button>
+      </div>
+    </Stack>
+    {/* STACK 6 */}
+     <Stack gap={3}>
+      <div className="p-2">First item</div>
+      <div className="p-2">Second item</div>
+      <div className="p-2">Third item</div>
+    </Stack>
           </fieldset>
 
         </div>
@@ -65,16 +99,22 @@ export default function ReportForm(
             <div className="p-2 ms-auto">
               <Button
               variant='light'
+              id='addIncidentBtn'
+              type='submit'
+              disabled={loadingAlert}
               >
-              ADD INCIDENT
-
+              {loadingAlert ? 'Adding incident...': 'ADD INCIDENT'}
               </Button>
             </div>
             <div className="vr" />
             <div className="p-2">
               <Button
               variant='danger'
-              id='clearFormBtn'>
+              id='clearFormBtn'
+              onClick={resetForm}
+              type='button'
+              disabled={loadingAlert}
+              >
                 <RotateCcwIcon aria-hidden='true' focusable='false' fontWeight={700}/> CLEAR FORM
               </Button>
             </div>

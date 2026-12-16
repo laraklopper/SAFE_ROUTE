@@ -1,7 +1,7 @@
 /*userRoutes.js
 mounted at /users by app.js
 - GET: /fetchUsers - fetch all users (admin only)
-- GET: /currentUser - fetch the current logged-in user (requires a valid JWT token in the Authorization header)
+- GET: /me - fetch the current logged-in user (requires a valid JWT token in the Authorization header)
 - GET : /fetchUser/:id - fetch single user (admin only)
 - PATCH: /editProfile - update user information (curr ent user only, identified by the JWT)
 - PATCH: /editPassword - edit user password (current user only, identified by the JWT)

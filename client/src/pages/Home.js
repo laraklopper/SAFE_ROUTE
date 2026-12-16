@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useCallback, useState } from 'react'
 import '../styles/pagesCss/Home.css'
 import '../styles/pagesCss/PageSetup.css'
 import Header from '../components/Header'
@@ -20,6 +20,25 @@ export default function Home(
   const [loadingAlert, setLoadingAlert] = useState(false)
 
   const toggleReportForm = () => setShowReportForm((prev) => !prev)
+
+  const addIncident = useCallback(async (params) => {
+    setLoadingAlert(true)
+    try {
+      const token = localStorage.getItem('token')
+      const response = await fetch('http://localhost:3001/alert/addIncident', {
+        method: 'POST',
+        mode: 'cors',
+        headers: {
+          'Content-Type' : 'appication/json',
+          'Authorization' : `Bearer ${token}`,
+        },
+        body: JSON.stringify()
+      })
+      
+    } catch (error) {
+      
+    }
+  },[])
   return (
     <div id='pageContainer'>
       <Header heading={'DASHBOARD'} currentUser={currentUser} loggedIn={loggedIn}/>
@@ -49,7 +68,11 @@ export default function Home(
         <Col id='reportFormCol1'/>
         <Col md={8} xs={12} id='reportFormCol2'>
           <div id='reportIncidentPanal'>
-            <ReportForm currentUser={currentUser}/>
+            <ReportForm 
+            setNewAlertData={setNewAlertData}
+            loadingAlert={loadingAlert}
+            newAlertData={newAlertData}
+            currentUser={currentUser}/>
           </div>
         </Col>
         <Col id='reportFormCol3'/>
