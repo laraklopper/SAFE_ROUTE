@@ -106,8 +106,8 @@ const alertSchema = new mongoose.Schema({
 // Before validation: if no expiry date is set, give the alert a default
 // expiry of ALERT_LIVE_DAYS after the incident date.
 alertSchema.pre('validate', function () {
-  if (!this.expiresAt && this.alertDate) {
-    this.expiresAt = new Date(this.alertDate.getTime() + ALERT_LIVE_DAYS * DAY_MS); // default: 7 days live
+  if (!this.expiryDate && this.alertDate) {
+    this.expiryDate = new Date(this.alertDate.getTime() + ALERT_LIVE_DAYS * DAY_MS); // default: 7 days live
   }
 });
 

@@ -1,7 +1,7 @@
 // alertUtil.js
 const mongoose = require('mongoose');
 
-const CATEGORIES = ['Robbery', 'Hijacking ', 'Accident', 'Road Closure', 'Flooding', 'Pothole', 'Taxi-violence', 'Other']
+const CATEGORIES = ['Robbery', 'Hijacking', 'Accident', 'Road Closure', 'Flooding', 'Pothole', 'Taxi-violence', 'Other']
 const ALERT_STATUSES = ['pending', 'verified', 'resolved', 'dismissed'];
 const ALERT_LIVE_DAYS = 7; // days an alert stays on the live feed
 // One day in milliseconds (used to calculate the expiry date)

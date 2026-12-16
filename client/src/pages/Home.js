@@ -8,6 +8,7 @@ import Col from 'react-bootstrap/Col';
 import Button from 'react-bootstrap/Button';
 import ReportForm from '../components/ReportForm';
 import { ALERT_BODY } from '../util/formUtil'
+import { API_URL, readJson } from '../util/api'
 export default function Home(
   {
     loggedIn,
@@ -21,24 +22,43 @@ export default function Home(
 
   const toggleReportForm = () => setShowReportForm((prev) => !prev)
 
-  const addIncident = useCallback(async (params) => {
-    setLoadingAlert(true)
+  // Function to send a new incident report to the server
+  const addIncident = useCallback(async () => {
+    const token = localStorage.getItem('token')
+    if (!token) {
+      alert('User is not authenticated. Please log in again.')
+      return false
+    }
+    setLoadingAlert(true)// Display loading state while saving
     try {
-      const token = localStorage.getItem('token')
-      const response = await fetch('http://localhost:3001/alerts/addIncident', {
-        method: 'POST',
+      const response = await fetch(`${API_URL}/alerts/addIncident`, {
+        method: 'POST',//HTTP Request method
         mode: 'cors',
         headers: {
-          'Content-Type' : 'appication/json',
-          'Authorization' : `Bearer ${token}`,
+          'Content-Type': 'application/json',//Specify the Content-Type in the payload as JSON
+          'Authorization': `Bearer ${token}`,
         },
-        body: JSON.stringify()
+        body: JSON.stringify(newAlertData)
       })
-      
+      const data = await readJson(response);// Safely parse JSON (avoid crash if server returns non-JSON)
+      // Conditional rendering to check if the response is not successful
+      if (!response.ok) {
+        alert(data.message || 'Failed to report incident.')
+        return false
+      }
+      console.log('[SUCCESS: Home.js, addIncident] Incident reported')
+      setNewAlertData(ALERT_BODY)// Clear the form
+      setShowReportForm(false)// Close the report panel
+      alert(data.message || 'Incident reported successfully.')
+      return true
     } catch (error) {
-      
+      console.error('[ERROR: Home.js, addIncident]', error);//Log an error message in the console for debugging purposes
+      alert('An error occurred while reporting the incident.')
+      return false
+    } finally {
+      setLoadingAlert(false)
     }
-  },[])
+  },[newAlertData])
   return (
     <div id='pageContainer'>
       <Header heading={'DASHBOARD'} currentUser={currentUser} loggedIn={loggedIn}/>

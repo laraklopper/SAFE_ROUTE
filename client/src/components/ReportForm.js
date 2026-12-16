@@ -3,7 +3,7 @@ import '../styles/componentsCss/ReportForm.css'
 import '../styles/componentsCss/FormSetup.css'
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
-import {PROVINCES, RequiredMark, todayISO } from '../util/formUtil';
+import {ALERT_BODY, PROVINCES, RequiredMark, todayISO } from '../util/formUtil';
 import { LocateFixed, MapPin, RotateCcwIcon } from 'lucide-react';
 import {CATEGORIES} from '../util/formUtil'
 export default function ReportForm(
@@ -15,22 +15,34 @@ export default function ReportForm(
     addIncident
   }
 ) {
-    const [locating, setLocating] = useState()// true while the browser looks up the location
+    const [locating, setLocating] = useState(false)// true while the browser looks up the location
     const [locationMsg, setLocationMsg] = useState('')// Status message for the location lookup
 
      //Function to handleForm input changes
     const handleInputChange = (event) => {
         const { name, type, checked } = event.target;
         const value = type === 'checkbox' ? checked : event.target.value;
-        setNewAlertData((prev) => ({
-            ...prev,
-            [name]: value
-        }))
+        if (name.includes('.')) {// Nested field, e.g. 'address.city'
+            const [parent, field] = name.split('.');
+            setNewAlertData((prev) => ({
+                ...prev,
+                [parent]: {
+                    ...prev[parent],
+                    [field]: value// Update only the specific nested field
+                }
+            }))
+        } else {
+            setNewAlertData((prev) => ({
+                ...prev,
+                [name]: value
+            }))
+        }
     }
     const resetForm = () => {
       const confirmClear = window.confirm('Are you sure you want to clear the form?');
         if (!confirmClear) return;// If user cancels, exit the function
-        setNewAlertData('')
+        setNewAlertData(ALERT_BODY)
+        setLocationMsg('')
     }
     const fillMyLocation = () => {
       if(!navigator.geolocation){ 
@@ -60,13 +72,13 @@ export default function ReportForm(
       )
     }
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
       e.preventDefault()
-      addIncident()
-      setLocationMsg('')
+      const added = await addIncident()
+      if (added) setLocationMsg('')
     }
   return (
-    <form id='incidentReportForm' method='POST' onSubmit={handleSubmit}>
+    <form id='incidentReportForm' method='POST' onSubmit={handleSubmit} aria-busy={loadingAlert}>
         <div id='formHeaingBlock'>
             <h3 id='formHeading'>REPORT INCIDENT</h3>
         </div>
@@ -84,9 +96,9 @@ export default function ReportForm(
                       // id=''
                       required
                       readOnly
-                      placeholder={currentUser.username || 'USERNAME'}
+                      placeholder={currentUser?.username || 'USERNAME'}
                       name='username'
-                      value={currentUser.username}
+                      value={currentUser?.username || ''}
                       // aria-label=''
                       aria-readonly='true'
                       aria-required='true'
@@ -106,6 +118,7 @@ export default function ReportForm(
                   id='anonymousCheckbox'
                   name='anonymous'
                   checked={newAlertData.anonymous}
+                  onChange={handleInputChange}
                   // ARIA ATTRIBUTES:
                   aria-required='false'
                 />
@@ -133,7 +146,7 @@ export default function ReportForm(
           value={newAlertData.category}
           onChange={handleInputChange}
           >
-            <option>SELECT</option>
+            <option value={''}>SELECT</option>
             {CATEGORIES.map((cat) => (
               <option key={cat} value={cat}>{cat}</option>
             )) }
@@ -148,7 +161,7 @@ export default function ReportForm(
     <Stack direction="horizontal" gap={3} id='reportFormStack4'>
     {/* DESCRIPTION value={newAlertData.description}*/}
           <div className="p-2" id='reportDescriptionBlock'>
-            <label className='reportFormLabel' htmlFor=''>DESCRIPTION:</label>
+            <label className='reportFormLabel' htmlFor='alertDescriptionInput'>DESCRIPTION:</label>
             <div className='inputDiv'>
               <textarea
               className='inputText'
@@ -157,8 +170,11 @@ export default function ReportForm(
               placeholder='Incident Description'
               name='description'
               value={newAlertData.description}
+              onChange={handleInputChange}
+              maxLength={500}
               rows={3}
               // ARIA ATTRIBUTES
+              aria-required='true'
               />
               <RequiredMark/>
             </div>
@@ -169,16 +185,18 @@ export default function ReportForm(
         {/* STACK 5 */}
     <Stack direction="horizontal" gap={3} id='reportFormStack5'>
       <div className="p-2" id='reportDateBlock'>
-        <label className='reportFormLabel'>DATE:</label>
+        <label className='reportFormLabel' htmlFor='reportDateInput'>DATE:</label>
         <div className='inputDiv'>
           <input
           className='input'
-          // id=''
+          id='reportDateInput'
           type='date'
           required
           max={todayISO()}
           name='date'
           value={newAlertData.date}
+          onChange={handleInputChange}
+          aria-required='true'
           />
           <RequiredMark/>
         </div>
@@ -210,7 +228,7 @@ export default function ReportForm(
             placeholder='-26.204100'
             name='latitude'
             value={newAlertData.latitude}
-            // onChange={}
+            onChange={handleInputChange}
             // ARIA ATTRIBUTES:
             aria-required='true'
           />
@@ -232,7 +250,8 @@ export default function ReportForm(
               placeholder='28.047300'
               name='longitude'
               value={newAlertData.longitude}
-              // onChange={}
+              onChange={handleInputChange}
+              aria-required='true'
           />
           <RequiredMark/>
         </div>
@@ -241,9 +260,11 @@ export default function ReportForm(
         <Button
         variant='secondary'
         id='useLocationBtn'
-        // onClick={}
-        // disabled={}
+        type='button'
+        onClick={fillMyLocation}
+        disabled={locating || loadingAlert}
         // ARIA ATTRIBUTES:
+        aria-describedby='locationMsg'
         aria-label='Use my current location for latitude and longitude'
         >
         <LocateFixed size={16} aria-hidden='true' focusable='false' /> 
@@ -251,6 +272,8 @@ export default function ReportForm(
         </Button>
       </div>
     </Stack>
+    {/* Status message for the location lookup (read out by screen readers) */}
+    <p className='inputMsg' id='locationMsg' aria-live='polite'>{locationMsg}</p>
     {/* STACK 7 */}
         <Stack direction="horizontal" gap={3} id='reportFormStack7'>
       <div className="p-2" id='reportCityBlock'>
@@ -277,11 +300,11 @@ export default function ReportForm(
     {/* STACK 8 */}
      <Stack direction="horizontal" gap={3} id='reportFormStack8'>
       <div className="p-2" id='reportProvBlock'>
-        <label className='reportFormLabel'>PROVINCE:</label>
+        <label className='reportFormLabel' htmlFor='reportProvinceSelect'>PROVINCE:</label>
         <div className='inputDiv'>
-            <select 
-              className='input' 
-              id=''
+            <select
+              className='input'
+              id='reportProvinceSelect'
               required
               name='address.province'
               value={newAlertData.address.province}
@@ -312,9 +335,9 @@ export default function ReportForm(
               variant='light'
               id='addIncidentBtn'
               type='submit'
-              onClick={fillMyLocation}
-                                disabled={locating || loadingAlert}
-                                // ARIA ATTRIBUTES
+              disabled={locating || loadingAlert}
+              // ARIA ATTRIBUTES
+              aria-disabled={locating || loadingAlert}
               >
               {loadingAlert ? 'Adding incident...': 'ADD INCIDENT'}
               </Button>
