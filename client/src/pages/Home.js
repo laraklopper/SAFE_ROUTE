@@ -1,4 +1,6 @@
 import React, { useState } from 'react'
+import '../styles/pagesCss/Home.css'
+import '../styles/pagesCss/PageSetup.css'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import Row from 'react-bootstrap/Row';
@@ -16,12 +18,12 @@ export default function Home(
 
   const toggleReportForm = () => setShowReportForm((prev) => !prev)
   return (
-    <div>
+    <div id='pageContainer'>
       <Header heading={'DASHBOARD'} currentUser={currentUser} loggedIn={loggedIn}/>
-      <section>
-         <Row>
-        <Col/>
-        <Col xs={5}>
+      <section id='homeSection1'>
+         <Row id='toggleFormRow1'>
+        <Col id='toggleFormCol1'/>
+        <Col xs={5} id='toggleForm'>
           <div id='toggleReportFormBlock'>
             <Button
             variant='light'
