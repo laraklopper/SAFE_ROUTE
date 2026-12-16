@@ -8,3 +8,7 @@ PATCH - /alerts/confirm/:id - Confirm a verified alert (once per user, not your 
 PATCH - /alerts/unconfirm - Remove your own confirmation from an alert.
 DELETE - /alerts/delete/:id - delete an incident(alert)
 */
+const express = require('express');
+const router = express.Router()
+
+module.exports = router

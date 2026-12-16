@@ -16,6 +16,7 @@ const helmet = require('helmet');
 const connectDB = require('./config/connect');
 const authRoutes = require('./routes/authRoutes')
 const userRoutes = require('./routes/userRoutes')
+const alertRoutes = require('./routes/alertRoutes')
 const port = process.env.PORT || 3001;
 
 const app = express();// Create an Express application
@@ -39,6 +40,7 @@ app.use(express.urlencoded({extended:true}))
 // Prefix all route modules with their base path.
 app.use('/auth', authRoutes);
 app.use('/users', userRoutes)
+app.use('/alerts', alertRoutes)
 // Fallback error handler (e.g. malformed JSON bodies) so the client always receives JSON
 app.use((err, req, res, next) => {
     console.error('[ERROR: app.js] Unhandled error:', err.message);
