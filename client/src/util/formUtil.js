@@ -20,12 +20,10 @@ export const ALERT_BODY = {
     anonymous: false,
     category: '',
     description: '',
-    location: '',// Optional readable location (street, suburb, landmark)
+    location: '',
     address: {
         city: '',
         province: '',
     },
     date: '',// YYYY-MM-DD, date the incident happened
-    media: [],// File objects from the media input
-    // isVerified: false
 }

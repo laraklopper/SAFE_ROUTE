@@ -29,10 +29,10 @@ export default function Home(
             variant='light'
             id='toggleReportFormBtn'
             onClick={toggleReportForm}
-            // aria-label=''
+            aria-label={showReportForm ? 'CLOSE FORM': 'OPEN REPORT FORM'}
             aria-pressed={showReportForm}
             aria-expanded={showReportForm}
-            // aria-controls=''
+            aria-controls='reportFormPanal'
             >
             {showReportForm ? 'CLOSE FORM': 'OPEN REPORT FORM'}
             </Button>
@@ -43,13 +43,13 @@ export default function Home(
       {showReportForm && (
 <div id='reportFormPanal'>
 <Row id='reportFormRow'>
-        <Col/>
-        <Col md={8} xs={12}>
+        <Col id='reportFormCol1'/>
+        <Col md={8} xs={12} id='reportFormCol2'>
           <div id='reportIncidentPanal'>
             <ReportForm currentUser={currentUser}/>
           </div>
         </Col>
-        <Col/>
+        <Col id='reportFormCol3'/>
       </Row>
       </div>
       )}

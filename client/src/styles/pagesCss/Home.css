@@ -4,4 +4,30 @@
     width: 100%;
     margin: 0px;
     padding: 0px;
+    gap: 10px;
+    background-color: #1E7B1E;
+}
+#toggleReportFormBlock{
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin: 0px;
+    padding: 10px;
+}
+#reportIncidentPanal{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+#reportFormCol2{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+}
+#reportFormCol1,
+#reportFormCol3{
+    margin: 0px;
+    padding: 0px;
 }
