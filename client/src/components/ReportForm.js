@@ -72,7 +72,9 @@ export default function ReportForm(
       <div className="p-2">
         <label className='reportFormLabel'>CATEGORY:</label>
         <div className='inputDiv'>
-          <select>
+          <select
+          className='input'
+          >
             <option>SELECT</option>
             {CATEGORIES.map((cat) => (
               <option key={cat} value={cat}>{cat}</option>
