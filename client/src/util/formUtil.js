@@ -17,10 +17,12 @@ export const RequiredMark = () => (
 )
 
 export const ALERT_BODY = {
+    // username: currentUser.username,
     anonymous: false,
     category: '',
     description: '',
-    location: '',
+    latitude: '',
+    longitude: '',
     address: {
         city: '',
         province: '',

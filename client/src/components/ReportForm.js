@@ -1,10 +1,10 @@
-import React from 'react'
+import React, { useState } from 'react'
 import '../styles/componentsCss/ReportForm.css'
 import '../styles/componentsCss/FormSetup.css'
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
 import {RequiredMark } from '../util/formUtil';
-import { MapPin, RotateCcwIcon } from 'lucide-react';
+import { LocateFixed, MapPin, RotateCcwIcon } from 'lucide-react';
 import {CATEGORIES} from '../util/formUtil'
 export default function ReportForm(
   {
@@ -14,7 +14,8 @@ export default function ReportForm(
     loadingAlert
   }
 ) {
-    
+    const [locating, setLocating] = useState()// true while the browser looks up the location
+    // const [locationMsg, setLocationMsg] = useState('')// Status message for the location lookup
     const resetForm = () => {
       const confirmClear = window.confirm('Are you sure you want to clear the form?');
         if (!confirmClear) return;// If user cancels, exit the function
@@ -94,10 +95,23 @@ export default function ReportForm(
         {/* STACK 5 */}
     <Stack direction="horizontal" gap={3} id='reportFormStack5'>
       <div className="p-2">
-        
+        <label className='reportFormLable'>DATE:</label>
+        <div className='inputDiv'>
+          <input
+          className='input'
+          // id=''
+          type='date'
+          required
+          name='date'
+          value={newAlertData.date}
+          />
+          <RequiredMark/>
+        </div>
       </div>
-      <div className="p-2 ms-auto">Second item</div>
-      <div className="p-2">Third item</div>
+      <div className="p-2 ms-auto"/>
+      <div className="p-2">
+        <p className='inputMsg'>ENTER THE DATE THE INCEDENT OCCURED</p>
+      </div>
     </Stack>
 
           </fieldset>
@@ -106,10 +120,42 @@ export default function ReportForm(
             <legend><MapPin aria-hidden='true' focusable='false'/>Incident Location</legend>
             {/* STACK 6 */}
             <Stack direction="horizontal" gap={3} id='reportFormStack6'>
-      <div className="p-2">First item</div>
-      <div className="p-2 ms-auto">Second item</div>
       <div className="p-2">
-        <Button>
+        {/* LATITUDE */}
+          <label className='reportLabel' htmlFor='reportLatitudeInput'>LATITUDE:</label>
+          <div className='inputDiv'>
+
+          </div>
+      </div>
+      <div className="p-2">
+        {/* LONGITUDE: */}
+        <label className='reportLabel' htmlFor='reportLongitudeInput'>LONGITUDE:</label>
+        <div className='inputDiv'>
+          <input
+            className='input'
+             id='reportLongitudeInput'
+                                    type='number'
+                                    step='any'
+                                    min={-180}
+                                    max={180}
+                                     required
+                                    placeholder='28.047300'
+                                    // name='longitude'
+                                    value={newAlertData.longitude}
+
+          />
+        </div>
+      </div>
+      <div className="p-2 ms-auto">
+        <Button
+        variant='secondary'
+        id='useLocationBtn'
+        // onClick={}
+        // disabled={}
+        // ARIA ATTRIBUTES:
+        aria-label='Use my current location for latitude and longitude'
+        >
+        <LocateFixed size={16} aria-hidden='true' focusable='false' /> 
 
         </Button>
       </div>
@@ -121,8 +167,8 @@ export default function ReportForm(
       <div className="p-2">Third item</div>
     </Stack>
           </fieldset>
-
         </div>
+        {/* ================= */}
         <div id='incidentGroup4'>
         {/* STACK 8 */}
           <Stack direction="horizontal" gap={3} id='reportFormStack8'>
