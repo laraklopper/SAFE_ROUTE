@@ -5,7 +5,7 @@ import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
 import {RequiredMark } from '../util/formUtil';
 import { MapPin, RotateCcwIcon } from 'lucide-react';
-
+import {CATEGORIES} from '../util/formUtil'
 export default function ReportForm(
   {
     newAlertData,
@@ -71,9 +71,12 @@ export default function ReportForm(
             <Stack direction="horizontal" gap={3} id='reportFormStack3'>
       <div className="p-2">
         <label className='reportFormLabel'>CATEGORY:</label>
-        <div>
+        <div className='inputDiv'>
           <select>
-            
+            <option>SELECT</option>
+            {CATEGORIES.map((cat) => (
+              <option key={cat} value={cat}>{cat}</option>
+            )) }
           </select>
         </div>
       </div>
