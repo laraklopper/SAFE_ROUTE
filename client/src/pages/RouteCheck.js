@@ -10,9 +10,11 @@ export default function RouteCheck({loggedIn, currentUser, logout}) {
     <div id='pageContainer'>
         <Header loggedIn={loggedIn} currentUser={currentUser} heading={'ROUTE CHECK'}/>
         <section id='routeCheckSection1'>
-         <Row>
+         <Row id='incidentListRow'>
           <Col>
-            
+            <div>
+              {/* INCIDENT LIST */}
+            </div>
           </Col>
          </Row>
          </section>
