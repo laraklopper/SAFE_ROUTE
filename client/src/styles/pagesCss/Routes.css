@@ -8,6 +8,20 @@
     width: 100%;
     gap: 10px;
 }
+/* ========================
+LAYOUT
+=============*/
+#tripsSection1Panal{
+    display: flex;
+    flex-direction: column;
+    margin: 0px;
+    padding: 10px;
+        gap: 10px;
+    width: 100%;
+    
+}
+/* ======BOOTSTRAP LAYOUT============= */
+/* GRID: https://react-bootstrap.netlify.app/docs/layout/grid */
 #toggleAddTripRow,
 #addTripRow{
     width: 100%;
@@ -28,17 +42,14 @@
     margin: 0px;
     padding: 0px;
 }
-#addTripFormPanal{
-    width: 100%;
-    margin: 0px;
-    padding: 0px;
-}
+
 #addTripPanal{
     width: 100%;
     margin: 0px;
+    margin: 0px;
     padding: 10px 5px;
 }
-#toggleFormDiv{
+#toggleTripFormStack{
     display: flex;
     width: 100%;
     justify-content: center;
@@ -47,12 +58,38 @@
         background-color: #D4D5D6;
         border-radius: 10px;
 }
+#toggleTripBtnBlock1,
+#toggleTripBtnBlock2{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+    display: flex;
+    justify-content: center;
+}
+/* FORM PANALS */
+#tripReportForms{
+   display: flex;
+    flex-direction: column;
+    padding: 10px;
+    width: 100%;
+}
+#addTripFormPanal,
+#reportFormPanal{
+    width: 100%;
+    margin: 0px;
+    padding: 10px;
+    background-color: #D4D5D6;
+    border-radius: 8px;
+}
+
+
 /* BUTTON */
-#toggleNewTripBtn{
+#toggleNewTripBtn,
+#toggleReportFormBtn{
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 180px;
+    width: 200px;
     height: 40px;
     color: #000;
     font-family: "Fira Mono", monospace;
@@ -60,11 +97,14 @@
     letter-spacing: 2px;
     border: solid 2px #323A42;
 }
-#toggleNewTripBtn:hover{
+#toggleNewTripBtn:hover,
+#toggleReportFormBtn:hover{
     color: #E8F0F6;
     background-color: #323A42;
 }
 #toggleNewTripBtn:active,
+#toggleReportFormBtn:active,
+#toggleReportFormBtn[aria-pressed = true],
 #toggleNewTripBtn[aria-pressed = true]{
     background-color: #323A42;
     text-decoration: underline;

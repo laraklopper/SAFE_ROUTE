@@ -18,6 +18,9 @@
     width: 100%;
     margin: 0px;
     padding: 0px;
+    background-color: #9E9E9E;
+    display: flex;
+    flex-direction: column;
 }
 #reportFormCol2{
     display: flex;
@@ -30,27 +33,4 @@
 #reportFormCol3{
     margin: 0px;
     padding: 0px;
-}
-/* BUTTON */
-#toggleReportFormBtn{
-     display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 250px;
-    height: 40px;
-    color: #000;
-    font-family: "Fira Mono", monospace;
-    font-weight: 700;
-    letter-spacing: 2px;
-    border: solid 2px #323A42;
-}
-#toggleReportFormBtn:hover{
- color: #E8F0F6;
-    background:#323A42
-}
-#toggleReportFormBtn:active,
-#toggleReportFormBtn[aria-pressed = true]{
-    color: #E8F0F6;
-    background-color:#323A42;
-    text-decoration: underline;
 }
