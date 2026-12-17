@@ -4,6 +4,7 @@ import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
 import {RequiredMark} from '../util/formUtil'
 import { PRIVATE_TRANSPORT, PUBLIC_TRANSPORT, TRAVEL_METHOD, TRIP_STATUS } from '../util/travelUtil';
+import { MapPinPlus, RotateCcw } from 'lucide-react';
 export default function AddTrip(
   {
     currentUser
@@ -96,6 +97,7 @@ export default function AddTrip(
             </fieldset>
             {/* GROUP 3: TRANSPORT METHOD */}
             <fieldset id='addTripGroup3'>
+            <legend>Transport method and mode</legend>
             {/* STACK 4 */}
  <Stack  gap={3} id='addTripStack4'>
       <div className="p-2" id='transportMethodBlock'>
@@ -112,8 +114,8 @@ export default function AddTrip(
               <option key={method} value={method}>{method}</option>
             ))}
         </select>
+        <RequiredMark/>
         </div>
-        
       </div>
       {/* Conditional rendering based on transport method */}
       {/* PUBLIC/PRIVATE */}
@@ -126,6 +128,7 @@ export default function AddTrip(
             <option key={publicTrans} value={publicTrans}>{publicTrans}</option>
           ))}
         </select>
+        <RequiredMark/>
       </div>
       <div className="p-2" id='modeSelectBlock2'>
         <label className='addTripLabel'>MODE:</label>
@@ -140,6 +143,7 @@ export default function AddTrip(
             <option key={privateTrans} value={privateTrans}>{privateTrans}</option>
           ))}
         </select>
+        <RequiredMark/>
       </div>
       </div>
     </Stack>
@@ -154,6 +158,7 @@ export default function AddTrip(
           <select
           className='input'
           required
+          // id=''
           name='status'
           // value={}
           // onChange={}
@@ -163,6 +168,7 @@ export default function AddTrip(
               <option key={status} value={status}>{status}</option>
             ))}
           </select>
+          <RequiredMark/>
         </div>
       </div>
       <div className="p-2" id='tripTimeBlock'>
@@ -239,8 +245,9 @@ export default function AddTrip(
         <Button
         variant='light'
         id='addTripBtn'
+        type='submit'
         >
-          ADD ROUTE
+          ADD ROUTE<MapPinPlus aria-hidden='true' focusable='false'/>
         </Button>
       </div>
       <div className="vr" />
@@ -248,9 +255,12 @@ export default function AddTrip(
         <Button
         variant='danger'
         id='clearFormBtn'
+        // onClick={}
+        // disabled={}
+        // ARIA ATTRIBUTES
       
         >
-            CLEAR
+           <RotateCcw aria-hidden='true' focusable='false'/> RESET
         </Button>
       </div>
             </Stack>
