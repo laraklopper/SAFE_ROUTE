@@ -15,9 +15,10 @@ export default function AddTrip(
             <h3 id='formHeading'>ADD TRIP/ROUTE</h3>
         </div>
         <div id='addTripInput'>
-        {/* GROUP 1:username + origin + destination + alert/incidents */}
+        {/* GROUP 1:username + Date */}
             <fieldset id='addTripGroup1'>
-          
+          <legend>USERNAME AND DATE</legend>
+          {/* STACK 1: username + date */}
 <Stack gap={3} id='addTripStack1'>
        <div className="p-2" id='tripUsernameBlock'>
                   <label className='addTripLabel'>USERNAME:</label>
@@ -40,6 +41,11 @@ export default function AddTrip(
         <label className='addTripLabel'>DATE:</label>
           <input
             className='input'
+            type='date'
+            required
+            name='date'
+            // value={}
+            // onChange={}
           />
           <RequiredMark/>
         </div>
@@ -48,9 +54,11 @@ export default function AddTrip(
       <div className="p-2"></div>
     </Stack>
             </fieldset>
-            {/* GROUP 2 */}
+            {/* GROUP 2 origin + destination*/}
             <fieldset id='addTripGroup2'>
-               <Stack direction="horizontal" gap={3}>
+            <legend>Origin and Destination</legend>
+            {/* STACK 2 */}
+               <Stack direction="horizontal" gap={3} id='addTripStack2'>
                 <div className="p-2" id='tripLocationBlock1'>
                   <label className='addTripLabel'>ORIGIN:</label>
                   <input
@@ -66,7 +74,8 @@ export default function AddTrip(
                 <div className="p-2 ms-auto"/>
                 <div className="p-2"></div>
             </Stack>
-            <Stack direction="horizontal" gap={3}>
+            {/* STACK 3: Destination */}
+            <Stack direction="horizontal" gap={3} id='addTripStack3'>
               <div className="p-2" id='tripLocationBlock2'>
                 <label className='addTripLabel'>DESTINATION:</label>
                 <div className='inputDiv'>
@@ -77,6 +86,7 @@ export default function AddTrip(
                     // name=''
                     // value={}
                     // onChange={}
+                    aria-required='false'
                   />
                 </div>
               </div>
@@ -86,7 +96,8 @@ export default function AddTrip(
             </fieldset>
             {/* GROUP 3: TRANSPORT METHOD */}
             <fieldset id='addTripGroup3'>
- <Stack  gap={3}>
+            {/* STACK 4 */}
+ <Stack  gap={3} id='addTripStack4'>
       <div className="p-2" id='transportMethodBlock'>
         <label className='addTripLabel'>TRANSPORT METHOD:</label>
         <div className='inputDiv'>
@@ -94,6 +105,7 @@ export default function AddTrip(
         className='input'
         // name=''
         // value={}
+        required
         >
             <option value={''}>SELECT</option>
             {TRAVEL_METHOD.map((method) => (
@@ -134,12 +146,14 @@ export default function AddTrip(
             </fieldset>
             {/* GROUP 3: STATUS + TIME + DISTANCE */}
             <fieldset id='addTripGroup4'>
-                   <Stack gap={3}>
+            {/* STACK 5 */}
+                   <Stack gap={3} id='addTripStack5'>
       <div className="p-2" id='tripStatusBlock'>
         <label className='addTripLabel'>STATUS:</label>
         <div className='inputDiv'>
           <select
           className='input'
+          required
           name='status'
           // value={}
           // onChange={}
@@ -170,7 +184,9 @@ export default function AddTrip(
           <input
           className='input'
           placeholder='DISTANCE'
-            aria-required='false'
+          // name=''
+          // value={}
+          aria-required='false'
           />
         </div>
       </div>
@@ -179,22 +195,31 @@ export default function AddTrip(
             {/* GROUP 5: Optional trip safety details*/}
             <fieldset id='addTripGroup5'>
             <legend>Optional Route Safety Details</legend>
-              <Stack direction="horizontal" gap={3}>
+            {/* STACK 6 */}
+              <Stack direction="horizontal" gap={3} id='addTripStack6'>
                 <div className="p-2" id='routeSafetyBlock'>
                   <label className='addTripLabel'>ROUTE SAFETY:</label>
                   <div className='inputDiv'>
-                    <textarea className='inputText' rows={3}/>
+                    <textarea 
+                      className='inputText' 
+                      rows={3}
+                        placeholder='INCIDENTS/ALERTS TO BE AWARE OF'
+                      />
                   </div>
                 </div>
                 <div className="p-2 ms-auto"/>
                 <div className="p-2"/>
               </Stack>
-              <Stack direction="horizontal" gap={3}>
-                <div className="p-2">
+              {/* STACK 7 */}
+              <Stack direction="horizontal" gap={3} id='addTripStack7'>
+                <div className="p-2" id='routeCheckboxBlock'>
                   <label className='addTripLabel'>INCIDENT REPORT:</label>
-                  <div>
+                  <div className='inputDiv'>
                     <input
-                      type='text'
+                      type='checkBox'
+                      // name=''
+                      // checked
+                      aria-required='false'
                     />
                   </div>
                 </div>
@@ -203,15 +228,19 @@ export default function AddTrip(
               </Stack>
             </fieldset>
         </div>
-        <div>
-              <Stack direction="horizontal" gap={3}>
-      <div className="p-2">First item</div>
+        {/* ======END OF INPUT======== */}
+        {/* GROUP 6: */}
+        <div id='addTripGroup6'>
+              <Stack direction="horizontal" gap={3} id='addTripStack8'>
+          <div className="p-2" id='reqInfoBlock'>
+                    <RequiredMark/><p className='reqInfoText'>Indicates required information</p>
+                  </div>
       <div className="p-2 ms-auto">
         <Button
         variant='light'
         id='addTripBtn'
         >
-            Submit
+          ADD ROUTE
         </Button>
       </div>
       <div className="vr" />
@@ -224,7 +253,7 @@ export default function AddTrip(
             CLEAR
         </Button>
       </div>
-    </Stack>
+            </Stack>
         </div>
 
     </form>
