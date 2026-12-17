@@ -58,12 +58,13 @@ const tripSchema = new mongoose.Schema({
     //Optional field for distance
     distance:{
         type: String,
+        trim: true,
     },
     // Optional Field for route safety details
     routeSafetyDetails:{
         type: String,
         trim: true,
-        maxlength: [500, 'Safety detials cannot exceed 500 characters'],// Maximum username length.
+        maxlength: [500, 'Safety detials cannot exceed 500 characters'],// Maximum length.
     },
     //Optional Boolean Field for incident that took place
     incidents: {

@@ -11,7 +11,9 @@ export default function RouteCheck({loggedIn, currentUser, logout}) {
         <Header loggedIn={loggedIn} currentUser={currentUser} heading={'ROUTE CHECK'}/>
         <section id='routeCheckSection1'>
          <Row>
-          <Col></Col>
+          <Col>
+            
+          </Col>
          </Row>
          </section>
         <Footer loggedIn={loggedIn} logout={logout}/>
