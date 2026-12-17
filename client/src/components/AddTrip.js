@@ -11,36 +11,36 @@ export default function AddTrip() {
         <div id='addTripInput'>
         {/* GROUP 1:username + origin + destination + alert/incidents */}
             <fieldset id='addTripGroup1'>
-            <Stack  gap={3}>
-      <div className="p-2">
-        <label className='addTripLabel'>USERNAME:</label>
-      <div>
-        <input
-            className='input'
-        />
-      </div>
-      </div>
-      <div className="p-2" id='tripLocationBlock'>
-      <div>
-        <label className='addTripLabel'>ORIGIN:</label>
-        <input
-            className='input'
-        />
-      </div>
-      <div>
-        <label className='addTripLabel'>DESTINATION:</label>
-        <input
-            className='input'
-        />
-      </div>
-      </div>
-      {/* <div className="p-2">
-        <label>INCIDENT/ALERTS:</label>
-      </div> */}
-    </Stack>
+             <Stack direction="horizontal" gap={3} id='addTripStack1'>
+              <div className="p-2">
+                  <label className='addTripLabel'>USERNAME:</label>
+              <div className='inputDiv'>
+                <input
+                    className='input'
+
+                    // name=''
+                    // value={}
+                />
+              </div>
+              </div>
+              <div className="p-2 ms-auto">Second item</div>
+              <div className="p-2">Third item</div>
+            </Stack>
             </fieldset>
-            {/* GROUP 2: TRANSPORT METHOD */}
             <fieldset id='addTripGroup2'>
+               <Stack direction="horizontal" gap={3}>
+                <div className="p-2">First item</div>
+                <div className="p-2 ms-auto">Second item</div>
+                <div className="p-2">Third item</div>
+            </Stack>
+            <Stack direction="horizontal" gap={3}>
+              <div className="p-2">First item</div>
+              <div className="p-2 ms-auto">Second item</div>
+              <div className="p-2">Third item</div>
+            </Stack>
+            </fieldset>
+            {/* GROUP 3: TRANSPORT METHOD */}
+            <fieldset id='addTripGroup3'>
  <Stack  gap={3}>
       <div className="p-2">
         <label>TRANSPORT METHOD</label>
@@ -50,8 +50,8 @@ export default function AddTrip() {
       </div>
       {/* Conditional rendering based on transport method */}
       {/* PUBLIC/PRIVATE */}
-      <div className="p-2">public</div>
-      <div className="p-2">private</div>
+      {/* <div className="p-2">public</div>
+      <div className="p-2">private</div> */}
     </Stack>
             </fieldset>
             {/* GROUP 3: STATUS + TIME + DISTANCE */}
