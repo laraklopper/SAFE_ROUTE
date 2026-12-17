@@ -1,0 +1,30 @@
+#tripsSection1{
+        display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+    background-color: #1E7B1E;
+    width: 100%;
+    gap: 10px;
+}
+#addTripRow{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+#addTripCol2{
+   
+    margin: 0px;
+    padding: 0px;
+}
+#addTripCol1,
+#addTripCol3{
+    margin: 0px;
+    padding: 0px;
+}
+#addTripPanal{
+    width: 100%;
+    margin: 0px;
+    padding: 10px 5px;
+}

@@ -8,26 +8,3 @@
     width: 100%;
     gap: 10px;
 }
-#addTripRow{
-    width: 100%;
-    margin: 0px;
-    padding: 0px;
-}
-#addTripCol2{
-   
-    margin: 0px;
-    padding: 0px;
-}
-#addTripCol1,
-#addTripCol3{
-   
-    
-   
-    margin: 0px;
-    padding: 0px;
-}
-#addTripPanal{
-    width: 100%;
-    margin: 0px;
-    padding: 10px 5px;
-}
