@@ -10,7 +10,7 @@ export default function AddTrip(
   }
 ) {
   return (
-    <form id='addTripForm'>
+    <form id='addTripForm' method='POST'>
         <div id='formHeaingBlock'>
             <h3 id='formHeading'>ADD TRIP/ROUTE</h3>
         </div>
