@@ -7,6 +7,7 @@ export const PRIVATE_TRANSPORT = ['PRIVATE CAR', 'RENTAL CAR']
 
 export const TRIP_BODY = {
     // username: ''
+    date: '',
     tripRoute:{
         origin: '',
         destination: '',
