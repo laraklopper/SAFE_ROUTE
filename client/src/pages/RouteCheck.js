@@ -15,7 +15,9 @@ export default function RouteCheck({loggedIn, currentUser, logout}) {
           <Col id='addTripCol1'/>
             <Col id='addTripCol2' md='10'>
               <div id='addTripPanal'>
-                <AddTrip/>
+                <AddTrip
+                  currentUser={currentUser}
+                />
               </div>
             </Col>
             <Col id='addTripCol3'/>

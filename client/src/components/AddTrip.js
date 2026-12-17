@@ -2,7 +2,13 @@ import React from 'react'
 import '../styles/componentsCss/TripForm.css'
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
-export default function AddTrip() {
+import {RequiredMark} from '../util/formUtil'
+import { PRIVATE_TRANSPORT, PUBLIC_TRANSPORT, TRAVEL_METHOD, TRIP_STATUS } from '../util/travelUtil';
+export default function AddTrip(
+  {
+    currentUser
+  }
+) {
   return (
     <form id='addTripForm'>
         <div id='formHeaingBlock'>
@@ -11,64 +17,190 @@ export default function AddTrip() {
         <div id='addTripInput'>
         {/* GROUP 1:username + origin + destination + alert/incidents */}
             <fieldset id='addTripGroup1'>
-             <Stack direction="horizontal" gap={3} id='addTripStack1'>
-              <div className="p-2">
+          
+<Stack gap={3} id='addTripStack1'>
+       <div className="p-2" id='tripUsernameBlock'>
                   <label className='addTripLabel'>USERNAME:</label>
               <div className='inputDiv'>
                 <input
                     className='input'
-
-                    // name=''
-                    // value={}
+                    // id=''
+                    readOnly
+                    required
+                    placeholder={currentUser.username || 'USERNAME'}
+                    name='username'
+                    value={currentUser.username}
                 />
+                <RequiredMark/>
               </div>
               </div>
-              <div className="p-2 ms-auto">Second item</div>
-              <div className="p-2">Third item</div>
-            </Stack>
+      <div className="p-2" id='addTripDateBlock'>
+        
+        <div className='inputDiv'>
+        <label className='addTripLabel'>DATE:</label>
+          <input
+            className='input'
+          />
+          <RequiredMark/>
+        </div>
+        <div></div>
+      </div>
+      <div className="p-2"></div>
+    </Stack>
             </fieldset>
+            {/* GROUP 2 */}
             <fieldset id='addTripGroup2'>
                <Stack direction="horizontal" gap={3}>
-                <div className="p-2">First item</div>
-                <div className="p-2 ms-auto">Second item</div>
-                <div className="p-2">Third item</div>
+                <div className="p-2" id='tripLocationBlock1'>
+                  <label className='addTripLabel'>ORIGIN:</label>
+                  <input
+                    className='input'
+                    // id=''
+                    required
+                    placeholder='ORIGIN'
+                    // name=''
+                    // value={}
+                    // onChange={}
+                  />
+                </div>
+                <div className="p-2 ms-auto"/>
+                <div className="p-2"></div>
             </Stack>
             <Stack direction="horizontal" gap={3}>
-              <div className="p-2">First item</div>
-              <div className="p-2 ms-auto">Second item</div>
-              <div className="p-2">Third item</div>
+              <div className="p-2" id='tripLocationBlock2'>
+                <label className='addTripLabel'>DESTINATION:</label>
+                <div className='inputDiv'>
+                   <input
+                    className='input'
+                    // id=''
+                    placeholder='DESTINATION'
+                    // name=''
+                    // value={}
+                    // onChange={}
+                  />
+                </div>
+              </div>
+              <div className="p-2 ms-auto"/>
+              <div className="p-2"></div>
             </Stack>
             </fieldset>
             {/* GROUP 3: TRANSPORT METHOD */}
             <fieldset id='addTripGroup3'>
  <Stack  gap={3}>
-      <div className="p-2">
-        <label>TRANSPORT METHOD</label>
-        <select>
-            <option>SELECT</option>
+      <div className="p-2" id='transportMethodBlock'>
+        <label className='addTripLabel'>TRANSPORT METHOD:</label>
+        <div className='inputDiv'>
+<select
+        className='input'
+        // name=''
+        // value={}
+        >
+            <option value={''}>SELECT</option>
+            {TRAVEL_METHOD.map((method) => (
+              <option key={method} value={method}>{method}</option>
+            ))}
         </select>
+        </div>
+        
       </div>
       {/* Conditional rendering based on transport method */}
       {/* PUBLIC/PRIVATE */}
-      {/* <div className="p-2">public</div>
-      <div className="p-2">private</div> */}
+      <div className="p-2" id='modeSelectBlock1'>
+      {/* Public */}
+      <label className='addTripLabel'>MODE:</label>
+        <select className='input'>
+          <option value={''}>SELECT</option>
+          {PUBLIC_TRANSPORT.map((publicTrans) => (
+            <option key={publicTrans} value={publicTrans}>{publicTrans}</option>
+          ))}
+        </select>
+      </div>
+      <div className="p-2" id='modeSelectBlock2'>
+        <label className='addTripLabel'>MODE:</label>
+        <div className='inputDiv'>
+        <select
+        className='input'
+        // name=''
+        // value={}
+        >
+        <option value={''}>SELECT</option>
+          {PRIVATE_TRANSPORT.map((privateTrans) => (
+            <option key={privateTrans} value={privateTrans}>{privateTrans}</option>
+          ))}
+        </select>
+      </div>
+      </div>
     </Stack>
             </fieldset>
             {/* GROUP 3: STATUS + TIME + DISTANCE */}
-            <fieldset id='addTripGroup3'>
+            <fieldset id='addTripGroup4'>
                    <Stack gap={3}>
-      <div className="p-2">
-        <label>STATUS:</label>
+      <div className="p-2" id='tripStatusBlock'>
+        <label className='addTripLabel'>STATUS:</label>
+        <div className='inputDiv'>
+          <select
+          className='input'
+          name='status'
+          // value={}
+          // onChange={}
+          >
+            <option value={''}>SELECT:</option>
+            {TRIP_STATUS.map((status) => (
+              <option key={status} value={status}>{status}</option>
+            ))}
+          </select>
+        </div>
       </div>
-      <div className="p-2">
-        <label>TIME:</label>
+      <div className="p-2" id='tripTimeBlock'>
+        <label className='addTripLabel'>TIME:</label>
+        <div className='inputDiv'>
+          <input
+            className='input'
+            // id=''
+            required
+            placeholder='TIME'
+            name='time'
+          />
+          <RequiredMark/>
+        </div>
       </div>
-      <div className="p-2">
-        <label>DISTANCE:</label>
+      <div className="p-2" id='tripDistanceBlock'>
+        <label className='addTripLabel'>DISTANCE:</label>
+        <div className='inputDiv'>
+          <input
+          className='input'
+          placeholder='DISTANCE'
+            aria-required='false'
+          />
+        </div>
       </div>
     </Stack>
-            
-
+            </fieldset>
+            {/* GROUP 5: Optional trip safety details*/}
+            <fieldset id='addTripGroup5'>
+            <legend>Optional Route Safety Details</legend>
+              <Stack direction="horizontal" gap={3}>
+                <div className="p-2" id='routeSafetyBlock'>
+                  <label className='addTripLabel'>ROUTE SAFETY:</label>
+                  <div className='inputDiv'>
+                    <textarea className='inputText' rows={3}/>
+                  </div>
+                </div>
+                <div className="p-2 ms-auto"/>
+                <div className="p-2"/>
+              </Stack>
+              <Stack direction="horizontal" gap={3}>
+                <div className="p-2">
+                  <label className='addTripLabel'>INCIDENT REPORT:</label>
+                  <div>
+                    <input
+                      type='text'
+                    />
+                  </div>
+                </div>
+                <div className="p-2 ms-auto">Second item</div>
+                <div className="p-2">Third item</div>
+              </Stack>
             </fieldset>
         </div>
         <div>
@@ -86,6 +218,8 @@ export default function AddTrip() {
       <div className="p-2">
         <Button
         variant='danger'
+        id='clearFormBtn'
+      
         >
             CLEAR
         </Button>
