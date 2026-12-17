@@ -20,5 +20,5 @@ export const TRIP_BODY = {
     time: '',
     distance: '',
     safetyDetails: '',
-    incident: '',//BOOLEAN
+    incident: false,//BOOLEAN
 }

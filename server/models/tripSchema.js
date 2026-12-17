@@ -20,6 +20,7 @@ const tripSchema = new mongoose.Schema({
         },
         destination: {
             type: String,
+            trim: true,
             required: [true, 'Destination is required']
         },
     },

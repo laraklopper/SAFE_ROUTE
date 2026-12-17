@@ -1,6 +1,10 @@
-export const TRIP_STATUS = ['PENDING', 'DONE', 'PLANNED']
+// travelUtil.js (server-side)
+// Keep in sync with client/src/util/travelUtil.js
+const TRIP_STATUS = ['PENDING', 'DONE', 'PLANNED']
 
-export const TRAVEL_MODES = ['PUBLIC', 'PRIVATE']
+const TRAVEL_MODES = ['PUBLIC', 'PRIVATE']
 
-export const PUBLIC_TRANSPORT = ['E-HAILING SERVICE', 'MINI BUS', 'BUS']
-export const PRIVATE_TRANSPORT = ['PRIVATE CAR', 'RENTAL CAR']
+const PUBLIC_TRANSPORT = ['E-HAILING SERVICE', 'MINI BUS', 'BUS']
+const PRIVATE_TRANSPORT = ['PRIVATE CAR', 'RENTAL CAR']
+
+module.exports = { TRIP_STATUS, TRAVEL_MODES, PUBLIC_TRANSPORT, PRIVATE_TRANSPORT }

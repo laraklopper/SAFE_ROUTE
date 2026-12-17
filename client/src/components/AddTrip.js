@@ -5,6 +5,9 @@ import Button from 'react-bootstrap/Button';
 import {RequiredMark} from '../util/formUtil'
 import { PRIVATE_TRANSPORT, PUBLIC_TRANSPORT, TRAVEL_METHOD, TRIP_BODY, TRIP_STATUS } from '../util/travelUtil';
 import { MapPinPlus, RotateCcw } from 'lucide-react';
+
+const SAFETY_DETAILS_MAX = 500// Same limit as server/models/tripSchema.js
+
 export default function AddTrip(
   {
     currentUser,
@@ -15,32 +18,34 @@ export default function AddTrip(
   }
 ) {
 
-    const handleInputChange = (event) => {
-    const { name, value } = event.target;
+  const handleInputChange = (event) => {
+    const { name, value, type, checked } = event.target;
+    const fieldValue = type === 'checkbox' ? checked : value;// Checkboxes use "checked" instead of "value"
+
     if (name.includes('.')) {
       const [parent, field] = name.split('.');// Split the field name into parent and child keys
       setNewTripBody((prevState) => ({
         ...prevState,
         [parent]: {
           ...prevState[parent],
-          [field]: value
+          [field]: fieldValue
         }
+      }))
+    } else if (name === 'method') {
+      // Changing the transport method clears the previously selected mode
+      setNewTripBody((prev) => ({
+        ...prev,
+        method: fieldValue,
+        public: '',
+        private: ''
       }))
     } else {
       // Update normal top-level fields
-      setNewTripBody((prev) => ({  // Example: username, email, dateOfBirth, password
+      setNewTripBody((prev) => ({  // Example: date, status, time, incident
         ...prev,
-        [name]: value
+        [name]: fieldValue
       }))
     }
-  };
-  // ADD CODE FOR CHECKBOX CHANGE IN THE handleInputChange function
-  const handleCheckBoxChange = (event) => {
-    const { checked } = event.target;
-    setNewTripBody((prev) => ({
-      ...prev,
-      incident: checked
-    }));
   };
 
   const clearForm = () => {
@@ -49,12 +54,13 @@ export default function AddTrip(
     setNewTripBody(TRIP_BODY)
   }
   const handleSubmit = (e) => {
-    e.preventDefault()
+    e.preventDefault()// Browser "required" validation runs before this is called
+    if (loadingNewTrip) return
     addNewTrip()
   }
 
   return (
-    <form id='addTripForm' method='POST'>
+    <form id='addTripForm' method='POST' onSubmit={handleSubmit}>
         <div id='formHeaingBlock'>
             <h3 id='formHeading'>ADD TRIP/ROUTE</h3>
         </div>
@@ -65,37 +71,34 @@ export default function AddTrip(
           {/* STACK 1: username + date */}
 <Stack gap={3} id='addTripStack1'>
        <div className="p-2" id='tripUsernameBlock'>
-                  <label className='addTripLabel'>USERNAME:</label>
+                  <label className='addTripLabel' htmlFor='tripUsernameInput'>USERNAME:</label>
               <div className='inputDiv'>
                 <input
                     className='input'
-                    // id=''
+                    id='tripUsernameInput'
                     readOnly
-                    required
-                    placeholder={currentUser.username || 'USERNAME'}
+                    placeholder={currentUser?.username || 'USERNAME'}
                     name='username'
-                    value={currentUser.username}
+                    value={currentUser?.username || ''}
                 />
-                <RequiredMark/>
               </div>
               </div>
       <div className="p-2" id='addTripDateBlock'>
-        
         <div className='inputDiv'>
-        <label className='addTripLabel'>DATE:</label>
+        <label className='addTripLabel' htmlFor='tripDateInput'>DATE:</label>
           <input
             className='input'
+            id='tripDateInput'
             type='date'
             required
             name='date'
             value={newTripBody.date}
             onChange={handleInputChange}
+            aria-required='true'
           />
           <RequiredMark/>
         </div>
-        <div></div>
       </div>
-      <div className="p-2"></div>
     </Stack>
             </fieldset>
             {/* GROUP 2 origin + destination*/}
@@ -104,28 +107,30 @@ export default function AddTrip(
             {/* STACK 2 */}
                <Stack direction="horizontal" gap={3} id='addTripStack2'>
                 <div className="p-2" id='tripLocationBlock1'>
-                  <label className='addTripLabel'>ORIGIN:</label>
-                  <input
-                    className='input'
-                    // id=''
-                    required
-                    placeholder='ORIGIN'
-                    name='tripRoute.origin'
-                    value={newTripBody.tripRoute.origin}
-                    onChange={handleInputChange}
-                  />
+                  <label className='addTripLabel' htmlFor='tripOriginInput'>ORIGIN:</label>
+                  <div className='inputDiv'>
+                    <input
+                      className='input'
+                      id='tripOriginInput'
+                      required
+                      placeholder='ORIGIN'
+                      name='tripRoute.origin'
+                      value={newTripBody.tripRoute.origin}
+                      onChange={handleInputChange}
+                      aria-required='true'
+                    />
+                    <RequiredMark/>
+                  </div>
                 </div>
-                <div className="p-2 ms-auto"/>
-                <div className="p-2"></div>
             </Stack>
             {/* STACK 3: Destination */}
             <Stack direction="horizontal" gap={3} id='addTripStack3'>
               <div className="p-2" id='tripLocationBlock2'>
-                <label className='addTripLabel'>DESTINATION:</label>
+                <label className='addTripLabel' htmlFor='tripDestinationInput'>DESTINATION:</label>
                 <div className='inputDiv'>
                    <input
                     className='input'
-                    // id=''
+                    id='tripDestinationInput'
                     required
                     placeholder='DESTINATION'
                     name='tripRoute.destination'
@@ -133,10 +138,9 @@ export default function AddTrip(
                     onChange={handleInputChange}
                     aria-required='true'
                   />
+                  <RequiredMark/>
                 </div>
               </div>
-              <div className="p-2 ms-auto"/>
-              <div className="p-2"></div>
             </Stack>
             </fieldset>
             {/* GROUP 3: TRANSPORT METHOD */}
@@ -152,9 +156,9 @@ export default function AddTrip(
         id='transportMethodSelect'
         name='method'
         value={newTripBody.method}
-        onChange={handleCheckBoxChange}
+        onChange={handleInputChange}
         required
-        // ARIA ATTRIBUTES:
+        aria-required='true'
         >
             <option value={''}>SELECT</option>
             {TRAVEL_METHOD.map((method) => (
@@ -168,14 +172,19 @@ export default function AddTrip(
       {/* PUBLIC/PRIVATE */}
       <div className="p-2" id='modeSelectBlock'>
       {/* DISPLAY IF METHOD IS PRIVATE */}
+      {newTripBody.method === 'PRIVATE' && (
       <div className='selectModeDiv'>
             <p className='formText'>PRIVATE TRANSPORT</p>
         <div className='inputDiv'>
-        <label className='addTripLabel'>MODE:</label>
+        <label className='addTripLabel' htmlFor='privateTransportModeSelect'>MODE:</label>
         <select
         className='input'
-        // name=''
-        // value={}
+        id='privateTransportModeSelect'
+        name='private'
+        value={newTripBody.private}
+        onChange={handleInputChange}
+        required
+        aria-required='true'
         >
         <option value={''}>SELECT</option>
           {PRIVATE_TRANSPORT.map((privateTrans) => (
@@ -183,22 +192,23 @@ export default function AddTrip(
           ))}
         </select>
         <RequiredMark/>
-
       </div>
       </div>
+      )}
       {/* DISPLAY IF METHOD IS PUBLIC */}
+      {newTripBody.method === 'PUBLIC' && (
        <div className='selectModeDiv'>
         <p className='formText'>PUBLIC TRANSPORT</p>
         <div className='inputDiv'>
         <label className='addTripLabel' htmlFor='publicTransportModeSelect'>MODE:</label>
-         <select 
+         <select
          className='input'
          id='publicTransportModeSelect'
+         name='public'
+         value={newTripBody.public}
+         onChange={handleInputChange}
          required
-        //  name=''
-        // value={}
-        onChange={handleInputChange}
-        // ARIA ATTRIBUTES:
+         aria-required='true'
          >
           <option value={''}>SELECT</option>
           {PUBLIC_TRANSPORT.map((publicTrans) => (
@@ -208,18 +218,20 @@ export default function AddTrip(
         <RequiredMark/>
         </div>
       </div>
+      )}
       <div className="p-2" id='costBlock'>
-          <label className='addTripLabel' htmlFor='tripCostInput'>COST:</label>
+          <label className='addTripLabel' htmlFor='tripCostInput'>COST (R):</label>
           <div className='inputDiv'>
             <input
               className='input'
               id='tripCostInput'
               placeholder='COST'
-              // type=''
+              type='number'
+              min='0'
+              step='0.01'
               name='cost'
               value={newTripBody.cost}
               onChange={handleInputChange}
-              // ARIA ATTRIBUTES:
               aria-required='false'
             />
           </div>
@@ -227,20 +239,22 @@ export default function AddTrip(
       </div>
     </Stack>
             </fieldset>
-            {/* GROUP 3: STATUS + TIME + DISTANCE */}
+            {/* GROUP 4: STATUS + TIME + DISTANCE */}
             <fieldset id='addTripGroup4'>
+            <legend>Status, time and distance</legend>
             {/* STACK 5 */}
                    <Stack gap={3} id='addTripStack5'>
       <div className="p-2" id='tripStatusBlock'>
-        <label className='addTripLabel'>STATUS:</label>
+        <label className='addTripLabel' htmlFor='tripStatusSelect'>STATUS:</label>
         <div className='inputDiv'>
           <select
           className='input'
+          id='tripStatusSelect'
           required
-          // id=''
           name='status'
           value={newTripBody.status}
           onChange={handleInputChange}
+          aria-required='true'
           >
             <option value={''}>SELECT:</option>
             {TRIP_STATUS.map((status) => (
@@ -251,13 +265,13 @@ export default function AddTrip(
         </div>
       </div>
       <div className="p-2" id='tripTimeBlock'>
-        <label className='addTripLabel'>TIME:</label>
+        <label className='addTripLabel' htmlFor='tripTimeInput'>TIME:</label>
         <div className='inputDiv'>
           <input
             className='input'
-            // id=''
+            id='tripTimeInput'
+            type='time'
             required
-            placeholder='TIME'
             name='time'
             value={newTripBody.time}
             onChange={handleInputChange}
@@ -267,13 +281,18 @@ export default function AddTrip(
         </div>
       </div>
       <div className="p-2" id='tripDistanceBlock'>
-        <label className='addTripLabel'>DISTANCE:</label>
+        <label className='addTripLabel' htmlFor='tripDistanceInput'>DISTANCE (KM):</label>
         <div className='inputDiv'>
           <input
           className='input'
+          id='tripDistanceInput'
+          type='number'
+          min='0'
+          step='0.1'
           placeholder='DISTANCE'
           name='distance'
           value={newTripBody.distance}
+          onChange={handleInputChange}
           aria-required='false'
           />
         </div>
@@ -286,37 +305,41 @@ export default function AddTrip(
             {/* STACK 6 */}
               <Stack direction="horizontal" gap={3} id='addTripStack6'>
                 <div className="p-2" id='routeSafetyBlock'>
-                  <label className='addTripLabel'>ROUTE SAFETY:</label>
+                  <label className='addTripLabel' htmlFor='routeSafetyInput'>ROUTE SAFETY:</label>
                   <div className='inputDiv'>
-                    <textarea 
-                      className='inputText' 
+                    <textarea
+                      className='inputText'
+                      id='routeSafetyInput'
                       rows={3}
-                        placeholder='INCIDENTS/ALERTS TO BE AWARE OF'
-                        name='safetyDetails'
-                        value={newTripBody.safetyDetails}
-                        // onChange={}
-                        // ARIA ATTRIBUTES:
-                      />
+                      maxLength={SAFETY_DETAILS_MAX}
+                      placeholder='INCIDENTS/ALERTS TO BE AWARE OF'
+                      name='safetyDetails'
+                      value={newTripBody.safetyDetails}
+                      onChange={handleInputChange}
+                      aria-required='false'
+                      aria-describedby='routeSafetyCount'
+                    />
+                    <small id='routeSafetyCount'>
+                      {newTripBody.safetyDetails.length}/{SAFETY_DETAILS_MAX}
+                    </small>
                   </div>
                 </div>
-                <div className="p-2 ms-auto"/>
-                <div className="p-2"/>
               </Stack>
               {/* STACK 7 */}
               <Stack direction="horizontal" gap={3} id='addTripStack7'>
                 <div className="p-2" id='routeCheckboxBlock'>
-                  <label className='addTripLabel'>INCIDENT REPORT:</label>
+                  <label className='addTripLabel' htmlFor='incidentCheckbox'>INCIDENT REPORT:</label>
                   <div className='inputDiv'>
                     <input
-                      type='checkBox'
-                      // name=''
-                      // checked
+                      type='checkbox'
+                      id='incidentCheckbox'
+                      name='incident'
+                      checked={newTripBody.incident === true}
+                      onChange={handleInputChange}
                       aria-required='false'
                     />
                   </div>
                 </div>
-                <div className="p-2 ms-auto">Second item</div>
-                <div className="p-2">Third item</div>
               </Stack>
             </fieldset>
         </div>
@@ -332,8 +355,10 @@ export default function AddTrip(
         variant='light'
         id='addTripBtn'
         type='submit'
+        disabled={loadingNewTrip}
+        aria-busy={loadingNewTrip}
         >
-          ADD ROUTE<MapPinPlus aria-hidden='true' focusable='false'/>
+          {loadingNewTrip ? 'SAVING...' : 'ADD ROUTE'}<MapPinPlus aria-hidden='true' focusable='false'/>
         </Button>
       </div>
       <div className="vr" />
@@ -341,10 +366,9 @@ export default function AddTrip(
         <Button
         variant='danger'
         id='clearFormBtn'
+        type='button'
         onClick={clearForm}
-        // disabled={}
-        // ARIA ATTRIBUTES
-      
+        disabled={loadingNewTrip}
         >
            <RotateCcw aria-hidden='true' focusable='false'/> RESET
         </Button>

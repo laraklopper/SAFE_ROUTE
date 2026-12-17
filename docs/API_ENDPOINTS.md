@@ -48,6 +48,7 @@ module.exports = router;// Export the router to be used in other parts of the ap
 |*[authRoutes.js](../server/routes/authRoutes.js)*| /auth |
 |*[userRoutes.js](../server/routes/userRoutes.js)*|/users|
 |*[alertRoutes.js](../server/routes/alertRoutes.js)*|/alerts|
+|*[tripRoutes.js](../server/routes/tripRoutes.js)*|/trips|
 ## 2. APPLICATION API SUMMARY
 
 | METHOD | ENDPOINT  | DESCRIPTION/PURPOSE | AUTH |
@@ -71,6 +72,7 @@ module.exports = router;// Export the router to be used in other parts of the ap
 |`PATCH` | `/alerts/confirm/:id` |Confirm a verified alert (once per user, not your own alert). |*(LOGGED IN)* USER|JWT|
 | `PATCH` | `/alerts/unconfirm` |Remove your own confirmation from an alert.| *(LOGGED IN)* USER |JWT|
 | `DELETE` | `/alerts/delete/:id` | delete an incident(alert)|*(LOGGED IN)* ADMIN + MODERATOR | JWT |
+|`POST` | `/trips/addTrip` | add a new trip/route for the logged-in user | *(LOGGED IN)* USERS | JWT |
 
 
 ## 3. AUTHENTICATION ROUTES
