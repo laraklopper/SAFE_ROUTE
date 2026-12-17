@@ -3,15 +3,56 @@ import '../styles/componentsCss/TripForm.css'
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
 import {RequiredMark} from '../util/formUtil'
-import { PRIVATE_TRANSPORT, PUBLIC_TRANSPORT, TRAVEL_METHOD, TRIP_STATUS } from '../util/travelUtil';
+import { PRIVATE_TRANSPORT, PUBLIC_TRANSPORT, TRAVEL_METHOD, TRIP_BODY, TRIP_STATUS } from '../util/travelUtil';
 import { MapPinPlus, RotateCcw } from 'lucide-react';
 export default function AddTrip(
   {
     currentUser,
     newTripBody,
-    setNewTripBody
+    setNewTripBody,
+    addNewTrip,
+    loadingNewTrip
   }
 ) {
+
+    const handleInputChange = (event) => {
+    const { name, value } = event.target;
+    if (name.includes('.')) {
+      const [parent, field] = name.split('.');// Split the field name into parent and child keys
+      setNewTripBody((prevState) => ({
+        ...prevState,
+        [parent]: {
+          ...prevState[parent],
+          [field]: value
+        }
+      }))
+    } else {
+      // Update normal top-level fields
+      setNewTripBody((prev) => ({  // Example: username, email, dateOfBirth, password
+        ...prev,
+        [name]: value
+      }))
+    }
+  };
+  // ADD CODE FOR CHECKBOX CHANGE IN THE handleInputChange function
+  const handleCheckBoxChange = (event) => {
+    const { checked } = event.target;
+    setNewTripBody((prev) => ({
+      ...prev,
+      incident: checked
+    }));
+  };
+
+  const clearForm = () => {
+    const confirmClear = window.confirm('Are you sure you want to clear the form? All entered data will be lost.');
+    if (!confirmClear) return;
+    setNewTripBody(TRIP_BODY)
+  }
+  const handleSubmit = (e) => {
+    e.preventDefault()
+    addNewTrip()
+  }
+
   return (
     <form id='addTripForm' method='POST'>
         <div id='formHeaingBlock'>
@@ -47,8 +88,8 @@ export default function AddTrip(
             type='date'
             required
             name='date'
-            // value={}
-            // onChange={}
+            value={newTripBody.date}
+            onChange={handleInputChange}
           />
           <RequiredMark/>
         </div>
@@ -69,9 +110,9 @@ export default function AddTrip(
                     // id=''
                     required
                     placeholder='ORIGIN'
-                    // name=''
-                    // value={}
-                    // onChange={}
+                    name='tripRoute.origin'
+                    value={newTripBody.tripRoute.origin}
+                    onChange={handleInputChange}
                   />
                 </div>
                 <div className="p-2 ms-auto"/>
@@ -85,11 +126,12 @@ export default function AddTrip(
                    <input
                     className='input'
                     // id=''
+                    required
                     placeholder='DESTINATION'
-                    // name=''
-                    // value={}
-                    // onChange={}
-                    aria-required='false'
+                    name='tripRoute.destination'
+                    value={newTripBody.tripRoute.destination}
+                    onChange={handleInputChange}
+                    aria-required='true'
                   />
                 </div>
               </div>
@@ -103,13 +145,16 @@ export default function AddTrip(
             {/* STACK 4 */}
  <Stack  gap={3} id='addTripStack4'>
       <div className="p-2" id='transportMethodBlock'>
-        <label className='addTripLabel'>TRANSPORT METHOD:</label>
+        <label className='addTripLabel' htmlFor='transportMethodSelect'>TRANSPORT METHOD:</label>
         <div className='inputDiv'>
 <select
         className='input'
-        // name=''
-        // value={}
+        id='transportMethodSelect'
+        name='method'
+        value={newTripBody.method}
+        onChange={handleCheckBoxChange}
         required
+        // ARIA ATTRIBUTES:
         >
             <option value={''}>SELECT</option>
             {TRAVEL_METHOD.map((method) => (
@@ -145,8 +190,16 @@ export default function AddTrip(
        <div className='selectModeDiv'>
         <p className='formText'>PUBLIC TRANSPORT</p>
         <div className='inputDiv'>
-        <label className='addTripLabel'>MODE:</label>
-         <select className='input'>
+        <label className='addTripLabel' htmlFor='publicTransportModeSelect'>MODE:</label>
+         <select 
+         className='input'
+         id='publicTransportModeSelect'
+         required
+        //  name=''
+        // value={}
+        onChange={handleInputChange}
+        // ARIA ATTRIBUTES:
+         >
           <option value={''}>SELECT</option>
           {PUBLIC_TRANSPORT.map((publicTrans) => (
             <option key={publicTrans} value={publicTrans}>{publicTrans}</option>
@@ -163,9 +216,9 @@ export default function AddTrip(
               id='tripCostInput'
               placeholder='COST'
               // type=''
-              // name=''
-              // value={}
-              // onChange={}
+              name='cost'
+              value={newTripBody.cost}
+              onChange={handleInputChange}
               // ARIA ATTRIBUTES:
               aria-required='false'
             />
@@ -186,8 +239,8 @@ export default function AddTrip(
           required
           // id=''
           name='status'
-          // value={}
-          // onChange={}
+          value={newTripBody.status}
+          onChange={handleInputChange}
           >
             <option value={''}>SELECT:</option>
             {TRIP_STATUS.map((status) => (
@@ -206,6 +259,9 @@ export default function AddTrip(
             required
             placeholder='TIME'
             name='time'
+            value={newTripBody.time}
+            onChange={handleInputChange}
+            aria-required='true'
           />
           <RequiredMark/>
         </div>
@@ -216,8 +272,8 @@ export default function AddTrip(
           <input
           className='input'
           placeholder='DISTANCE'
-          // name=''
-          // value={}
+          name='distance'
+          value={newTripBody.distance}
           aria-required='false'
           />
         </div>
@@ -236,6 +292,10 @@ export default function AddTrip(
                       className='inputText' 
                       rows={3}
                         placeholder='INCIDENTS/ALERTS TO BE AWARE OF'
+                        name='safetyDetails'
+                        value={newTripBody.safetyDetails}
+                        // onChange={}
+                        // ARIA ATTRIBUTES:
                       />
                   </div>
                 </div>
@@ -281,7 +341,7 @@ export default function AddTrip(
         <Button
         variant='danger'
         id='clearFormBtn'
-        // onClick={}
+        onClick={clearForm}
         // disabled={}
         // ARIA ATTRIBUTES
       

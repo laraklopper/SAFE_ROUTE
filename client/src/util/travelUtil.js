@@ -17,6 +17,7 @@ export const TRIP_BODY = {
     private: '',
     cost: '',
     status: '',//enum TRIP_STATUS ['PENDING', 'DONE', 'PLANNED']
+    time: '',
     distance: '',
     safetyDetails: '',
     incident: '',//BOOLEAN
