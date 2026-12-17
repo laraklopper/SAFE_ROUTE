@@ -2,14 +2,21 @@ const mongoose = require('mongoose');
 const { TRAVEL_MODES, PUBLIC_TRANSPORT, PRIVATE_TRANSPORT, TRIP_STATUS } = require('../util/travelUtil');
 
 const tripSchema = new mongoose.Schema({
+    // Field for username
     user: {
         type: mongoose.SchemaTypes.ObjectId,
         ref : 'User',
         required: true,
     },
+    // Field for trip date
     date: {
         type: Date,
         required: [true, 'Trip date is required'],
+          // Reject dates in the future
+        validate: {
+            validator: (d) => d <= new Date(),
+            message: 'Trip date cannot be in the future' 
+        },
     },
     //========NESTED TRIP ROUTE OBJECT==============
     tripRoute: {
@@ -74,5 +81,6 @@ const tripSchema = new mongoose.Schema({
 },{
     timestamps: true
 });
+
 
 module.exports = mongoose.model('trips', tripSchema)
