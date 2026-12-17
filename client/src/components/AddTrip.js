@@ -11,9 +11,9 @@ export default function AddTrip() {
         <div id='addTripInput'>
         {/* GROUP 1:username + origin + destination + alert/incidents */}
             <fieldset id='addTripGroup1'>
-            
             <Stack  gap={3}>
-      <div className="p-2"><label>USERNAME:</label>
+      <div className="p-2">
+        <label className='addTripLabel'>USERNAME:</label>
       <div>
         <input
             className='input'
@@ -22,13 +22,13 @@ export default function AddTrip() {
       </div>
       <div className="p-2" id='tripLocationBlock'>
       <div>
-        <label>ORIGIN:</label>
+        <label className='addTripLabel'>ORIGIN:</label>
         <input
             className='input'
         />
       </div>
       <div>
-        <label>DESTINATION:</label>
+        <label className='addTripLabel'>DESTINATION:</label>
         <input
             className='input'
         />
@@ -38,9 +38,6 @@ export default function AddTrip() {
         <label>INCIDENT/ALERTS:</label>
       </div> */}
     </Stack>
-       
-
-
             </fieldset>
             {/* GROUP 2: TRANSPORT METHOD */}
             <fieldset id='addTripGroup2'>
@@ -51,6 +48,7 @@ export default function AddTrip() {
             <option>SELECT</option>
         </select>
       </div>
+      {/* Conditional rendering based on transport method */}
       {/* PUBLIC/PRIVATE */}
       <div className="p-2">public</div>
       <div className="p-2">private</div>
@@ -78,13 +76,17 @@ export default function AddTrip() {
       <div className="p-2">First item</div>
       <div className="p-2 ms-auto">
         <Button
-        variant='light'>
+        variant='light'
+        id='addTripBtn'
+        >
             Submit
         </Button>
       </div>
       <div className="vr" />
       <div className="p-2">
-        <Button>
+        <Button
+        variant='danger'
+        >
             CLEAR
         </Button>
       </div>

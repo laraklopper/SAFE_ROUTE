@@ -8,8 +8,25 @@
     background-color: #A8AEB3;
 }
 #addTripInput{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    margin: 0px;
     width: 80%;
     background-color: #bfbfbf;
+}
+#addTripGroup1{
+    width: 100%;
+}
+#addTripGroup2{
+    width: 100%;
+}
+#addTripGroup3{
+    width: 100%;
+}
+#addTripGroup4{
+    width: 100%;
 }
 #tripLocationBlock{
     display: flex;
