@@ -130,7 +130,7 @@ export default function App() {
               }/>
               <Route path='/trips' element={
                 <ProtectedUserRoute currentUser={currentUser}>
-                 <Trips loggedIn={loggedIn} currentUser={currentUser} logout={logout}/> 
+                 <Trips loggedIn={loggedIn} currentUser={currentUser} logout={logout} setError={setError}/> 
                 </ProtectedUserRoute>
               }/>
               <Route path='/profile' element={

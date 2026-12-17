@@ -7,7 +7,9 @@ import { PRIVATE_TRANSPORT, PUBLIC_TRANSPORT, TRAVEL_METHOD, TRIP_STATUS } from 
 import { MapPinPlus, RotateCcw } from 'lucide-react';
 export default function AddTrip(
   {
-    currentUser
+    currentUser,
+    newTripBody,
+    setNewTripBody
   }
 ) {
   return (

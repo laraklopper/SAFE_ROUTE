@@ -7,15 +7,18 @@ import Button from 'react-bootstrap/Button';
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import AddTrip from '../components/AddTrip';
+import { TRIP_BODY } from '../util/travelUtil';
 
 export default function Trips(
   {
     currentUser,
     loggedIn,
-    logout
+    logout,
+    setError
   }
 ) {
   const [showAddTrip, setShowAddTrip] = useState(false)
+  const [newTripBody, setNewTripBody] = useState(TRIP_BODY)
 
   const toggleNewTripForm = useCallback(() =>{
     setShowAddTrip(prev => !prev)
@@ -49,7 +52,10 @@ export default function Trips(
           <Col id='addTripCol1'/>
             <Col id='addTripCol2' md='8'>
               <div id='addTripPanal'>
-                <AddTrip currentUser={currentUser}/>
+                <AddTrip currentUser={currentUser}
+                  newTripBody={newTripBody}
+                  setNewTripBody={setNewTripBody}
+                />
               </div>
               </Col>
               <Col id='addTripCol3'/>
