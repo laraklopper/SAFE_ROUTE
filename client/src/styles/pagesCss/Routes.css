@@ -8,18 +8,28 @@
     width: 100%;
     gap: 10px;
 }
+#toggleAddTripRow,
 #addTripRow{
     width: 100%;
     margin: 0px;
     padding: 0px;
 }
+#toggleAddTripCol2,
 #addTripCol2{
-   
+   display: flex;
+   justify-content: center;
     margin: 0px;
     padding: 0px;
 }
+#toggleAddTripCol1,
+#toggleAddTripCol3,
 #addTripCol1,
 #addTripCol3{
+    margin: 0px;
+    padding: 0px;
+}
+#addTripFormPanal{
+    width: 100%;
     margin: 0px;
     padding: 0px;
 }
@@ -27,4 +37,36 @@
     width: 100%;
     margin: 0px;
     padding: 10px 5px;
+}
+#toggleFormDiv{
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    margin: 0px;
+    padding: 10px 0px;
+        background-color: #D4D5D6;
+        border-radius: 10px;
+}
+/* BUTTON */
+#toggleNewTripBtn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 180px;
+    height: 40px;
+    color: #000;
+    font-family: "Fira Mono", monospace;
+    font-weight: 700;
+    letter-spacing: 2px;
+    border: solid 2px #323A42;
+}
+#toggleNewTripBtn:hover{
+    color: #E8F0F6;
+    background-color: #323A42;
+}
+#toggleNewTripBtn:active,
+#toggleNewTripBtn[aria-pressed = true]{
+    background-color: #323A42;
+    text-decoration: underline;
+    color: #E8F0F6;
 }
