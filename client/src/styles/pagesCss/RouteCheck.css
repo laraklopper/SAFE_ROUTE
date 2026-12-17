@@ -8,3 +8,32 @@
     width: 100%;
     gap: 10px;
 }
+#incidentListPanal{
+    margin: 0px;
+    padding: 0px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    background-color: silver;
+}
+#incidentlistDiv{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+#incidentListRow{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+#incidentListCol1,
+#incidentListCol3{
+    margin: 0px;
+    padding: 0px;
+    
+}
+#incidentListCol2{
+    margin: 0px;
+    padding: 0px;
+}
