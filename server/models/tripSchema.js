@@ -11,16 +11,17 @@ const tripSchema = new mongoose.Schema({
         type: Date,
         required: [true, 'Trip date is required'],
     },
-    origin: {
-        type: String,
-        required: true,
-    },
-    destination: {
-        type: String,
-    },
-    incidents: {
-        type: Boolean,
-        default: false,
+    //========NESTED TRIP ROUTE OBJECT==============
+    tripRoute: {
+        origin: {
+            type: String,
+            trim: true, 
+            required: [true, 'Trip origin is required'],
+        },
+        destination: {
+            type: String,
+            required: [true, 'Destination is required']
+        },
     },
     // Method: Public or Private
     transportMethod: {
@@ -48,11 +49,25 @@ const tripSchema = new mongoose.Schema({
         enum: TRIP_STATUS,
         required : [true, 'trip status is required']
     },
-    time: {
+    //Field for trip time
+    time: {//Time the trip started
+        type: String,
+        required: [true, 'Time is required'],
+    },
+    //Optional field for distance
+    distance:{
         type: String,
     },
-    distance:{
-
+    // Optional Field for route safety details
+    routeSafetyDetails:{
+        type: String,
+        trim: true,
+        maxlength: [500, 'Safety detials cannot exceed 500 characters'],// Maximum username length.
+    },
+    //Optional Boolean Field for incident that took place
+    incidents: {
+        type: Boolean,
+        default: false,
     },
 },{
     timestamps: true
