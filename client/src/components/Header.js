@@ -49,31 +49,37 @@ export default function Header(
                                 <li className='linkItem'>
                                     <NavLink to={'/notify'} className='refLink'>NOTIFICATIONS</NavLink>
                                 </li>
-                                <li>
+                                <li className='linkItem'>
                                     <NavLink to={'/routeCheck'} className='refLink'>ROUTE CHECK</NavLink>
+                                </li>
+                                <li className='linkItem'>
+                                    <NavLink to={'/trips'} className='refLink'>TRIPS/ROUTES</NavLink>
                                 </li>
                                 <li className='linkItem'>
                                     <NavLink to={'/profile'} className='refLink'>PORTFOLIO</NavLink>
                                 </li>
                                 </div>
                             )}
+                             <div className="p-2" id='navBlock2'>
                             {/* ROUTE IF USER IS ADMIN OR MODERATOR */}
                             {['admin', 'moderator'].includes(currentUser?.role) && (
-                                <div className="p-2">
+                               
                                     <li className='linkItem'>
                                         <NavLink to={'/manageReports'} className='refLink'>MANAGE REPORTS</NavLink>
                                     </li>
-                                </div>
+                              
                             )}
-
-                            {currentUser?.role === 'admin' && (
-                                <div className="p-2">
+                              {currentUser?.role === 'admin' && (
+                               
                                   <li className='linkItem'>
                                         <NavLink to={'/manageUsers'} className='refLink'>USERS</NavLink>
                                     </li>
 
-                                </div>
+                               
                             )}
+                              </div>
+
+                          
                             </Stack>
                             </ul>
                              

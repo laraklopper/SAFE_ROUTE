@@ -58,7 +58,8 @@ LAYOUT
     width: 100%;
     /* border-bottom:solid #323A42 2px; */
 }
-#navBlock{
+#navBlock,
+#navBlock2{
     display: flex;
     justify-content: center;
     gap: 10px;
