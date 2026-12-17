@@ -119,20 +119,12 @@ export default function AddTrip(
       </div>
       {/* Conditional rendering based on transport method */}
       {/* PUBLIC/PRIVATE */}
-      <div className="p-2" id='modeSelectBlock1'>
-      {/* Public */}
-      <label className='addTripLabel'>MODE:</label>
-        <select className='input'>
-          <option value={''}>SELECT</option>
-          {PUBLIC_TRANSPORT.map((publicTrans) => (
-            <option key={publicTrans} value={publicTrans}>{publicTrans}</option>
-          ))}
-        </select>
-        <RequiredMark/>
-      </div>
-      <div className="p-2" id='modeSelectBlock2'>
-        <label className='addTripLabel'>MODE:</label>
+      <div className="p-2" id='modeSelectBlock'>
+      {/* DISPLAY IF METHOD IS PRIVATE */}
+      <div className='selectModeDiv'>
+            <p className='formText'>PRIVATE TRANSPORT</p>
         <div className='inputDiv'>
+        <label className='addTripLabel'>MODE:</label>
         <select
         className='input'
         // name=''
@@ -144,6 +136,38 @@ export default function AddTrip(
           ))}
         </select>
         <RequiredMark/>
+
+      </div>
+      </div>
+      {/* DISPLAY IF METHOD IS PUBLIC */}
+       <div className='selectModeDiv'>
+        <p className='formText'>PUBLIC TRANSPORT</p>
+        <div className='inputDiv'>
+        <label className='addTripLabel'>MODE:</label>
+         <select className='input'>
+          <option value={''}>SELECT</option>
+          {PUBLIC_TRANSPORT.map((publicTrans) => (
+            <option key={publicTrans} value={publicTrans}>{publicTrans}</option>
+          ))}
+        </select>
+        <RequiredMark/>
+        </div>
+      </div>
+      <div className="p-2" id='costBlock'>
+          <label className='addTripLabel' htmlFor='tripCostInput'>COST:</label>
+          <div className='inputDiv'>
+            <input
+              className='input'
+              id='tripCostInput'
+              placeholder='COST'
+              // type=''
+              // name=''
+              // value={}
+              // onChange={}
+              // ARIA ATTRIBUTES:
+              aria-required='false'
+            />
+          </div>
       </div>
       </div>
     </Stack>

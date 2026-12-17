@@ -52,13 +52,26 @@
     gap: 5px;
 }
 /* TEXT */
+
+.labelTextSpan{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0px;
+    padding: 0px;
+}
 .reqInfoText,
+.formText,
 .inputMsg{
     margin: 0px;
     padding: 0px;
       font-family: "EB Garamond", serif;
       letter-spacing: 1px;
       font-weight: 600;
+}
+.formText{
+    font-weight: 700;
+    text-decoration: underline;
 }
 .reqInfoText{
     text-transform: uppercase;
