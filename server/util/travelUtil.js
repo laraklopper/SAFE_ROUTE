@@ -1,4 +1,4 @@
-export const TRIP_STATUS = ['Pending', 'Done']
+export const TRIP_STATUS = ['PENDING', 'DONE', 'PLANNED']
 
 export const TRAVEL_MODES = ['PUBLIC', 'PRIVATE']
 

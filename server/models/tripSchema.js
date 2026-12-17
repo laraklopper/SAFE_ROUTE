@@ -7,22 +7,29 @@ const tripSchema = new mongoose.Schema({
         ref : 'User',
         required: true,
     },
+    date: {
+        type: Date,
+        required: [true, 'Trip date is required'],
+    },
     origin: {
         type: String,
+        required: true,
     },
     destination: {
         type: String,
     },
     incidents: {
-        type: mongoose.SchemaTypes.ObjectId,
-        trim: true,
-        ref: Alert,
+        type: Boolean,
+        default: false,
     },
+    // Method: Public or Private
     transportMethod: {
         type: String,
         trim: true,
+        required: [true, 'Transport method is required'],
         enum : TRAVEL_MODES,
     },
+    // CONDITIONAL(based on travel mode)
     public: {
         type: String,
         trim: true,
@@ -33,6 +40,9 @@ const tripSchema = new mongoose.Schema({
         trim: true,
         enum: PRIVATE_TRANSPORT,
     },
+    cost: {//Optional
+        type: String,
+    },
     status: {
         type: String,
         enum: TRIP_STATUS,
@@ -41,7 +51,9 @@ const tripSchema = new mongoose.Schema({
     time: {
         type: String,
     },
-    distance:{},
+    distance:{
+
+    },
 },{
     timestamps: true
 });
