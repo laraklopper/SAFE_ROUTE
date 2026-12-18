@@ -1,5 +1,6 @@
 import React from 'react'
 import '../styles/componentsCss/Header.css'
+import '../styles/componentsCss/Navbar.css'
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Stack from 'react-bootstrap/Stack';
