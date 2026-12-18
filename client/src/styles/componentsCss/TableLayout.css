@@ -64,3 +64,8 @@ tbody tr td{
 td{
     border: #212529 solid 2px;
 }
+/* Row whose incident is open in the IncidentPanal */
+.selectedRow td{
+    background-color: #e2e3e5;
+    font-weight: 700;
+}

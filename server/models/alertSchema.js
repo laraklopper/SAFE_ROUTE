@@ -119,9 +119,37 @@ alertSchema.pre('validate', function () {
 };*/
 
 // ---------- Methods ----------
-/*Safe JSON for a given viewer: hides reporter on anonymous alerts unless viewer is admin or the moderator.
-viewer is usually req.user from checkJwtToken ({ userId, username, isAdmin })*/
-alertSchema.methods.toPublicJSON = function (params) {
-    
+/*Safe JSON for a given viewer: hides reporter on anonymous alerts unless viewer is admin, moderator
+or the reporter. viewer is req.user from checkJwtToken + loadUserRole ({ id, role }).
+reportedBy should be populated with 'username' before calling this*/
+alertSchema.methods.toPublicJSON = function (viewer = {}) {
+    const viewerId = viewer.id ? String(viewer.id) : '';
+    const staff = ['admin', 'moderator'].includes(viewer.role);
+    const reporter = this.reportedBy;
+    const reporterId = String(reporter?._id ?? reporter ?? '');
+    const isOwner = Boolean(viewerId) && reporterId === viewerId;
+    const [longitude, latitude] = this.location?.coordinates || [];// GeoJSON is [longitude, latitude]
+
+    return {
+        id: this._id,
+        // Reporter username (null when anonymous and the viewer may not see it)
+        reportedBy: this.isAnonymous && !staff && !isOwner ? null : (reporter?.username ?? null),
+        isAnonymous: this.isAnonymous,
+        isOwner,// Viewer reported this alert (cannot confirm their own alert)
+        category: this.category,
+        description: this.description,
+        alertDate: this.alertDate,
+        latitude,
+        longitude,
+        address: { city: this.address?.city, province: this.address?.province },
+        confirmationCount: this.confirmationCount,
+        confirmedByMe: (this.confirmedBy || []).some((u) => String(u?._id ?? u) === viewerId),
+        verification: {
+            status: this.verification?.status || 'pending',
+            date: this.verification?.date || null,
+        },
+        expiryDate: this.expiryDate,
+        createdAt: this.createdAt,
+    };
 }
 module.exports = mongoose.model('Alert', alertSchema)

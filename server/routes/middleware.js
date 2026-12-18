@@ -87,6 +87,40 @@ const requireAdmin = async (req, res, next) => {
         return res.status(500).json({ success: false, message: 'Internal Server Error' });
     }
 }
+/*=============================
+ROLE MIDDLEWARE
+ ====================================*/
+/*Middleware to load the user's current role from the database onto req.user.role.
+Must run after checkJwtToken. The token role can be out of date (e.g. after
+/auth/clearAdmin), so routes that depend on the role should use this value*/
+const loadUserRole = async (req, res, next) => {
+    try {
+        const User = require('../models/userSchema');// Required here to keep middleware.js free of model imports at load time
+        const user = await User.findById(req.user?.id).select('role').exec();
+        if (!user) {
+            console.error('[ERROR: middleware.js, loadUserRole] User not found');
+            return res.status(404).json({ success: false, message: 'User not found.' });
+        }
+        req.user.role = user.role;
+        return next();// Call the next middleware or route handler
+    } catch (error) {
+        console.error('[ERROR: middleware.js, loadUserRole]', error.message);
+        return res.status(500).json({ success: false, message: 'Internal Server Error' });
+    }
+}
+// Roles that may verify, update and delete incidents
+const STAFF_ROLES = ['admin', 'moderator'];
+const isStaff = (user) => STAFF_ROLES.includes(user?.role);
+
+/*Middleware to only allow moderator and admin users through.
+Must run after checkJwtToken and loadUserRole*/
+const requireModerator = (req, res, next) => {
+    if (!isStaff(req.user)) {
+        console.warn(`[WARN: middleware.js, requireModerator] User ${req.user?.id} is not a moderator or admin`);
+        return res.status(403).json({ success: false, message: 'Access denied. Moderators and admins only.' });// 403 (Forbidden)
+    }
+    return next();
+}
 /*================================
 REQUEST LIMIT MIDDLEWARE
 ===============================*/
@@ -232,4 +266,4 @@ const passwordUpdateRateLimiter = rateLimit({
 AGE VALIDATION MIDDLEWARE
 ========================*/
 
-module.exports = {checkJwtToken, generalRateLimiter, loginRateLimiter, registrationRateLimiter, passwordUpdateRateLimiter, hashPassword, checkPassword, requireAdmin, SALT_ROUNDS}
+module.exports = {checkJwtToken, generalRateLimiter, loginRateLimiter, registrationRateLimiter, passwordUpdateRateLimiter, hashPassword, checkPassword, requireAdmin, loadUserRole, requireModerator, isStaff, SALT_ROUNDS}

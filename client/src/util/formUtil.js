@@ -30,6 +30,10 @@ export const ALERT_BODY = {
     date: '',// YYYY-MM-DD, date the incident happened
 }
 export const CATEGORIES = ['Robbery', 'Hijacking', 'Accident', 'Road Closure', 'Flooding', 'Pothole', 'Taxi-violence', 'Other']
+// Statuses a moderator/admin can give an incident (same as REVIEW_STATUSES in server/routes/alertRoutes.js)
+export const REVIEW_STATUSES = ['verified', 'resolved', 'dismissed']
+// Roles that may verify, update and delete incidents
+export const isStaffUser = (user) => ['admin', 'moderator'].includes(user?.role)
 // Today's date as YYYY-MM-DD in local time (used as the default and max date)
 export const todayISO = () => {
     const now = new Date();
