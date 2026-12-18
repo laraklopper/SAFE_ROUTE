@@ -125,7 +125,7 @@ export default function App() {
               }/>
               <Route path='/routeCheck' element={
                 <ProtectedUserRoute currentUser={currentUser}>
-                  <RouteCheck loggedIn={loggedIn} currentUser={currentUser} logout={logout}/>
+                  <RouteCheck loggedIn={loggedIn} currentUser={currentUser} logout={logout} setError={setError}/>
                 </ProtectedUserRoute>
               }/>
               <Route path='/trips' element={

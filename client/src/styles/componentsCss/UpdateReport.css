@@ -7,6 +7,67 @@
     padding: 10px 5px;
     background-color: #A8AEB3;
 }
+.reportUpdateLabel{
+        font-family: "Fira Mono", monospace;
+  font-weight: 700;
+  text-decoration: underline;
+  color: #212529;
+  margin: 0px;
+  padding: 0px;
+  letter-spacing: 2px;
+}
 #updateIncidentInput{
+    margin: 0px;
+    padding: 0px;
     width: 80%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    background-color: #bfbfbf;
+}
+/* GROUP 1 */
+#updateAlertGroup1{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 0px;
+    margin: 0px;
+    background-color: #999999;
+    gap: 0px;
+    border: #323A42 solid 2px;
+    border-radius: 5px;
+}
+/* STACK 1 */
+#updateAlertUsername{
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0px;
+    padding: 0px;
+}
+#updateAnonBlock{
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0px;
+    padding: 0px;
+}
+/* GROUP 2:  */
+#updateAlertGroup2{
+            display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 0px;
+    margin: 0px;
+    background-color: #999999;
+    gap: 0px;
+    border: #323A42 solid 2px;
+    border-radius: 5px;
+}
+#locationUpdateBlock{
+    display: flex;
+    gap: 10px;
+    margin: 0px;
+    padding: 0px;
 }

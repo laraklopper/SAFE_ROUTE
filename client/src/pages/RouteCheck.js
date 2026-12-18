@@ -10,7 +10,7 @@ import UpdateIncident from '../components/UpdateIncident'
 import { apiRequest } from '../util/api';
 import { isStaffUser } from '../util/formUtil';
 
-export default function RouteCheck({loggedIn, currentUser, logout}) {
+export default function RouteCheck({loggedIn, currentUser, logout, setError}) {
   const [incidents, setIncidents] = useState([])// Incidents shown in the list
   const [loading, setLoading] = useState(true)// The list is still being fetched
   const [selectedId, setSelectedId] = useState(null)// Id of the incident the panal is open for
@@ -153,6 +153,7 @@ export default function RouteCheck({loggedIn, currentUser, logout}) {
               <IncidentPanal
                 key={selected.id}// Reset the panal state when another incident is opened
                 incident={selected}
+                setError={setError}
                 number={selectedIndex + 1}
                 isStaff={isStaff}
                 busy={busy}
@@ -172,7 +173,9 @@ export default function RouteCheck({loggedIn, currentUser, logout}) {
             <Col id='updateIncidentCol1'/>
               <Col xs={12} md={8} id='updateIncidentCol2'>
                 <div id='updateIncidentFormPanal'>
-                  <UpdateIncident/>
+                  <UpdateIncident
+                    currentUser={currentUser}
+                  />
                 </div>
         </Col>
         <Col id='updateIncidentCol3'/>
