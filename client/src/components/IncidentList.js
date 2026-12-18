@@ -17,6 +17,7 @@ export default function IncidentList({
 }) {
   return (
     <div id='incidentTableWrapper'>
+      <div id='incidentTableScroll'>{/* Scrolls sideways on small screens */}
         <table id='incidentTable'>
             <thead>
             <tr>
@@ -29,7 +30,7 @@ export default function IncidentList({
                     <th>CATEGORY</th>
                     <th>CONFIRMATION <br/>COUNT</th>
                     <th>VERIFIED</th>
-                    <th>{/*BUTTONS*/}</th>
+                    <th><span className='visually-hidden'>ACTIONS</span></th>
                 </tr>
             </thead>
             <tbody aria-busy={loading}>
@@ -68,7 +69,7 @@ export default function IncidentList({
                             {/* DISABLED IF THE INCIDENT IS VERIFIED */}
                                  <Button
                                  variant="secondary"
-                                 id='verifyBtn'
+                                 className='tableBtn'
                                  disabled={!canVerify || !isPending || busy}
                                  onClick={() => onVerify?.(incident.id)}
                                  aria-label={isPending ? `Verify incident ${index + 1}` : `Incident ${index + 1} is ${status}`}
@@ -81,7 +82,7 @@ export default function IncidentList({
                             <div className='tableBtnDiv'>
                                  <Button
                                  variant="light"
-                                 id='viewPanalBtn'
+                                 className='tableBtn'
                                  onClick={() => onView?.(incident.id)}
                                  aria-pressed={isSelected}
                                  aria-controls='selectedIncidentPanal'
@@ -103,6 +104,7 @@ export default function IncidentList({
 
             </tfoot>
         </table>
+      </div>
     </div>
   )
 }
