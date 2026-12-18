@@ -1,0 +1,12 @@
+#updateIncidentForm{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin: 0px;
+    padding: 10px 5px;
+    background-color: #A8AEB3;
+}
+#updateIncidentInput{
+    width: 80%;
+}
