@@ -5,6 +5,7 @@ GET - /alerts/fetchIncidents/:id - fetch a single incident
 GET - /alerts/fetchPending - fetch pending unverified incidents (MODERATOR/ADMIN)
 POST - /alerts/addIncident - add new incident/alert
 PATCH - /alerts/verify/:id - MODERATOR/ADMIN VERIFICATION (set verification status)
+PATCH - /alerts/updateAlert/:id - MODERATOR/ADMIN edit an incident's details (only the fields sent are changed)
 PATCH - /alerts/confirm/:id - Confirm a verified alert (once per user, not your own alert).
 PATCH - /alerts/unconfirm/:id - Remove your own confirmation from an alert.
 DELETE - /alerts/delete/:id - delete an incident(alert) (MODERATOR/ADMIN)
@@ -202,6 +203,93 @@ router.patch('/verify/:id', generalRateLimiter, checkJwtToken, loadUserRole, req
         });
     } catch (error) {
         console.error('[ERROR: alertRoutes.js, PATCH /verify]', error.message);
+        return res.status(500).json({ success: false, message: 'Internal Server Error' });
+    }
+})
+
+// Route for a moderator/admin to edit an incident's details (only the fields sent are changed)
+// body: { anonymous, category, description, date (YYYY-MM-DD), latitude, longitude, address: { city, province } }
+router.patch('/updateAlert/:id', generalRateLimiter, checkJwtToken, loadUserRole, requireModerator, async (req, res) => {
+    try {
+        const { id } = req.params;
+        if (!isValidId(id)) {
+            return res.status(400).json({ success: false, message: 'Invalid incident id.' });
+        }
+        const { anonymous, category, description, date, latitude, longitude, address } = req.body || {};
+        const { city, province } = address || {};
+        const fail = (message) => {
+            console.error('[ERROR: alertRoutes.js, PATCH /updateAlert]', message);
+            return res.status(400).json({ success: false, message });
+        };
+
+        // Fields left out (undefined) are not changed. Reject non-strings to block operator injection
+        for (const [field, value] of Object.entries({ category, description, date, city, province })) {
+            if (value !== undefined && (typeof value !== 'string' || !value.trim())) {
+                return fail(`A valid ${field} is required.`);
+            }
+        }
+        if (anonymous !== undefined && typeof anonymous !== 'boolean') {
+            return fail('Anonymous must be true or false.');
+        }
+
+        const alert = await Alert.findById(id).exec();
+        if (!alert) {
+            console.error('[ERROR: alertRoutes.js, PATCH /updateAlert] Incident not found:', id);
+            return res.status(404).json({ success: false, message: 'Incident not found.' });
+        }
+
+        if (anonymous !== undefined) alert.isAnonymous = anonymous;
+        if (category !== undefined) {
+            if (!CATEGORIES.includes(category.trim())) return fail('Invalid incident category.');
+            alert.category = category.trim();
+        }
+        if (description !== undefined) alert.description = description.trim();
+        if (date !== undefined) {
+            const alertDate = new Date(date);
+            if (Number.isNaN(alertDate.getTime())) return fail('Invalid incident date.');
+            alert.alertDate = alertDate;
+        }
+        if (city !== undefined) alert.address.city = city.trim();
+        if (province !== undefined) {
+            if (!PROVINCES.includes(province.trim())) return fail('Invalid province.');
+            alert.address.province = province.trim();
+        }
+
+        // Coordinates must be updated together; they may arrive as strings from the form inputs
+        const hasLat = latitude !== undefined && latitude !== '';
+        const hasLng = longitude !== undefined && longitude !== '';
+        if (hasLat || hasLng) {
+            const lat = Number(latitude);
+            const lng = Number(longitude);
+            if (!hasLat || !hasLng || !Number.isFinite(lat) || !Number.isFinite(lng)
+                || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
+                return fail('Latitude must be between -90 and 90 and longitude between -180 and 180.');
+            }
+            const [currentLng, currentLat] = alert.location?.coordinates || [];
+            if (lng !== currentLng || lat !== currentLat) {// Only replace when the point actually changed
+                alert.location = { type: 'Point', coordinates: [lng, lat] };// GeoJSON is [longitude, latitude]
+            }
+        }
+
+        if (!alert.isModified()) {
+            return fail('No changes to update.');
+        }
+        const savedAlert = await alert.save();// Runs schema validation (max length, future date, etc.)
+        await savedAlert.populate('reportedBy', REPORTER_FIELDS);
+
+        console.log(`[SUCCESS: alertRoutes.js, PATCH /updateAlert] Alert ${id} updated by user: ${req.user.id}`);
+        return res.status(200).json({
+            success: true,
+            message: 'Incident updated.',
+            alert: savedAlert.toPublicJSON(req.user),
+        });
+    } catch (error) {
+        if (error.name === 'ValidationError') {
+            const messages = Object.values(error.errors).map((e) => e.message);
+            console.error('[ERROR: alertRoutes.js, PATCH /updateAlert] Validation error:', messages);
+            return res.status(400).json({ success: false, message: messages.join('. ') });
+        }
+        console.error('[ERROR: alertRoutes.js, PATCH /updateAlert]', error.message);
         return res.status(500).json({ success: false, message: 'Internal Server Error' });
     }
 })

@@ -83,6 +83,16 @@ export default function RouteCheck({loggedIn, currentUser, logout, setError}) {
     if (data?.alert) replaceIncident(data.alert)
   }, [sendIncidentRequest])
 
+  // Moderator/admin: edit an incident's details. Returns true if it was updated
+  const updateIncident = useCallback(async (id, updates) => {
+    const data = await sendIncidentRequest(`/alerts/updateAlert/${id}`, { method: 'PATCH', body: updates }, 'update')
+    if (!data?.alert) return false
+    replaceIncident(data.alert)
+    setUpdateAlert(false)// Close the form once saved
+    alert(data.message || 'Incident updated.')
+    return true
+  }, [sendIncidentRequest])
+
   // Confirm a verified incident (not your own)
   const confirmIncident = useCallback(async (id) => {
     const data = await sendIncidentRequest(`/alerts/confirm/${id}`, { method: 'PATCH' }, 'confirm')
@@ -174,7 +184,10 @@ export default function RouteCheck({loggedIn, currentUser, logout, setError}) {
               <Col xs={12} md={8} id='updateIncidentCol2'>
                 <div id='updateIncidentFormPanal'>
                   <UpdateIncident
-                    currentUser={currentUser}
+                    key={selected.id}// Reload the form when another incident is opened
+                    incident={selected}
+                    busy={busy}
+                    onUpdate={updateIncident}
                   />
                 </div>
         </Col>

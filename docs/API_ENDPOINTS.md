@@ -69,6 +69,7 @@ module.exports = router;// Export the router to be used in other parts of the ap
 |`GET`  | `/alerts/fetchPending`  | fetch pending unverified incidents | *(LOGGED IN)*ADMIN + MODERATOR | JWT |
 |`POST` | `/alerts/addIncident` | add new incident/alert | *(LOGGED IN)* USERS |JWT|
 |`PATCH`| `/alerts/verify/:id` | admin or moderator review of an alert/incident. body: `{ status }` = verified (default), resolved or dismissed | *(LOGGED IN)* ADMIN + MODERATOR |JWT |
+|`PATCH`| `/alerts/updateAlert/:id` | edit an incident's details; only the fields sent are changed. body: `{ anonymous, category, description, date, latitude, longitude, address: { city, province } }` | *(LOGGED IN)* ADMIN + MODERATOR |JWT |
 |`PATCH` | `/alerts/confirm/:id` |Confirm a verified alert (once per user, not your own alert). |*(LOGGED IN)* USER|JWT|
 | `PATCH` | `/alerts/unconfirm/:id` |Remove your own confirmation from an alert.| *(LOGGED IN)* USER |JWT|
 | `DELETE` | `/alerts/delete/:id` | delete an incident(alert)|*(LOGGED IN)* ADMIN + MODERATOR | JWT |
@@ -107,6 +108,7 @@ Routes relating to incidents/alerts reported by users and confirmed by admin/mod
 |`GET`  | `/alerts/fetchPending`  | fetch pending unverified incidents | *(LOGGED IN)*ADMIN + MODERATOR | JWT |
 |`POST` | `/alerts/addIncident` | add new incident/alert | *(LOGGED IN)* USERS |JWT|
 |`PATCH`| `/alerts/verify/:id` | admin or moderator review of an alert/incident. body: `{ status }` = verified (default), resolved or dismissed | *(LOGGED IN)* ADMIN + MODERATOR |JWT |
+|`PATCH`| `/alerts/updateAlert/:id` | edit an incident's details; only the fields sent are changed. body: `{ anonymous, category, description, date, latitude, longitude, address: { city, province } }` | *(LOGGED IN)* ADMIN + MODERATOR |JWT |
 |`PATCH` | `/alerts/confirm/:id` |Confirm a verified alert (once per user, not your own alert). |*(LOGGED IN)* USER|JWT|
 | `PATCH` | `/alerts/unconfirm/:id` |Remove your own confirmation from an alert.| *(LOGGED IN)* USER |JWT|
 | `DELETE` | `/alerts/delete/:id` | delete an incident(alert)|*(LOGGED IN)* ADMIN + MODERATOR | JWT |

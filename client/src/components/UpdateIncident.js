@@ -1,206 +1,247 @@
-import React, { useCallback, useState } from 'react'
+import React, { useState } from 'react'
 import '../styles/componentsCss/UpdateReport.css';
 import '../styles/componentsCss/FormSetup.css';
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
-import { RotateCcw } from 'lucide-react';
-import { ALERT_BODY, CATEGORIES, PROVINCES, RequiredMark } from '../util/formUtil';
+import { LocateFixed, RotateCcw } from 'lucide-react';
+import { CATEGORIES, PROVINCES, RequiredMark, todayISO } from '../util/formUtil';
+
+// Build the form values from an incident returned by the server (toPublicJSON)
+const incidentToForm = (incident) => ({
+    anonymous: Boolean(incident?.isAnonymous),
+    category: incident?.category || '',
+    description: incident?.description || '',
+    // alertDate is stored from a YYYY-MM-DD date, so the first 10 characters are that date
+    date: incident?.alertDate ? String(incident.alertDate).slice(0, 10) : '',
+    latitude: incident?.latitude ?? '',
+    longitude: incident?.longitude ?? '',
+    address: {
+        city: incident?.address?.city || '',
+        province: incident?.address?.province || '',
+    },
+})
 
 export default function UpdateIncident(
     {
-        currentUser,
-        setError
+        incident,// Incident being edited (the selected incident in RouteCheck)
+        busy,// A request is in progress
+        onUpdate// (id, updates) => Promise<boolean>, sends PATCH /alerts/updateAlert/:id
     }
 ) {
-    const [updateAlertData, setUpdateAlertData] = useState(ALERT_BODY)
+    const [updateAlertData, setUpdateAlertData] = useState(() => incidentToForm(incident))
     const [updating, setUpdating] = useState(false)
-    // const [locating, setLocating] = useState()
+    const [locating, setLocating] = useState(false)// true while the browser looks up the location
+    const [locationMsg, setLocationMsg] = useState('')// Status message for the location lookup
+    const disabled = updating || busy
 
-    const editAlert = useCallback(async (event) => {
+    const editAlert = async (event) => {
         event.preventDefault()
+        setUpdating(true)
         try {
-             setError(null)
-            setUpdating(true)
-         const token = localStorage.getItem('token')
-         const response = await fetch('http://localhost:3001/alerts/updateAlert:id', {
-            method: 'PATCH',
-            mode: 'cors',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`
-            },
-            body: JSON.stringify(updateAlertData)
-         })   
-         const data = await response.json().catch(() => ({}));
-         if (!response.ok) {
-             const errorMessage = data.message || 'Failed to update incident.'
-        setError?.(errorMessage)// Store global error
-        alert(errorMessage)
-        return
-         }
-        } catch (error) {
-            setError()
-        } finally{
+            await onUpdate(incident.id, updateAlertData)
+        } finally {
             setUpdating(false)
         }
-    },[setError, setUpdating, updateAlertData])
+    }
 
-
-      const handleInputChange = (event) => {
+    const handleInputChange = (event) => {
         const { name, type, checked } = event.target;// Get the input name from the changed field
         const value = type === 'checkbox' ? checked : event.target.value;// Checkboxes store true/false
-        if (name.includes('.')) {// Check if the input name represents a nested object field
-            const [parent, field] = name.split('.');// Split the field name into parent and child keys
-            setUpdateAlertData((prevState) => ({// Update nested state without removing existing nested values
-                ...prevState,
-                [parent]: {// Update the parent object, such as fullName or address
-                    ...prevState[parent],
+        if (name.includes('.')) {// Nested field, e.g. 'address.city'
+            const [parent, field] = name.split('.');
+            setUpdateAlertData((prev) => ({
+                ...prev,
+                [parent]: {
+                    ...prev[parent],
                     [field]: value// Update only the specific nested field
                 }
             }))
         } else {
-            // Update normal top-level fields
-            setUpdateAlertData((prev) => ({  // Example: username, dateOfBirth, password
+            setUpdateAlertData((prev) => ({
                 ...prev,
                 [name]: value
             }))
         }
     };
 
-    const resetForm = () => {
-         const confirmClear = window.confirm('Are you sure you want to reset the form?');
-        if (!confirmClear) return;// If user cancels, exit the function
-        setUpdateAlertData(ALERT_BODY)
+    const fillMyLocation = () => {
+        if (!navigator.geolocation) {
+            setLocationMsg('Location is not supported by this browser. Enter the coordinates manually.')
+            return
+        }
+        setLocating(true)
+        setLocationMsg('Finding your location...')
+        navigator.geolocation.getCurrentPosition(
+            (position) => {
+                setUpdateAlertData((prev) => ({
+                    ...prev,
+                    latitude: position.coords.latitude.toFixed(6),
+                    longitude: position.coords.longitude.toFixed(6)
+                }))
+                setLocationMsg('Location added.')
+                setLocating(false)
+            },
+            (error) => {
+                console.error('[ERROR: UpdateIncident.js, fillMyLocation]', error.message)
+                setLocationMsg(error.code === error.PERMISSION_DENIED
+                    ? 'Location permission denied. Enter the coordinates manually.'
+                    : 'Unable to find your location. Enter the coordinates manually.')
+                setLocating(false)
+            },
+            { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+        )
     }
+
+    // Reset the form back to the incident's current values
+    const resetForm = () => {
+        const confirmClear = window.confirm('Are you sure you want to reset the form?');
+        if (!confirmClear) return;// If user cancels, exit the function
+        setUpdateAlertData(incidentToForm(incident))
+        setLocationMsg('')
+    }
+
   return (
-    <form id='updateIncidentForm' method='PATCH' onSubmit={editAlert} aria-labelledby='formHeading' aria-busy>
+    <form id='updateIncidentForm' method='PATCH' onSubmit={editAlert} aria-labelledby='formHeading' aria-busy={disabled}>
         <div id='formHeadingBlock'>
             <h3 id='formHeading'>UPDATE INCIDENT REPORT</h3>
         </div>
         <div id='updateIncidentInput'>
-        {/* GROUP 1: */}
+        {/* GROUP 1: REPORTER + ANONYMOUS */}
             <fieldset id='updateAlertGroup1'>
             {/* STACK 1 */}
            <Stack gap={3} id='updateAlertStack1'>
       <div className="p-2" id='updateAlertUsername'>
-            <label className='reportUpdateLabel'>USERNAME:</label>
+            <label className='reportUpdateLabel' htmlFor='updateReportedByInput'>REPORTED BY:</label>
           <div className='inputDiv'>
             <input
                 className='input'
+                id='updateReportedByInput'
                 readOnly
-                placeholder={currentUser.username}
-                // id=''
-                name='username'
-                // value={}
-                // ARIA ATTRIBUTES
-                // aria-label=''
-                aria-required="true"
+                name='reportedBy'
+                value={incident?.reportedBy || 'ANONYMOUS'}
                 aria-readonly='true'
             />
-            <RequiredMark/>
           </div>
       </div>
       <div className="p-2" id='updateAnonBlock'>
         <div className='inputDiv'>
-              <label className='reportUpdateLabel'>ANONYMOUS</label>
+              <label className='reportUpdateLabel' htmlFor='updateAnonymousCheckbox'>ANONYMOUS</label>
             <input
-            type='checkbox'
-                // name=''
-                // checked={}
-                // onChange={}
-                // ARIA ATTRIBUTES:
+                type='checkbox'
+                id='updateAnonymousCheckbox'
+                name='anonymous'
+                checked={updateAlertData.anonymous}
+                onChange={handleInputChange}
+                aria-describedby='updateAnonMsg'
             />
         </div>
-        <p className='inputMsg'>INCIDENT REPORTS CAN BE MADE ANONYMOUS</p>
+        <p className='inputMsg' id='updateAnonMsg'>INCIDENT REPORTS CAN BE MADE ANONYMOUS</p>
       </div>
     </Stack>
             </fieldset>
-        {/* GROUP 2: */}
+        {/* GROUP 2: CATEGORY + DESCRIPTION + DATE */}
             <fieldset  id='updateAlertGroup2'>
             {/* STACK 2 */}
                 <Stack gap={3} id='updateAlertStack2'>
       <div className="p-2" id='editReportCategoryBlock'>
-        <label className='reportUpdateLabel'>UPDATE CATEGORY:</label>
+        <label className='reportUpdateLabel' htmlFor='updateCategorySelect'>UPDATE CATEGORY:</label>
         <div className='inputDiv'>
             <select
             className='input'
+            id='updateCategorySelect'
+            required
             name='category'
             value={updateAlertData.category}
             onChange={handleInputChange}
-            // ARIA ATTRIBUTES
-            // aria-label=''
-            aria-required='false'
+            aria-required='true'
             >
                 <option value={''}>SELECT</option>
                 {CATEGORIES.map((cat) => (
                     <option key={cat} value={cat}>{cat}</option>
                 ))}
             </select>
+            <RequiredMark/>
         </div>
       </div>
       <div className="p-2" id='editReportDescripBlock'>
-        <label className='reportUpdateLabel'>UPDATE DESCRIPTION:</label>
+        <label className='reportUpdateLabel' htmlFor='updateDescriptionInput'>UPDATE DESCRIPTION:</label>
         <div className='inputDiv'>
         <textarea
             className='inputText'
-            // placeholder=''//current 
+            id='updateDescriptionInput'
+            required
+            placeholder='Incident Description'
             name='description'
             value={updateAlertData.description}
             onChange={handleInputChange}
+            maxLength={500}
             rows={3}
-            // ARIA ATTRIBUTES:
+            aria-required='true'
         />
+        <RequiredMark/>
         </div>
       </div>
       <div className="p-2" id='editReportDateBlock'>
-      <label className='reportUpdateLabel'>DATE:</label>
+      <label className='reportUpdateLabel' htmlFor='editReportDate'>DATE:</label>
         <div className='inputDiv'>
             <input
                 className='input'
                 id='editReportDate'
-                readOnly
                 type='date'
-                // placeholder=''
-                // name=''
-                // value={}
-                // ARIA ATTRIBUTES:
-                // aria-label=''
+                required
+                max={todayISO()}
+                name='date'
+                value={updateAlertData.date}
+                onChange={handleInputChange}
                 aria-required='true'
-                aria-readonly='true'
             />
+            <RequiredMark/>
         </div>
       </div>
     </Stack>
             </fieldset>
-            {/* GROUP 3: */}
+            {/* GROUP 3: LOCATION */}
             <fieldset  id='updateAlertGroup3'>
             {/* STACK 3 */}
              <Stack direction="horizontal" gap={3} id='updateAlertStack3'>
       <div className="p-2">
-        <label className='reportUpdateLabel'>LOCATION:</label>
+        <span className='reportUpdateLabel'>LOCATION:</span>
       </div>
       <div className="p-2" id='locationUpdateBlock'>
         <div className='inputDiv'>
-        {/* Latitude */}
             <input
                 className='input'
-                // placeholder=''//Current 
-                // name=''
-                // value={}
-                // onChange={}
-                aria-required='false'
+                id='updateLatitudeInput'
+                type='number'
+                step='any'
+                min={-90}
+                max={90}
+                required
+                placeholder='LATITUDE'
+                name='latitude'
+                value={updateAlertData.latitude}
+                onChange={handleInputChange}
+                aria-label='Latitude'
+                aria-required='true'
             />
         </div>
         <div className='inputDiv'>
-        {/* Longitude */}
             <input
                 className='input'
-                // placeholder=''
-                // name=''
-                // value={}
+                id='updateLongitudeInput'
+                type='number'
+                step='any'
+                min={-180}
+                max={180}
+                required
+                placeholder='LONGITUDE'
+                name='longitude'
+                value={updateAlertData.longitude}
                 onChange={handleInputChange}
-                aria-required='false'
+                aria-label='Longitude'
+                aria-required='true'
             />
+            <RequiredMark/>
         </div>
       </div>
       <div className="p-2 ms-auto">
@@ -208,63 +249,75 @@ export default function UpdateIncident(
         variant='secondary'
         id='useLocationBtn'
         type='button'
-        // onClick={}
-        // ARIA ATTRIBUTES:
-        >USE MY LOCATION</Button>
+        onClick={fillMyLocation}
+        disabled={locating || disabled}
+        aria-describedby='updateLocationMsg'
+        aria-label='Use my current location for latitude and longitude'
+        >
+            <LocateFixed size={16} aria-hidden='true' focusable='false' />
+            {locating ? 'LOCATING...' : 'USE MY LOCATION'}
+        </Button>
       </div>
     </Stack>
+    {/* Status message for the location lookup (read out by screen readers) */}
+    <p className='inputMsg' id='updateLocationMsg' aria-live='polite'>{locationMsg}</p>
     {/* STACK 4: */}
 <Stack gap={3} id='updateAlertStack4'>
       <div className="p-2" id='updateAlertCityBlock'>
-        <label className='reportUpdateLabel'>CITY/TOWN:</label>
+        <label className='reportUpdateLabel' htmlFor='updateCityInput'>CITY/TOWN:</label>
         <div className='inputDiv'>
             <input
                 className='input'
-                // id=''
+                id='updateCityInput'
+                required
+                minLength={2}
+                maxLength={50}
+                placeholder='CITY/TOWN'
                 name='address.city'
                 value={updateAlertData.address.city}
                 onChange={handleInputChange}
-                // ARIA ATTRIBUTES:
-            // aria-label=''
-            aria-required='false'
+                aria-required='true'
             />
+            <RequiredMark/>
         </div>
       </div>
       <div className="p-2" id='updateAlertProvinceBlock'>
-        <label className='reportUpdateLabel'>UPDATE PROVINCE:</label>
+        <label className='reportUpdateLabel' htmlFor='updateProvinceSelect'>UPDATE PROVINCE:</label>
+        <div className='inputDiv'>
             <select
             className='input'
-            // id=''
+            id='updateProvinceSelect'
+            required
             name='address.province'
             value={updateAlertData.address.province}
             onChange={handleInputChange}
-            // ARIA ATTRIBUTES:
-            // aria-label=''
-            aria-required='false'
+            aria-required='true'
             >
                 <option value={''}>SELECT</option>
                 {PROVINCES.map((prov) => (
                     <option key={prov} value={prov}>{prov}</option>
                 ))}
             </select>
+            <RequiredMark/>
+        </div>
       </div>
     </Stack>
             </fieldset>
         </div>
         <div id='updateAlertGroup4'>
             <Stack direction="horizontal" gap={3}>
-      <div className="p-2"></div>
+      <div className="p-2" id='reqInfoBlock'>
+        <RequiredMark/><p className='reqInfoText'>Indicates required information</p>
+      </div>
       <div className="p-2 ms-auto">
         <Button
         id='editIncidentBtn'
         variant='light'
-        disabled={updating}
+        disabled={disabled || locating}
         type='submit'
-        // ARIA ATTRIBUTES:
-        aria-label={updating ? 'Updating Incident...': 'Update incident'}
-        aria-disabled={updating}
+        aria-disabled={disabled || locating}
         >
-            {updating ? 'Updating Incident...': 'Update incident'}
+            {updating ? 'UPDATING INCIDENT...' : 'UPDATE INCIDENT'}
         </Button>
       </div>
       <div className="vr" />
@@ -274,17 +327,15 @@ export default function UpdateIncident(
         id='clearFormBtn'
         type='button'
         onClick={resetForm}
-        disabled={updating}
-        // ARIA ATTRIBUTES:
-        aria-label='RESET FORM'
-        aria-disabled={updating}
+        disabled={disabled}
+        aria-label='Reset form to the current incident details'
+        aria-disabled={disabled}
         >
            <RotateCcw aria-hidden='true' focusable='false'/> RESET
         </Button>
       </div>
     </Stack>
         </div>
-
     </form>
   )
 }
