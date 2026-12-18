@@ -19,6 +19,16 @@
     padding: 5px 0px;
     border-top: solid #404040;
 }
+#panalHeadingSpan{
+    display: flex;
+    gap: 10px;
+    margin: 0px;
+    padding: 0px;
+    align-items: baseline;
+}
+.panalHeading{
+    text-transform: capitalize;
+}
 #userProfileBody,
 #incidentPanalBody{
     display: flex;
