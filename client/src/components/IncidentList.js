@@ -1,14 +1,16 @@
-import React from 'react'
+import React, { useState } from 'react'
 import '../styles/componentsCss/TableLayout.css'
 import Button from 'react-bootstrap/Button';
 export default function IncidentList() {
+    const [selectedId, setSelectedId] = useState(null)// Id of the row the panal is open for
+    const [selected, setSelected] = useState(null);
+    const [loading, setLoading] = useState(true)// State variable to indicate the list is still being fetched
   return (
     <div id='incidentTableWrapper'>
-
         <table id='incidentTable'>
             <thead>
             <tr>
-                <th colSpan={7}>    <h5 className='tableHeading'>REPORTED INCIDENTS:</h5></th>
+                <th colSpan={7}><h5 className='tableHeading'>REPORTED INCIDENTS:</h5></th>
             </tr>
                 <tr>
                     <th>#</th>
