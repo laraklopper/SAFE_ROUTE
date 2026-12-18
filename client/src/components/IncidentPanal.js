@@ -5,6 +5,7 @@ import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
 import { dateDisplay } from '../util/dateFunctions';
 import { REVIEW_STATUSES } from '../util/formUtil';
+import { Trash } from 'lucide-react';
 
 export default function IncidentPanal({
   incident,
@@ -163,6 +164,8 @@ export default function IncidentPanal({
           <div className="p-2">
             <Button
             type='button'
+            id='setStatusBtn'
+            variant='warning'
             disabled={busy || statusChoice === status}
             onClick={() => onUpdateStatus?.(incident.id, statusChoice)}
             >
@@ -171,6 +174,7 @@ export default function IncidentPanal({
           </div>
           <div className="p-2">
             <Button
+            variant='warning'
             id='toggleEditAlertBtn'
             type='button'
             disabled={busy}
@@ -189,7 +193,7 @@ export default function IncidentPanal({
             disabled={busy}
             onClick={() => onDelete?.(incident.id)}
             >
-                DELETE
+               <Trash/> DELETE
             </Button>
           </div>
         </>

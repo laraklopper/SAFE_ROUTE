@@ -106,6 +106,7 @@ export default function UpdateIncident({
             <div id='updateIncidentInput'>
                 {/* GROUP 1: REPORTER + ANONYMOUS */}
                 <fieldset id='updateAlertGroup1'>
+                <legend>EDIT REPORTER INPUT</legend>
                     {/* STACK 1 */}
                     <Stack gap={3} id='updateAlertStack1'>
                         <div className="p-2" id='updateAlertUsername'>
@@ -137,9 +138,9 @@ export default function UpdateIncident({
                         </div>
                     </Stack>
                 </fieldset>
-
                 {/* GROUP 2: CATEGORY + DESCRIPTION + DATE */}
                 <fieldset id='updateAlertGroup2'>
+                <legend>EDIT INCIDENT DETAILS</legend>
                     {/* STACK 2 */}
                     <Stack gap={3} id='updateAlertStack2'>
                         <div className="p-2" id='editReportCategoryBlock'>
@@ -199,12 +200,12 @@ export default function UpdateIncident({
                         </div>
                     </Stack>
                 </fieldset>
-
                 {/* GROUP 3: LOCATION */}
                 <fieldset id='updateAlertGroup3'>
+                <legend>Edit incident/alert location</legend>
                     {/* STACK 3 */}
-                    <Stack direction="horizontal" gap={3} id='updateAlertStack3'>
-                        <div className="p-2">
+                    <Stack direction="horizontal" id='updateAlertStack3'>
+                        <div className="p-2" id='updateLocationHeadBlock'> 
                             <span className='reportUpdateLabel'>LOCATION:</span>
                         </div>
                         <div className="p-2" id='locationUpdateBlock'>
@@ -304,10 +305,10 @@ export default function UpdateIncident({
                     </Stack>
                 </fieldset>
             </div>
-
+            {/* ======END OF INPUT========== */}
             {/* GROUP 4: BUTTONS */}
             <div id='updateAlertGroup4'>
-                <Stack direction="horizontal" gap={3}>
+                <Stack direction="horizontal" gap={3} id='updateAlertStack5'>
                     <div className="p-2" id='reqInfoBlock'>
                         <RequiredMark/><p className='reqInfoText'>Indicates required information</p>
                     </div>
