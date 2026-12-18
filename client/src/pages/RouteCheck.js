@@ -5,6 +5,7 @@ import Footer from '../components/Footer'
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import IncidentList from '../components/IncidentList';
+import IncidentPanal from '../components/IncidentPanal';
 
 export default function RouteCheck({loggedIn, currentUser, logout}) {
   return (
@@ -21,6 +22,13 @@ export default function RouteCheck({loggedIn, currentUser, logout}) {
                 </Col>
                 <Col id='incidentListCol3'/>
          </Row>
+        </div>
+        <div>
+          <Row>
+            <Col>
+              <IncidentPanal/>
+            </Col>
+          </Row>
         </div>
       
          </section>
