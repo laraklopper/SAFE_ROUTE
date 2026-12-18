@@ -15,7 +15,7 @@ export default function IncidentList() {
                     <th>DATE</th>
                     <th>LOCATION</th>
                     <th>CATEGORY</th>
-                    <th>CONFIRMATION COUNT</th>
+                    <th>CONFIRMATION <br/>COUNT</th>
                     <th>VERIFIED</th>
                     <th>{/*BUTTONS*/}</th>
                 </tr>

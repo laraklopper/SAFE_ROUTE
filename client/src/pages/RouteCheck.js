@@ -23,14 +23,13 @@ export default function RouteCheck({loggedIn, currentUser, logout}) {
                 <Col id='incidentListCol3'/>
          </Row>
         </div>
-        <div>
-          <Row>
-            <Col>
+        <div id='selectedIncidentPanal'>
+          <Row id='incidentPanalRow'>
+            <Col id='incidentPanalCol'>
               <IncidentPanal/>
             </Col>
           </Row>
         </div>
-      
          </section>
         <Footer loggedIn={loggedIn} logout={logout}/>
     </div>
