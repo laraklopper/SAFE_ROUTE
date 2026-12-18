@@ -22,8 +22,8 @@ export default function Notifications({loggedIn, currentUser, setCurrentUser, lo
         <Col xs={12} md={10} id='notifyCol2'>
           <Stack gap={3} id='notificationListStack'>
       <div className="p-2" id='notifyHeadBlock'>
-        <span className='headingSpan'>
-          <h6 id='listHeading'>NOTIFICATIONS</h6><AlertTriangle/>
+        <span id='notificationHeadSpan'>
+          <h6 id='notifyListHeading'>NOTIFICATIONS</h6><AlertTriangle aria-hidden='true' focusable='false'/>
         </span>
       </div>
       <div className="p-2" id='notificationsBlock'>
@@ -46,20 +46,14 @@ export default function Notifications({loggedIn, currentUser, setCurrentUser, lo
           <li className='notifyListItem'>NO NEW NOTIFICATIONS</li>
         )}
       </ul>
-        
       </div>
     </Stack>
         </Col>
         <Col id='notifyCol3'/>
       </Row>
-            
-
           </div>
-       
           <Row id='noteRow1'>
-            <Col id='noteCol1'>
-              
-            </Col>
+            <Col id='noteCol1'></Col>
           </Row>
         </section>
         <Footer loggedIn={loggedIn} logout={logout}/>

@@ -8,10 +8,41 @@
     width: 100%;
     gap: 10px;
 }
+#notificationsPanal{
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+#notificationHeadSpan{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0px;
+    padding: 0px;
+    gap: 10px;
+}
+#notifyListHeading{
+    margin: 0px;
+    padding: 0px;
+    font-family: "Fira Sans", sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    text-decoration: underline;
+    
+}
+#notificationsRow,
 #noteRow1{
     display: flex;
+    margin: 0px;
+    padding: 0px;
     width: 100%;
 }
-#noteCol1{
-    width: 100%;
+#notifyCol1,
+#notifyCol3{
+    margin: 0px;
+    padding: 0px;
+}
+#notifyCol2{
+    margin: 0px;
+    padding: 0px;
 }
