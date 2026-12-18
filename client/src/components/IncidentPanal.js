@@ -165,6 +165,8 @@ export default function IncidentPanal({
             disabled={busy || statusChoice === status}
             // onClick={() => onUpdateStatus?.(incident.id, statusChoice)}
             onClick={toggleUpdateAlert}
+            id='toggleEditAlertBtn'
+            type='button'
             aria-label= {updateAlert ? 'CLOSE FORM': 'UPDATE ALERT'}
 
             >
