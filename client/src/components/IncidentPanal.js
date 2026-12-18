@@ -162,14 +162,23 @@ export default function IncidentPanal({
           </div>
           <div className="p-2">
             <Button
+            type='button'
             disabled={busy || statusChoice === status}
             onClick={() => onUpdateStatus?.(incident.id, statusChoice)}
-            // onClick={toggleUpdateAlert}
+            >
+              SET STATUS
+            </Button>
+          </div>
+          <div className="p-2">
+            <Button
             id='toggleEditAlertBtn'
             type='button'
-            aria-label= {updateAlert ? 'CLOSE FORM': 'UPDATE ALERT'}
+            disabled={busy}
+            onClick={toggleUpdateAlert}
+            aria-pressed={updateAlert}
+            aria-controls='updateIncidentPanal'
             >
-               {updateAlert ? 'CLOSE FORM': 'UPDATE ALERT'}
+               {updateAlert ? 'CLOSE FORM' : 'UPDATE ALERT'}
             </Button>
           </div>
           <div className="vr" />

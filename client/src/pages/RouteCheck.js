@@ -102,6 +102,7 @@ export default function RouteCheck({loggedIn, currentUser, logout}) {
     if (data) {
       setIncidents((prev) => prev.filter((i) => i.id !== id))
       setSelectedId(null)// Close the panal
+      setUpdateAlert(false)
       alert(data.message || 'Incident deleted.')
     }
   }, [sendIncidentRequest])
@@ -109,11 +110,19 @@ export default function RouteCheck({loggedIn, currentUser, logout}) {
   // Open the panal for an incident (clicking VIEW again closes it)
   const toggleSelected = useCallback((id) => {
     setSelectedId((prev) => (prev === id ? null : id))
+    setUpdateAlert(false)// Close the update form when switching incidents
   }, [])
 
+  // Close the panal (and the update form with it)
+  const closePanal = useCallback(() => {
+    setSelectedId(null)
+    setUpdateAlert(false)
+  }, [])
+
+  // Show/hide the update incident form
   const toggleUpdateAlert = useCallback(() => {
     setUpdateAlert((prev) => !prev)
-  },[])
+  }, [])
   return (
     <div id='pageContainer'>
         <Header loggedIn={loggedIn} currentUser={currentUser} heading={'ROUTE CHECK'}/>
@@ -147,7 +156,7 @@ export default function RouteCheck({loggedIn, currentUser, logout}) {
                 number={selectedIndex + 1}
                 isStaff={isStaff}
                 busy={busy}
-                onClose={() => setSelectedId(null)}
+                onClose={closePanal}
                 onConfirm={confirmIncident}
                 onUnconfirm={unconfirmIncident}
                 onUpdateStatus={updateStatus}
