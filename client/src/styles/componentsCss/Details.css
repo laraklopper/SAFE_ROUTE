@@ -46,6 +46,8 @@
 .nestedDetailsLabel{
     font-family: "Fira Sans", sans-serif;
     text-decoration: underline;
+    margin: 0px;
+    padding: 0px;
 }
 .detailLabel{
     font-family: "Fira Sans", sans-serif;
@@ -69,12 +71,19 @@
     margin: 0px;
     padding: 0px;
 }
+.panalIndexHead{
+    margin: 0px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    text-decoration: underline;
+}
 #addressBlock,
 #contactDetailsBlock,
 #fullNameBlock{
     display: flex;
     gap: 10px;
 }
+#deleteIncidentBtn,
 #deleteProfileBtn,
 #clearStatusBtn{
        display: flex;

@@ -37,10 +37,8 @@ export default function IncidentPanal({
         <Stack direction="horizontal" gap={3} id='panalHeaderStack'>
             <div className="p-2">
               <span className='panalHeadingSpan'>
-                <h4 className='panalH'>#{number}</h4>
-                 <h4 className='panalHeading'>
-                    {reporter}
-                </h4>
+                <h4 className='panalIndexHead'>#{number}</h4>
+                <h4 className='panalHeading'>{reporter}</h4>
               </span>
             </div>
             <div className="p-2 ms-auto">
@@ -84,7 +82,7 @@ export default function IncidentPanal({
                 <div className="p-2">
                     {/* LOCATION */}
                     <h6 className='nestedDetailsLabel'>LOCATION:</h6>
-                    <div>
+                    <div className='nestedDetailsGroup'>
                         <span className='detailSpan'>
                         <p className='detailLabel'>LATITUDE:</p>
                         <p className='detailValue'>{incident.latitude}</p>
@@ -171,6 +169,7 @@ export default function IncidentPanal({
           <div className="p-2">
             <Button
             variant='danger'
+            id='deleteIncidentBtn'
             disabled={busy}
             onClick={() => onDelete?.(incident.id)}
             >

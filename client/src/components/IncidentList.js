@@ -68,7 +68,7 @@ export default function IncidentList({
                             {/* DISABLED IF THE INCIDENT IS VERIFIED */}
                                  <Button
                                  variant="secondary"
-                                 className='verifyBtn'
+                                 id='verifyBtn'
                                  disabled={!canVerify || !isPending || busy}
                                  onClick={() => onVerify?.(incident.id)}
                                  aria-label={isPending ? `Verify incident ${index + 1}` : `Incident ${index + 1} is ${status}`}
@@ -81,6 +81,7 @@ export default function IncidentList({
                             <div className='tableBtnDiv'>
                                  <Button
                                  variant="light"
+                                 id='viewPanalBtn'
                                  onClick={() => onView?.(incident.id)}
                                  aria-pressed={isSelected}
                                  aria-controls='selectedIncidentPanal'

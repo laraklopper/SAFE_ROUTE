@@ -116,7 +116,7 @@ export default function RouteCheck({loggedIn, currentUser, logout}) {
         <div id='incidentListPanal'>
           <Row id='incidentListRow'>
               <Col id='incidentListCol1'/>
-                <Col md='8' id='incidentListCol2'>
+                <Col md='10' id='incidentListCol2'>
                   <div id='incidentlistDiv'>
                     <IncidentList
                       incidents={incidents}

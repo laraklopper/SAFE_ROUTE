@@ -66,6 +66,40 @@ td{
 }
 /* Row whose incident is open in the IncidentPanal */
 .selectedRow td{
+    text-align: center;
+    margin: 0px;
+    padding: 0px;
     background-color: #e2e3e5;
     font-weight: 700;
+}
+
+/* BUTTON: https://react-bootstrap.netlify.app/docs/components/buttons */
+.tableBtnDiv{
+    display: flex;
+    justify-content: center;
+    margin: 0px;
+    padding: 0px;
+}
+
+#viewPanalBtn,
+#verifyBtn{
+     display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Fira Mono", monospace;
+    font-weight: 700;
+    margin: 0px;
+    gap: 10px;
+    padding: 10px;
+    width: 180px;
+    height: 40px;
+    color: #000;
+    border: solid #323A42 2px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+#viewPanalBtn:hover,
+#verifyBtn:hover{
+    color: #E8F0F6;
+    background-color: #323A42;
 }
