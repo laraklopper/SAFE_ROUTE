@@ -64,7 +64,7 @@ module.exports = router;// Export the router to be used in other parts of the ap
 | `PATCH` | `/users/editProfile` | Edit the current user's profile (identified by the JWT); only the fields sent are changed | JWT |
 | `PATCH` | `/users/editPassword` | Change the current user's password (max 3 attempts per hour) | JWT |
 | `DELETE` | `/users/deleteUser/:id` | Delete the current user's profile. The `:id` must match the user in the JWT (403 otherwise). The user's alerts are kept | JWT |
-| `GET` | `/alerts/fetchIncidents` | fetch verified incidents that have not expired | *(LOGGED IN)* USERS |JWT |
+| `GET` | `/alerts/fetchIncidents` | fetch verified incidents (add `?live=true` for only incidents that have not expired) | *(LOGGED IN)* USERS |JWT |
 |`GET` | `/alerts/fetchIncidents/:id` | fetch a single incident| *(LOGGED IN)* USERS | JWT |
 |`GET`  | `/alerts/fetchPending`  | fetch pending unverified incidents | *(LOGGED IN)*ADMIN + MODERATOR | JWT |
 |`POST` | `/alerts/addIncident` | add new incident/alert | *(LOGGED IN)* USERS |JWT|
@@ -102,7 +102,7 @@ Routes relating to incidents/alerts reported by users and confirmed by admin/mod
 
 | METHOD | ENDPOINT  | DESCRIPTION/PURPOSE | ACCESS | AUTH |
 |--------|----------|------|---|---|
-| `GET` | `/alerts/fetchIncidents` | fetch verified incidents that have not expired | *(LOGGED IN)* USERS |JWT |
+| `GET` | `/alerts/fetchIncidents` | fetch verified incidents (add `?live=true` for only incidents that have not expired) | *(LOGGED IN)* USERS |JWT |
 |`GET` | `/alerts/fetchIncidents/:id` | fetch a single incident| *(LOGGED IN)* USERS | JWT |
 |`GET`  | `/alerts/fetchPending`  | fetch pending unverified incidents | *(LOGGED IN)*ADMIN + MODERATOR | JWT |
 |`POST` | `/alerts/addIncident` | add new incident/alert | *(LOGGED IN)* USERS |JWT|

@@ -49,9 +49,16 @@ export default function IncidentList({
                     const isPending = status === 'pending'
                     const isSelected = incident.id === selectedId
                     return (
-                    <tr key={incident.id} className={isSelected ? 'selectedRow' : undefined}>
+                    <tr
+                    key={incident.id}
+                    className={[isSelected && 'selectedRow', incident.isExpired && 'expiredRow'].filter(Boolean).join(' ') || undefined}
+                    >
                         <td>{index + 1}</td>
-                        <td>{dateDisplay(incident.alertDate)}</td>
+                        <td>
+                            {dateDisplay(incident.alertDate)}
+                            {/* Expired incidents are no longer on the live feed */}
+                            {incident.isExpired && <span className='expiredTag'>EXPIRED</span>}
+                        </td>
                         <td>
                            <span className='tableDataSpan'>
                             <p className='tableTextLabel'>latitude:</p>

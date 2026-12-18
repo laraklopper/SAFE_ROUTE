@@ -84,6 +84,18 @@
     font-weight: 700;
 }
 
+/* Incidents past their expiry date (no longer on the live feed) */
+#incidentTable tbody tr.expiredRow td{
+    color: #6c757d;
+}
+.expiredTag{
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #670000;
+}
+
 /* BUTTON: https://react-bootstrap.netlify.app/docs/components/buttons */
 .tableBtnDiv{
     display: flex;

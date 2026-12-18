@@ -1,6 +1,6 @@
 /*alertRoutes.js
 mounted at /alerts by app.js
-GET - /alerts/fetchIncidents - fetch verified, live (not expired) incidents
+GET - /alerts/fetchIncidents - fetch verified incidents (?live=true for only not-expired incidents)
 GET - /alerts/fetchIncidents/:id - fetch a single incident
 GET - /alerts/fetchPending - fetch pending unverified incidents (MODERATOR/ADMIN)
 POST - /alerts/addIncident - add new incident/alert
@@ -27,13 +27,13 @@ const REVIEW_STATUSES = ALERT_STATUSES.filter((s) => s !== 'pending');
 /*──────────────────────────── GET ROUTES ─────────────────────────────────────
    GET: READ — Used to fetch information from the database
 ────────────────────────────────────────────────────────────────────────────────*/
-// Route to fetch all verified incidents that have not expired yet (any logged-in user)
+// Route to fetch all verified incidents (any logged-in user)
+// Add ?live=true to only return incidents that have not expired yet
 router.get('/fetchIncidents', checkJwtToken, loadUserRole, async (req, res) => {
     try {
-        const alerts = await Alert.find({
-            'verification.status': 'verified',
-            expiryDate: { $gt: new Date() },
-        })
+        const filter = { 'verification.status': 'verified' };
+        if (req.query.live === 'true') filter.expiryDate = { $gt: new Date() };
+        const alerts = await Alert.find(filter)
             .sort({ alertDate: -1 })// Most recent incidents first
             .populate('reportedBy', REPORTER_FIELDS)
             .exec();
@@ -174,13 +174,19 @@ router.patch('/verify/:id', generalRateLimiter, checkJwtToken, loadUserRole, req
             return res.status(400).json({ success: false, message: `Status must be one of: ${REVIEW_STATUSES.join(', ')}.` });
         }
 
+        const now = new Date();
+        const updates = {
+            'verification.status': status,
+            'verification.verifiedBy': req.user.id,
+            'verification.date': now,
+        };
+        // Verified alerts stay on the live feed for 7 days counted from verification
+        // (resolved/dismissed alerts are not on the live feed, so their expiry is left as is)
+        if (status === 'verified') updates.expiryDate = Alert.liveUntil(now);
+
         const updatedAlert = await Alert.findByIdAndUpdate(
             id,
-            { $set: {
-                'verification.status': status,
-                'verification.verifiedBy': req.user.id,
-                'verification.date': new Date(),
-            } },
+            { $set: updates },
             { returnDocument: 'after', runValidators: true }// Return the updated document
         ).populate('reportedBy', REPORTER_FIELDS).exec();
 

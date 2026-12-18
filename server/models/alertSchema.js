@@ -94,6 +94,8 @@ const alertSchema = new mongoose.Schema({
             default: 'pending'
         },
     },
+    // Date the alert leaves the live feed. Empty until a moderator/admin verifies it,
+    // then set to ALERT_LIVE_DAYS after verification (see liveUntil and PATCH /alerts/verify/:id)
     expiryDate: {
         type: Date
     },
@@ -103,13 +105,9 @@ const alertSchema = new mongoose.Schema({
     toObject: {virtuals: true}
 })
 
-// Before validation: if no expiry date is set, give the alert a default
-// expiry of ALERT_LIVE_DAYS after the incident date.
-alertSchema.pre('validate', function () {
-  if (!this.expiryDate && this.alertDate) {
-    this.expiryDate = new Date(this.alertDate.getTime() + ALERT_LIVE_DAYS * DAY_MS); // default: 7 days live
-  }
-});
+// Expiry date for an alert verified at the given date: ALERT_LIVE_DAYS (7 days) later
+alertSchema.statics.liveUntil = (verifiedAt = new Date()) =>
+    new Date(verifiedAt.getTime() + ALERT_LIVE_DAYS * DAY_MS);
 
 // ---------- Query helpers ----------
 // Chainable filter for alerts that should show on the live feed:
@@ -149,6 +147,7 @@ alertSchema.methods.toPublicJSON = function (viewer = {}) {
             date: this.verification?.date || null,
         },
         expiryDate: this.expiryDate,
+        isExpired: Boolean(this.expiryDate) && this.expiryDate <= new Date(),// No longer on the live feed
         createdAt: this.createdAt,
     };
 }
