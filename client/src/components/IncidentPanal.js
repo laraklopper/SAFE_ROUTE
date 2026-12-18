@@ -16,6 +16,8 @@ export default function IncidentPanal({
   onUnconfirm,
   onUpdateStatus,
   onDelete,
+  toggleUpdateAlert,
+  updateAlert
 }) {
   const status = incident.verification?.status || 'pending'
   // Status picked in the footer select (moderator/admin only)
@@ -31,6 +33,7 @@ export default function IncidentPanal({
   const confirmTitle = incident.isOwner
     ? 'You cannot confirm your own incident'
     : status !== 'verified' ? 'Only verified incidents can be confirmed' : undefined
+
 
   return (
     <div id='incidentPanal' aria-label={`Incident ${number} details`}>
@@ -160,9 +163,12 @@ export default function IncidentPanal({
           <div className="p-2">
             <Button
             disabled={busy || statusChoice === status}
-            onClick={() => onUpdateStatus?.(incident.id, statusChoice)}
+            // onClick={() => onUpdateStatus?.(incident.id, statusChoice)}
+            onClick={toggleUpdateAlert}
+            aria-label= {updateAlert ? 'CLOSE FORM': 'UPDATE ALERT'}
+
             >
-                UPDATE INCIDENT
+               {updateAlert ? 'CLOSE FORM': 'UPDATE ALERT'}
             </Button>
           </div>
           <div className="vr" />

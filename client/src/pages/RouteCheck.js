@@ -14,6 +14,7 @@ export default function RouteCheck({loggedIn, currentUser, logout}) {
   const [loading, setLoading] = useState(true)// The list is still being fetched
   const [selectedId, setSelectedId] = useState(null)// Id of the incident the panal is open for
   const [busy, setBusy] = useState(false)// A verify/confirm/update/delete request is in progress
+  const [updateAlert, setUpdateAlert] = useState(false)
 
   const isStaff = isStaffUser(currentUser)
   const selectedIndex = incidents.findIndex((i) => i.id === selectedId)
@@ -109,6 +110,9 @@ export default function RouteCheck({loggedIn, currentUser, logout}) {
     setSelectedId((prev) => (prev === id ? null : id))
   }, [])
 
+  const toggleUpdateAlert = useCallback(() => {
+    setUpdateAlert((prev) => !prev)
+  },[])
   return (
     <div id='pageContainer'>
         <Header loggedIn={loggedIn} currentUser={currentUser} heading={'ROUTE CHECK'}/>
@@ -146,7 +150,9 @@ export default function RouteCheck({loggedIn, currentUser, logout}) {
                 onConfirm={confirmIncident}
                 onUnconfirm={unconfirmIncident}
                 onUpdateStatus={updateStatus}
+                toggleUpdateAlert={toggleUpdateAlert}
                 onDelete={deleteIncident}
+                updateAlert={updateAlert}
               />
             </Col>
           </Row>
