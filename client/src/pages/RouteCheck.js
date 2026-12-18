@@ -6,6 +6,7 @@ import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import IncidentList from '../components/IncidentList';
 import IncidentPanal from '../components/IncidentPanal';
+import UpdateIncident from '../components/UpdateIncident'
 import { apiRequest } from '../util/api';
 import { isStaffUser } from '../util/formUtil';
 
@@ -156,8 +157,22 @@ export default function RouteCheck({loggedIn, currentUser, logout}) {
               />
             </Col>
           </Row>
+           {updateAlert && (
+          <div id='updateIncidentPanal'>
+            <Row id='updateIncidentRow'>
+            <Col id='updateIncidentCol1'/>
+              <Col xs={12} md={8} id='updateIncidentCol2'>
+                <div id='updateIncidentFormPanal'>
+                  <UpdateIncident/>
+                </div>
+        </Col>
+        <Col id='updateIncidentCol3'/>
+            </Row>
+          </div>
+        )}
         </div>
         )}
+       
          </section>
         <Footer loggedIn={loggedIn} logout={logout}/>
     </div>

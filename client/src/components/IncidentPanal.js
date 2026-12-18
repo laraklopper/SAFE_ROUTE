@@ -163,12 +163,11 @@ export default function IncidentPanal({
           <div className="p-2">
             <Button
             disabled={busy || statusChoice === status}
-            // onClick={() => onUpdateStatus?.(incident.id, statusChoice)}
-            onClick={toggleUpdateAlert}
+            onClick={() => onUpdateStatus?.(incident.id, statusChoice)}
+            // onClick={toggleUpdateAlert}
             id='toggleEditAlertBtn'
             type='button'
             aria-label= {updateAlert ? 'CLOSE FORM': 'UPDATE ALERT'}
-
             >
                {updateAlert ? 'CLOSE FORM': 'UPDATE ALERT'}
             </Button>
@@ -187,7 +186,6 @@ export default function IncidentPanal({
         </>
       )}
     </Stack>
-
     </div>
   )
 }
