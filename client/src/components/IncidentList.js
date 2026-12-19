@@ -114,6 +114,7 @@ export default function IncidentList({
             </tfoot>
         </table>
       </div>
+      <div></div>
     </div>
   )
 }
