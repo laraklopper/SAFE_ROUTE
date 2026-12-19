@@ -10,6 +10,7 @@ import IncidentPanal from '../components/IncidentPanal';
 import UpdateIncident from '../components/UpdateIncident'
 import { apiRequest } from '../util/api';
 import { isStaffUser } from '../util/formUtil';
+import IncidentMap from '../components/IncidentMap';
 
 export default function RouteCheck({loggedIn, currentUser, logout, setError}) {
   const [incidents, setIncidents] = useState([])// Incidents shown in the list
@@ -132,7 +133,7 @@ export default function RouteCheck({loggedIn, currentUser, logout, setError}) {
   }, [])
 
   const toggleIncidentList = useCallback(() => {
-    setUpdateAlert(false)
+    setShowAlertList((prev) => !prev)
   },[])
   // Show/hide the update incident form
   const toggleUpdateAlert = useCallback(() => {
@@ -145,20 +146,26 @@ export default function RouteCheck({loggedIn, currentUser, logout, setError}) {
         <Col id='toggleIncidentListCol1'/>
         <Col xs={5} id='toggleIncidentListCol2'>
           <div id='toggleAlertsBlock'>
-         
               <Button
               variant='warning'
               id='toggleAlertsBtn'
+              onClick={toggleIncidentList}
+              
+              aria-pressed={showAlertList}
+              aria-label={showAlertList ? 'HIDE' : 'VIEW INCIDENTS/ALERTS'}
+              aria-expanded={showAlertList}
+              aria-controls='incidentListPanal'
               >
-                VIEW INCIDENTS/ALERTS
+              {showAlertList ? 'HIDE' : 'VIEW INCIDENTS/ALERTS'}
+                
               </Button>
-           
 
           </div>
         </Col>
         <Col id='toggleIncidentListCol3'/>
       </Row>
-        <div id='incidentListPanal'>
+      {showAlertList && (
+ <div id='incidentListPanal'>
          
           <Row id='incidentListRow'>
               <Col id='incidentListCol1'/>
@@ -177,7 +184,17 @@ export default function RouteCheck({loggedIn, currentUser, logout, setError}) {
                 </Col>
                 <Col id='incidentListCol3'/>
          </Row>
+         <Row>
+          <Col/>
+          <Col md={'10'}>
+            <div id='mapDisplayBlock'>
+              <IncidentMap/>
+            </div>
+          </Col>
+         </Row>
         </div>
+      )}
+       
         {selected && (
         <div id='selectedIncidentPanal'>
           <Row id='incidentPanalRow'>
