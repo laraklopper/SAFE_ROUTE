@@ -188,7 +188,11 @@ export default function RouteCheck({loggedIn, currentUser, logout, setError}) {
           <Col id='incidentMapCol1' />
           <Col md={'10'} id='incidentMapCol2'>
             <div id='mapDisplayBlock'>
-              <IncidentMap/>
+              <IncidentMap
+                incidents={incidents}
+                selectedId={selectedId}
+                onSelect={toggleSelected}
+              />
             </div>
           </Col>
          </Row>
