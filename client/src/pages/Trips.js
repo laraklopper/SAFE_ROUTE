@@ -174,7 +174,7 @@ export default function Trips(
         <div id='reportFormPanal'>
        <Row id='reportFormRow'>
         <Col id='reportFormCol1'/>
-        <Col md={10} xs={12} id='reportFormCol2'>
+        <Col md={8} xs={12} id='reportFormCol2'>
           <div id='reportIncidentPanal'>
           <ReportForm
   currentUser={currentUser}
