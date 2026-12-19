@@ -97,6 +97,9 @@ LAYOUT
     letter-spacing: 2px;
     border: solid 2px #323A42;
 }
+#toggleReportFormBtn{
+    width: 250px;
+}
 #toggleNewTripBtn:hover,
 #toggleReportFormBtn:hover{
     color: #E8F0F6;

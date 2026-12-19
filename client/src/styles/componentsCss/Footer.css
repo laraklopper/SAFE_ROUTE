@@ -56,6 +56,23 @@ font-weight: 700;
     margin: 0px;
     padding: 0px;
 }
+.footerTextSpan{
+    display: flex;
+    align-items: center;
+    margin: 0px;
+    gap: 10px;
+    padding: 0px;
+    border-bottom: #323A42 solid 2px;
+}
+.footerLabel,
+.footerValue{
+    font-family: "Fira Sans", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 800;
+    margin: 0px;
+    padding: 0px;
+}
 #logoutBtn{
     display: flex;
     justify-content: center;

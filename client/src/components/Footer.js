@@ -19,9 +19,9 @@ export default function Footer(
                     <Col id='logoutCol'>
                         <Stack direction="horizontal" gap={3} id='logoutStack'>
                             <div className="p-2">
-                                <span>
-                                    <h6>LOGGED IN AS:</h6>
-                                    <h6>{currentUser.role}</h6>
+                                <span className='footerTextSpan'>
+                                    <h6 className='footerLabel'>LOGGED IN AS:</h6>
+                                    <h6 className='footerValue'>{currentUser.role}</h6>
                                 </span>
                             </div>
                             <div className="p-2 ms-auto"/>

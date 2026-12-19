@@ -19,6 +19,18 @@
     padding: 5px 0px;
     border-top: solid #404040;
 }
+.panalHeadingSpan{
+    display: flex;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+}
+.panalIndexHead{
+    margin: 0px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    text-decoration: underline;
+}
 #panalHeadingSpan{
     display: flex;
     gap: 10px;
@@ -71,18 +83,15 @@
     margin: 0px;
     padding: 0px;
 }
-.panalIndexHead{
-    margin: 0px;
-    letter-spacing: 2px;
-    font-weight: 800;
-    text-decoration: underline;
-}
+
 #addressBlock,
 #contactDetailsBlock,
 #fullNameBlock{
     display: flex;
     gap: 10px;
 }
+#viewItemBtn,
+#verifyItemBtn,
 #toggleEditAlertBtn,
 #deleteIncidentBtn,
 #deleteProfileBtn,
@@ -102,9 +111,36 @@
     text-transform: uppercase;
     letter-spacing: 2px;
 }
+#viewItemBtn,
+#verifyItemBtn{
+    width: 150px;
+}
+#closePanalBtn,
+#viewIncidentBtn{
+          display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Fira Mono", monospace;
+    font-weight: 700;
+    margin: 0px;
+    gap: 10px;
+    padding: 10px;
+    width: 150px;
+    height: 40px;
+    color: #000;
+    border: solid #323A42 2px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+#viewIncidentBtn:disabled{
+    color: #E8F0F6;
+    border: solid #323A42 2px;
+    width: 150px;
+}
 #deleteProfileBtn{
     width: 230px;
 }
+#closePanalBtn:hover
 #toggleEditAlertBtn:hover{
    color: #E8F0F6;
     background:#323A42;
