@@ -7,6 +7,7 @@ import Button from 'react-bootstrap/Button';
 export default function Footer(
     {
         loggedIn,
+        currentUser,
         logout
     }
 ) {
@@ -17,7 +18,12 @@ export default function Footer(
                 <Row id='footerRow1'>
                     <Col id='logoutCol'>
                         <Stack direction="horizontal" gap={3} id='logoutStack'>
-                            <div className="p-2"/>
+                            <div className="p-2">
+                                <span>
+                                    <h6>LOGGED IN AS:</h6>
+                                    <h6>{currentUser.role}</h6>
+                                </span>
+                            </div>
                             <div className="p-2 ms-auto"/>
                             <div className="p-2">
                                 <Button

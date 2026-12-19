@@ -29,7 +29,7 @@ export default function Home(
     
       
       </section>
-      <Footer loggedIn={loggedIn} logout={logout}/>
+      <Footer loggedIn={loggedIn} logout={logout} currentUser={currentUser}/>
     </div>
   )
 }
