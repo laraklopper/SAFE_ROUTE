@@ -199,7 +199,7 @@ export default function RouteCheck({loggedIn, currentUser, logout, setError}) {
         )}
        
          </section>
-        <Footer loggedIn={loggedIn} logout={logout}/>
+        <Footer loggedIn={loggedIn} logout={logout} currentUser={currentUser}/>
     </div>
   )
 }

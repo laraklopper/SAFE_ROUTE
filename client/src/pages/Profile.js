@@ -197,7 +197,7 @@ export default function Profile(//Export default Profile.js Function component
       </div>
         </div>
       </section>
-      <Footer loggedIn={loggedIn} logout={logout}/>
+      <Footer loggedIn={loggedIn} logout={logout} currentUser={currentUser}/>
     </div>
   )
 }

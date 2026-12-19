@@ -12,7 +12,7 @@ export default function ManageReports(
   return (
     <div>
         <Header currentUser={currentUser} loggedIn={loggedIn} heading={'MANAGE REPORTS'}/>
-        <Footer loggedIn={loggedIn} logout={logout}/>
+        <Footer loggedIn={loggedIn} logout={logout} currentUser={currentUser}/>
     </div>
   )
 }

@@ -67,7 +67,7 @@ export default function Notifications({loggedIn, currentUser, setCurrentUser, lo
             <Col id='noteCol1'></Col>
           </Row>
         </section>
-        <Footer loggedIn={loggedIn} logout={logout}/>
+        <Footer loggedIn={loggedIn} logout={logout} currentUser={currentUser}/>
     </div>
   )
 }

@@ -12,7 +12,7 @@ export default function ManageUsers(
   return (
     <div id='pageContainer'>
         <Header currentUser={currentUser} loggedIn={loggedIn} heading={'MANAGE USERS'}/>
-        <Footer logout={logout} loggedIn={loggedIn}/>
+        <Footer logout={logout} loggedIn={loggedIn} currentUser={currentUser}/>
     </div>
   )
 }
