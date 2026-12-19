@@ -140,8 +140,12 @@
     border: solid #323A42 2px;
     width: 150px;
 }
+#viewIncidentBtn:hover{
+    color: #E8F0F6;
+    background-color: #323A42;
+}
 /* No hover effect on disabled buttons (e.g. VERIFY on an already verified incident) */
-.tableBtn:hover:not(:disabled){
+.viewIncidentBtn:hover:not(:disabled){
     color: #E8F0F6;
     background-color: #323A42;
 }

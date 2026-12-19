@@ -149,15 +149,15 @@ export default function RouteCheck({loggedIn, currentUser, logout, setError}) {
               <Button
               variant='warning'
               id='toggleAlertsBtn'
+              type='button'
               onClick={toggleIncidentList}
-              
+              // ARIA ATTRIBUTES:
               aria-pressed={showAlertList}
               aria-label={showAlertList ? 'HIDE' : 'VIEW INCIDENTS/ALERTS'}
               aria-expanded={showAlertList}
               aria-controls='incidentListPanal'
               >
-              {showAlertList ? 'HIDE' : 'VIEW INCIDENTS/ALERTS'}
-                
+              {showAlertList ? 'HIDE REPORTED INCIDENTS' : 'VIEW INCIDENTS/ALERTS'}
               </Button>
 
           </div>
