@@ -26,6 +26,9 @@ export default function Notifications({loggedIn, currentUser, setCurrentUser, lo
           <h6 id='notifyListHeading'>NOTIFICATIONS</h6><AlertTriangle aria-hidden='true' focusable='false'/>
         </span>
       </div>
+      {/* <div className="p-2" id='notificationsLoadingBlock'>
+        <p>LOADING NOTIFICATIONS</p>
+      </div> */}
       <div className="p-2" id='notificationsBlock'>
       <ul id='notificationsList'>
         {/* ROLE PANEL: shown when the server says the moderator/admin offer is
@@ -45,6 +48,14 @@ export default function Notifications({loggedIn, currentUser, setCurrentUser, lo
         {!showRolePanel(currentUser) && (
           <li className='notifyListItem'>NO NEW NOTIFICATIONS</li>
         )}
+        {/* INFORM USER IF THERE ARE BEEN NEW REPORTS IN THERE ADDRESS.CITY IN THE LAST 24 HOURS */}
+        {/* <li className='notifyListItem'>
+          <div id='alertsNotificationPanal'>
+            <span className='newNotifySpan'>
+              <h6>NEW NOTIFICATIONS IN LAST 24</h6>
+            </span>
+          </div>
+        </li> */}
       </ul>
       </div>
     </Stack>
