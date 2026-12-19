@@ -4,6 +4,7 @@ import Header from '../components/Header'
 import Footer from '../components/Footer'
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
+import Button from 'react-bootstrap/Button';
 import IncidentList from '../components/IncidentList';
 import IncidentPanal from '../components/IncidentPanal';
 import UpdateIncident from '../components/UpdateIncident'
@@ -16,6 +17,7 @@ export default function RouteCheck({loggedIn, currentUser, logout, setError}) {
   const [selectedId, setSelectedId] = useState(null)// Id of the incident the panal is open for
   const [busy, setBusy] = useState(false)// A verify/confirm/update/delete request is in progress
   const [updateAlert, setUpdateAlert] = useState(false)
+  const [showAlertList, setShowAlertList] = useState(false)
 
   const isStaff = isStaffUser(currentUser)
   const selectedIndex = incidents.findIndex((i) => i.id === selectedId)
@@ -129,15 +131,35 @@ export default function RouteCheck({loggedIn, currentUser, logout, setError}) {
     setUpdateAlert(false)
   }, [])
 
+  const toggleIncidentList = useCallback(() => {
+    setUpdateAlert(false)
+  },[])
   // Show/hide the update incident form
   const toggleUpdateAlert = useCallback(() => {
-    setUpdateAlert((prev) => !prev)
   }, [])
   return (
     <div id='pageContainer'>
         <Header loggedIn={loggedIn} currentUser={currentUser} heading={'ROUTE CHECK'}/>
         <section id='routeCheckSection1'>
+        <Row id='toggleIncidentListRow'>
+        <Col id='toggleIncidentListCol1'/>
+        <Col xs={5} id='toggleIncidentListCol2'>
+          <div id='toggleAlertsBlock'>
+         
+              <Button
+              variant='warning'
+              id='toggleAlertsBtn'
+              >
+                VIEW INCIDENTS/ALERTS
+              </Button>
+           
+
+          </div>
+        </Col>
+        <Col id='toggleIncidentListCol3'/>
+      </Row>
         <div id='incidentListPanal'>
+         
           <Row id='incidentListRow'>
               <Col id='incidentListCol1'/>
                 <Col md='10' id='incidentListCol2'>
