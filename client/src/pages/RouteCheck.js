@@ -184,9 +184,9 @@ export default function RouteCheck({loggedIn, currentUser, logout, setError}) {
                 </Col>
                 <Col id='incidentListCol3'/>
          </Row>
-         <Row>
-          <Col/>
-          <Col md={'10'}>
+         <Row id='incidentMapRow'>
+          <Col id='incidentMapCol1' />
+          <Col md={'10'} id='incidentMapCol2'>
             <div id='mapDisplayBlock'>
               <IncidentMap/>
             </div>
