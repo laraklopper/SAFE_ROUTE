@@ -318,12 +318,12 @@ export default function ReportForm(
     </Stack>
     {/* STACK 8 */}
      <Stack gap={3} id='reportFormStack8'>
-       
-      <div className="p-2" id='mapSelectBlock'>
+      <div className="p-2">
             <span>
              <Map/> <label className='reportFormLabel'>SELECT COORDINATES FROM MAP</label>
             </span>
-  
+      </div>
+      <div className="p-2">
         <LocationPicker/>
       </div>
     </Stack>
