@@ -1,0 +1,28 @@
+.pickerMapWrapper{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 6px;
+}
+.pickerMap{
+    width: 100%;
+    height: 300px;/* Leaflet shows nothing without a height */
+    border: solid #323A42 2px;
+    border-radius: 8px;
+    cursor: crosshair;
+    z-index: 0;/* Keep the map below the header/navbar dropdowns */
+}
+/* Leaflet sets its own grab cursor on the container; keep the crosshair so it's clear clicks pick a point */
+.pickerMap.leaflet-container{
+    cursor: crosshair;
+}
+.pickerMap.pickerMapDisabled,
+.pickerMap.pickerMapDisabled.leaflet-container{
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+@media (max-width: 768px){
+    .pickerMap{
+        height: 220px;
+    }
+}

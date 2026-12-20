@@ -91,6 +91,12 @@ export default function UpdateIncident({
         )
     }
 
+    // Fill latitude/longitude from a click on the LocationPicker map
+    const pickLocation = (latitude, longitude) => {
+        setUpdateAlertData((prev) => ({ ...prev, latitude, longitude }))
+        setLocationMsg('Location selected from the map.')
+    }
+
     // Reset the form back to the incident's current values
     const resetForm = () => {
         const confirmClear = window.confirm('Are you sure you want to reset the form?');
@@ -308,9 +314,16 @@ export default function UpdateIncident({
                         <div className='p-2'>
                             {/* LOCATION PICKER COMPONENT */}
                               <span>
-                               <Map/> <label className='reportFormLabel'>SELECT COORDINATES FROM MAP:</label>
+                               <Map aria-hidden='true' focusable='false'/> <span className='reportUpdateLabel' id='updatePickerLabel'>SELECT COORDINATES FROM MAP:</span>
                                 </span>
-                            <LocationPicker/>
+                            <LocationPicker
+                                id='updateLocationPicker'
+                                labelledBy='updatePickerLabel'
+                                latitude={updateAlertData.latitude}
+                                longitude={updateAlertData.longitude}
+                                onPick={pickLocation}
+                                disabled={locating || disabled}
+                            />
                         </div>
                     </Stack>
                 </fieldset>

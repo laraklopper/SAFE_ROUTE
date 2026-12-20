@@ -73,6 +73,12 @@ export default function ReportForm(
       )
     }
 
+    // Fill latitude/longitude from a click on the LocationPicker map
+    const pickLocation = (latitude, longitude) => {
+      setNewAlertData((prev) => ({ ...prev, latitude, longitude }))
+      setLocationMsg('Location selected from the map.')
+    }
+
     const handleSubmit = async (e) => {
       e.preventDefault()
       const added = await addIncident()
@@ -320,11 +326,18 @@ export default function ReportForm(
      <Stack gap={3} id='reportFormStack8'>
       <div className="p-2">
             <span>
-             <Map/> <label className='reportFormLabel'>SELECT COORDINATES FROM MAP</label>
+             <Map aria-hidden='true' focusable='false'/> <span className='reportFormLabel' id='reportPickerLabel'>SELECT COORDINATES FROM MAP</span>
             </span>
       </div>
       <div className="p-2">
-        <LocationPicker/>
+        <LocationPicker
+          id='reportLocationPicker'
+          labelledBy='reportPickerLabel'
+          latitude={newAlertData.latitude}
+          longitude={newAlertData.longitude}
+          onPick={pickLocation}
+          disabled={locating || loadingAlert}
+        />
       </div>
     </Stack>
           </fieldset>
