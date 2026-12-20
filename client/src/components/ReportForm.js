@@ -4,7 +4,7 @@ import '../styles/componentsCss/FormSetup.css'
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
 import {ALERT_BODY, PROVINCES, RequiredMark, todayISO } from '../util/formUtil';
-import { LocateFixed, MapPin, RotateCcwIcon } from 'lucide-react';
+import { LocateFixed, Map, MapPin, RotateCcwIcon } from 'lucide-react';
 import {CATEGORIES} from '../util/formUtil'
 import LocationPicker from './LocationPicker';
 export default function ReportForm(
@@ -319,12 +319,11 @@ export default function ReportForm(
     {/* STACK 8 */}
      <Stack gap={3} id='reportFormStack8'>
        
-      <div className="p-2">
+      <div className="p-2" id='mapSelectBlock'>
             <span>
-              <label className='reportFormLabel'>SELECT COORDINATES FROM MAP</label>
+             <Map/> <label className='reportFormLabel'>SELECT COORDINATES FROM MAP</label>
             </span>
-      </div>
-      <div className="p-2">
+  
         <LocationPicker/>
       </div>
     </Stack>
