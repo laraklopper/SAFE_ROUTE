@@ -33,57 +33,50 @@ export default function Header(
       </Row>
                  <Row id='headerRow3'>
                  <Col id='navCol1'/>
-                    <Col xs={12} md={10} id='navCol2'>
-           
-   
+                    <Col xs={12} md={8} id='navCol2'>
                         <nav className='navigation'>
-                        
-      
                             <ul id='navbar'>
-                            <Stack gap={3}>
+                           <div id='navigationBlock'>
+                           {/* NAVIGATION BAR FOR ALL LOGGED IN USERS */}
                             {currentUser && (
-                                
-                                <div className="p-2" id='navBlock'>
-                                      <li className='linkItem'>
-                                    <NavLink to={'/'} className='refLink'>HOME</NavLink>
-                                </li>
-                                <li className='linkItem'>
-                                    <NavLink to={'/notify'} className='refLink'>NOTIFICATIONS</NavLink>
-                                </li>
-                                <li className='linkItem'>
-                                    <NavLink to={'/routeCheck'} className='refLink'>ROUTE CHECK</NavLink>
-                                </li>
-                                <li className='linkItem'>
-                                    <NavLink to={'/trips'} className='refLink'>TRIPS/ROUTES</NavLink>
-                                </li>
-                                <li className='linkItem'>
-                                    <NavLink to={'/profile'} className='refLink'>PORTFOLIO</NavLink>
-                                </li>
-                                </div>
+                                  <Stack gap={1} id='userNavigationStack'>
+                                    <div className="p-2" id='navBlock1'>
+                                        <li className='linkItem'>
+                                            <NavLink to={'/'} className='refLink'>HOME</NavLink>
+                                        </li>
+                                        <li className='linkItem'>
+                                            <NavLink to={'/notify'} className='refLink'>NOTIFICATIONS</NavLink>
+                                        </li>
+                                        <li className='linkItem'>
+                                            <NavLink to={'/routeCheck'} className='refLink'>ROUTE CHECK</NavLink>
+                                        </li>
+                                    </div>
+                                    <div className="p-2" id='navBlock'>                 
+                                        <li className='linkItem'>
+                                            <NavLink to={'/trips'} className='refLink'>TRIPS/ROUTES</NavLink>
+                                        </li>
+                                        <li className='linkItem'>
+                                            <NavLink to={'/profile'} className='refLink'>PORTFOLIO</NavLink>
+                                        </li>
+                                    </div>
+                                 </Stack>
                             )}
-                             <div className="p-2" id='navBlock2'>
+                             <div id='navBlock'>
                             {/* ROUTE IF USER IS ADMIN OR MODERATOR */}
                             {['admin', 'moderator'].includes(currentUser?.role) && (
-                               
                                     <li className='linkItem'>
                                         <NavLink to={'/manageReports'} className='refLink'>MANAGE REPORTS</NavLink>
                                     </li>
-                              
                             )}
-                              {currentUser?.role === 'admin' && (
-                               
+                            {/* ROUTE IF USER IS ADMIN */}
+                              {currentUser?.role === 'admin' && (        
                                   <li className='linkItem'>
                                         <NavLink to={'/manageUsers'} className='refLink'>USERS</NavLink>
                                     </li>
-
-                               
                             )}
                               </div>
-
-                          
-                            </Stack>
+                             </div>        
                             </ul>
-                             
                         </nav>
                     </Col>
                     <Col id='navCol3'/>

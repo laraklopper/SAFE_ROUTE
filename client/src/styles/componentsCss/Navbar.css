@@ -7,10 +7,21 @@
     padding: 5px 0px;
     gap: 10px;
     width: 100%;
-    border-bottom:solid #323A42 2px;
-    background-color: #D4D5D6;
+   
 }
-
+#navigationBlock{
+ border-bottom:solid #323A42 2px;
+    background-color: #D4D5D6;
+    display:flex ;
+    flex-direction: column;
+    padding: 10px;
+    border-radius: 8px;
+}
+#userNavigationStack{
+    display: flex;
+    width: 100%;
+}
+#navBlock1,
 #navBlock,
 #navBlock2{
     display: flex;
