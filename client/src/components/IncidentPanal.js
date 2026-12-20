@@ -6,6 +6,7 @@ import Form from 'react-bootstrap/Form';
 import { dateDisplay } from '../util/dateFunctions';
 import { REVIEW_STATUSES } from '../util/formUtil';
 import { Trash } from 'lucide-react';
+import LocationMap from './LocationMap';
 
 export default function IncidentPanal({
   incident,
@@ -96,6 +97,7 @@ export default function IncidentPanal({
                         <p className='detailValue'>{incident.longitude}</p>
                     </span>
                     </div>
+                    <LocationMap incident={incident} />
                 </div>
                 <div className="p-2">
                 {/* VERIFICATION: STATUS [PENDING | VERIFIED] */}

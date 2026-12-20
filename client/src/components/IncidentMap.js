@@ -2,23 +2,19 @@ import React, { useEffect, useRef } from 'react'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'// Without this the map tiles render scrambled
 import '../styles/componentsCss/IncidentMap.css'
+import { MARKER_COLORS, addTileLayer, markerColor, toLatLng } from '../util/mapUtil'
 
 const DEFAULT_CENTER = [0, 0]// Shown when there are no incidents to fit the map to
 const DEFAULT_ZOOM = 2
 const SELECTED_ZOOM = 15
 
-// Marker colour by state: expired > pending > verified
-const markerColor = (incident) => {
-    if (incident.isExpired) return '#6c757d'
-    if ((incident.verification?.status || 'pending') === 'pending') return '#f0ad4e'
-    return '#d9534f'
-}
-
 // Incidents with usable coordinates, paired with their position in the list
 const withCoords = (incidents) => incidents
-    .map((incident, index) => ({ incident, index, lat: Number(incident.latitude), lng: Number(incident.longitude) }))
-    .filter(({ incident, lat, lng }) =>
-        incident.latitude != null && incident.longitude != null && Number.isFinite(lat) && Number.isFinite(lng))
+    .map((incident, index) => {
+        const latLng = toLatLng(incident)
+        return latLng && { incident, index, lat: latLng[0], lng: latLng[1] }
+    })
+    .filter(Boolean)
 
 // Shows every incident on one map. Clicking a marker opens that incident's panal
 export default function IncidentMap({ incidents = [], selectedId, onSelect }) {
@@ -32,10 +28,7 @@ export default function IncidentMap({ incidents = [], selectedId, onSelect }) {
     // Create the map once, and remove it when the component unmounts
     useEffect(() => {
         const map = L.map(containerRef.current).setView(DEFAULT_CENTER, DEFAULT_ZOOM)
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            maxZoom: 19,
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-        }).addTo(map)
+        addTileLayer(map)
         layerRef.current = L.featureGroup().addTo(map)
         mapRef.current = map
         return () => {
@@ -95,9 +88,9 @@ export default function IncidentMap({ incidents = [], selectedId, onSelect }) {
             <h5 className='incidentMapHeading'>INCIDENT MAP:</h5>
             <div ref={containerRef} id='incidentMap' role='region' aria-label='Map of reported incidents' />
             <ul className='incidentMapLegend'>
-                <li><span className='legendDot' style={{ backgroundColor: '#d9534f' }} />VERIFIED</li>
-                <li><span className='legendDot' style={{ backgroundColor: '#f0ad4e' }} />PENDING</li>
-                <li><span className='legendDot' style={{ backgroundColor: '#6c757d' }} />EXPIRED</li>
+                <li><span className='legendDot' style={{ backgroundColor: MARKER_COLORS.verified }} />VERIFIED</li>
+                <li><span className='legendDot' style={{ backgroundColor: MARKER_COLORS.pending }} />PENDING</li>
+                <li><span className='legendDot' style={{ backgroundColor: MARKER_COLORS.expired }} />EXPIRED</li>
             </ul>
         </div>
     )

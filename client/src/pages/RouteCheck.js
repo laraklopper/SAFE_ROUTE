@@ -137,6 +137,7 @@ export default function RouteCheck({loggedIn, currentUser, logout, setError}) {
   },[])
   // Show/hide the update incident form
   const toggleUpdateAlert = useCallback(() => {
+    setUpdateAlert((prev) => !prev)
   }, [])
   return (
     <div id='pageContainer'>

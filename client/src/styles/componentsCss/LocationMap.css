@@ -1,0 +1,9 @@
+.locationMap{
+    width: 100%;
+    min-width: 220px;
+    height: 220px;/* Leaflet shows nothing without a height */
+    margin-top: 8px;
+    border: solid #323A42 2px;
+    border-radius: 8px;
+    z-index: 0;/* Keep the map below the header/navbar dropdowns */
+}
