@@ -3,8 +3,9 @@ import '../styles/componentsCss/UpdateReport.css';
 import '../styles/componentsCss/FormSetup.css';
 import Stack from 'react-bootstrap/Stack';
 import Button from 'react-bootstrap/Button';
-import { LocateFixed, RotateCcw } from 'lucide-react';
+import { LocateFixed, Map, RotateCcw } from 'lucide-react';
 import { CATEGORIES, PROVINCES, RequiredMark, todayISO } from '../util/formUtil';
+import LocationPicker from './LocationPicker';
 
 // Build the form values from an incident returned by the server (toPublicJSON)
 const incidentToForm = (incident) => ({
@@ -292,7 +293,9 @@ export default function UpdateIncident({
                                     name='address.province'
                                     value={updateAlertData.address.province}
                                     onChange={handleInputChange}
+                                    //  ARIA ATTRIBUTES:  
                                     aria-required='true'
+                                    aria-label='Update province select'
                                 >
                                     <option value={''}>SELECT</option>
                                     {PROVINCES.map((prov) => (
@@ -301,6 +304,13 @@ export default function UpdateIncident({
                                 </select>
                                 <RequiredMark/>
                             </div>
+                        </div>
+                        <div className='p-2'>
+                            {/* LOCATION PICKER COMPONENT */}
+                              <span>
+                               <Map/> <label className='reportFormLabel'>SELECT COORDINATES FROM MAP:</label>
+                                </span>
+                            <LocationPicker/>
                         </div>
                     </Stack>
                 </fieldset>

@@ -6,6 +6,7 @@ import Button from 'react-bootstrap/Button';
 import {ALERT_BODY, PROVINCES, RequiredMark, todayISO } from '../util/formUtil';
 import { LocateFixed, MapPin, RotateCcwIcon } from 'lucide-react';
 import {CATEGORIES} from '../util/formUtil'
+import LocationPicker from './LocationPicker';
 export default function ReportForm(
   {
     newAlertData,
@@ -275,7 +276,7 @@ export default function ReportForm(
     {/* Status message for the location lookup (read out by screen readers) */}
     <p className='inputMsg' id='locationMsg' aria-live='polite'>{locationMsg}</p>
     {/* STACK 7 */}
-        <Stack direction="horizontal" gap={3} id='reportFormStack7'>
+        <Stack  gap={3} direction="horizontal"  id='reportFormStack7'>
       <div className="p-2" id='reportCityBlock'>
         <label className='reportFormLabel' htmlFor='reportCityInput'>CITY/TOWN:</label>
         <div className='inputDiv'>
@@ -294,11 +295,6 @@ export default function ReportForm(
           <RequiredMark/>
         </div>
       </div>
-      <div className="p-2 ms-auto"/>
-      <div className="p-2"/>
-    </Stack>
-    {/* STACK 8 */}
-     <Stack direction="horizontal" gap={3} id='reportFormStack8'>
       <div className="p-2" id='reportProvBlock'>
         <label className='reportFormLabel' htmlFor='reportProvinceSelect'>PROVINCE:</label>
         <div className='inputDiv'>
@@ -318,8 +314,19 @@ export default function ReportForm(
             <RequiredMark/>
         </div>
       </div>
-      <div className="p-2 ms-auto"/>
-      <div className="p-2"/>
+     
+    </Stack>
+    {/* STACK 8 */}
+     <Stack gap={3} id='reportFormStack8'>
+       
+      <div className="p-2">
+            <span>
+              <h5>SELECT COORDINATES FROM MAP</h5>
+            </span>
+      </div>
+      <div className="p-2">
+        <LocationPicker/>
+      </div>
     </Stack>
           </fieldset>
         </div>
