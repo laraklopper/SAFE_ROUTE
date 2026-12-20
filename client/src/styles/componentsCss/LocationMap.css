@@ -1,9 +1,18 @@
+/* Full-width row in the incident panal that holds the map */
+#panalLocationMapRow{
+    width: 100%;
+    margin: 0px;
+    padding: 0px 10px 10px;
+}
 .locationMap{
     width: 100%;
-    min-width: 220px;
-    height: 220px;/* Leaflet shows nothing without a height */
-    margin-top: 8px;
+    height: 300px;/* Leaflet shows nothing without a height */
     border: solid #323A42 2px;
     border-radius: 8px;
     z-index: 0;/* Keep the map below the header/navbar dropdowns */
+}
+@media (max-width: 768px){
+    .locationMap{
+        height: 220px;
+    }
 }

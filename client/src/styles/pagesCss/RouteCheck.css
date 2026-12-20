@@ -23,6 +23,7 @@
     padding: 0px;
 }
 #toggleIncidentListRow,
+#incidentMapRow,
 #incidentListRow{
     width: 100%;
     margin: 0px;

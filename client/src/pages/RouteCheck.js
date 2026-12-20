@@ -196,6 +196,7 @@ export default function RouteCheck({loggedIn, currentUser, logout, setError}) {
               />
             </div>
           </Col>
+          <Col id='incidentMapCol3' />
          </Row>
         </div>
       )}

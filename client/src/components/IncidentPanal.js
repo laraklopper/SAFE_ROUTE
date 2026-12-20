@@ -97,7 +97,6 @@ export default function IncidentPanal({
                         <p className='detailValue'>{incident.longitude}</p>
                     </span>
                     </div>
-                    <LocationMap incident={incident} />
                 </div>
                 <div className="p-2">
                 {/* VERIFICATION: STATUS [PENDING | VERIFIED] */}
@@ -139,6 +138,10 @@ export default function IncidentPanal({
                     </span>
                 </div>
             </Stack>
+        </div>
+        {/* MAP OF THE INCIDENT LOCATION (full width) */}
+        <div id='panalLocationMapRow'>
+            <LocationMap incident={incident} />
         </div>
         <Stack direction="horizontal" gap={3} id='panalFooterStack'>
       <div className="p-2">
