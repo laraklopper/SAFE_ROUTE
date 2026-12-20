@@ -1,4 +1,5 @@
-#incidentTableWrapper{
+#incidentTableWrapper,
+#usersTableWrapper{
     width: 100%;
     margin: 0px;
     padding: 10px;
@@ -13,6 +14,7 @@
     width: 100%;
     overflow-x: auto;
 }
+#usersTable,
 #incidentTable{
     width: 100%;
     margin: 0px;
@@ -57,6 +59,8 @@
     font-variant-numeric: tabular-nums;/* Line the coordinate digits up */
 }
 /* All cell rules are scoped to #incidentTable so they don't affect other tables */
+#usersTable th,
+#usersTable td,
 #incidentTable th,
 #incidentTable td{
     font-family: "Fira Sans", sans-serif;
@@ -119,6 +123,7 @@
     letter-spacing: 2px;
     white-space: nowrap;
 } */
+#viewItemBtn,
 #viewIncidentBtn{
           display: flex;
     align-items: center;
@@ -135,11 +140,13 @@
     text-transform: uppercase;
     letter-spacing: 2px;
 }
+
 #viewIncidentBtn:disabled{
     color: #E8F0F6;
     border: solid #323A42 2px;
     width: 150px;
 }
+#viewItembtn:hover,
 #viewIncidentBtn:hover{
     color: #E8F0F6;
     background-color: #323A42;
