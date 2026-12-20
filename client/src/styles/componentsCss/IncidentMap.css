@@ -8,6 +8,13 @@
     background-color: #D4D5D6;
     border-radius: 8px;
 }
+.mapHeadingSpan{
+  display: flex;
+  align-items: center;
+    justify-content: center;
+    margin: 0px;
+    padding: 0px 10px;
+}
 .incidentMapHeading{
     font-family: "Fira Mono", monospace;
     font-weight: 700;
@@ -18,6 +25,8 @@
     height: 400px;/* Leaflet shows nothing without a height */
     border: solid #323A42 2px;
     border-radius: 8px;
+    display: flex;
+    gap: 10px;
     z-index: 0;/* Keep the map below the header/navbar dropdowns */
 }
 .incidentMapLegend{

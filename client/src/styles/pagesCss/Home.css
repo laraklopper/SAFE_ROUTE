@@ -7,14 +7,8 @@
     gap: 10px;
     background-color: #1E7B1E;
 }
-#toggleReportFormBlock{
-    display: flex;
-    justify-content: center;
-    width: 100%;
-    margin: 0px;
-    padding: 10px;
-}
-#reportIncidentPanal{
+
+#incidentMapPanal{
     width: 100%;
     margin: 0px;
     padding: 0px;
@@ -22,15 +16,22 @@
     display: flex;
     flex-direction: column;
 }
-#reportFormCol2{
+#homeIncidentMapRow{
     display: flex;
     flex-direction: column;
     align-items: center;
     margin: 0px;
     padding: 0px;
+    width: 100%;
 }
-#reportFormCol1,
-#reportFormCol3{
+#homeIncidentCol2{
+    display: flex;
+    margin: 0px;
+    padding: 10px 10px;
+    background-color: #9E9E9E;
+}
+#homeIncidentCol1,
+#homeIncidentCol3{
     margin: 0px;
     padding: 0px;
 }

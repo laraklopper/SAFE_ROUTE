@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'// Without this the map tiles render scrambled
 import '../styles/componentsCss/IncidentMap.css'
+import { TrafficCone } from 'lucide-react'
 import { MARKER_COLORS, addTileLayer, markerColor, toLatLng } from '../util/mapUtil'
 
 const DEFAULT_CENTER = [0, 0]// Shown when there are no incidents to fit the map to
@@ -85,7 +86,12 @@ export default function IncidentMap({ incidents = [], selectedId, onSelect }) {
 
     return (
         <div id='incidentMapWrapper'>
-            <h5 className='incidentMapHeading'>INCIDENT MAP:</h5>
+        <span className='mapHeadingSpan'>
+          <TrafficCone/>
+            
+<h5 className='incidentMapHeading'>INCIDENT MAP:</h5>
+        </span>
+      
             <div ref={containerRef} id='incidentMap' role='region' aria-label='Map of reported incidents' />
             <ul className='incidentMapLegend'>
                 <li><span className='legendDot' style={{ backgroundColor: MARKER_COLORS.verified }} />VERIFIED</li>

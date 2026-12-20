@@ -7,6 +7,7 @@ import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import IncidentMap from '../components/IncidentMap'
 
+
 export default function Home(
   {
     loggedIn,
@@ -26,11 +27,16 @@ export default function Home(
         </Col>
         <Col/>
       </Row>
-      <Row>
-        <Col/>
-        <Col md='8'>
-          <IncidentMap/>
+      <Row id='homeIncidentMapRow'>
+        <Col id='homeIncidentCol1'/>
+        <Col md='8' id='homeIncidentCol2'>
+        <div id='incidentMap'>
+        {/* SHOW ALL INCIDENTS */}
+ <IncidentMap/>
+        </div>
+         
         </Col>
+        <Col id='homeIncidentCol3'/>
       </Row>
       
       </section>
