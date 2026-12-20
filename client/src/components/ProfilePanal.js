@@ -99,7 +99,7 @@ export default function ProfilePanal(//Export default ProfilePanal.js Function c
     <Stack gap={3} id='profileBodyStack2'>
       <div className="p-2" id='fullNameBlock'>
         <h6 className='nestedDetailsLabel'>FULL NAME:</h6>
-        <div className='detailsGroup'>
+        <div className='nestedGroup'>
              <span className='detailSpan'>
             <p className='detailLabel'>FIRST NAME:</p>
             <p className='detailValue'>{currentUser.fullName.firstName}</p>

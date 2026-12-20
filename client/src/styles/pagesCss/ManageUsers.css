@@ -1,5 +1,12 @@
 #userListSection{
+      display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0px;
+    padding: 0px;
+    background-color: #1E7B1E;
     width: 100%;
+    gap: 10px;
 }
 #userListRow{
     width: 100%;
@@ -13,7 +20,13 @@
 }
 #userListCol2{
     display: flex;
+    flex-direction: column;
     align-items: center;
     margin: 0px;
     padding: 0px;
+}
+#selectedUserPanal{
+    width: 100%;
+    margin: 0px;
+    padding: 10px;
 }

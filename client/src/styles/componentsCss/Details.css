@@ -1,4 +1,5 @@
 #profilePanal,
+#userListPanal,
 #incidentPanal{
     width: 100%;
     background-color: gray;
@@ -42,6 +43,7 @@
     text-transform: capitalize;
 }
 #userProfileBody,
+#userPanalBody,
 #incidentPanalBody{
     display: flex;
     align-items: baseline;
@@ -83,7 +85,21 @@
     margin: 0px;
     padding: 0px;
 }
-
+.detailUserGroup{
+      display: flex;
+      flex-direction: column;
+    gap: 15px;
+    margin: 0px;
+    padding: 0px;
+}
+#userContactDetailsBlock,
+#userDOBBlock,
+#userFullNameBlock{
+        display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0px;
+}
 #addressBlock,
 #contactDetailsBlock,
 #fullNameBlock{

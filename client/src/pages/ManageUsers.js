@@ -6,6 +6,7 @@ import Col from 'react-bootstrap/Col';
 import Button from 'react-bootstrap/Button';
 import Header from '../components/Header'
 import Footer from '../components/Footer'
+import UserPanal from '../components/UserPanal';
 
 export default function ManageUsers(
     {
@@ -59,6 +60,14 @@ export default function ManageUsers(
         </Col>
         <Col id='userListCol3'/>
       </Row>
+      {/* PANAL */}
+      <div id='selectedUserPanal'>
+        <Row id='selectedUserPanalRow'>
+          <Col id='selectedUserPanalCol'>
+            <UserPanal/>
+          </Col>
+        </Row>
+      </div>
         </section>
         <Footer logout={logout} loggedIn={loggedIn} currentUser={currentUser}/>
     </div>
