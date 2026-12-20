@@ -167,10 +167,9 @@ export default function RouteCheck({loggedIn, currentUser, logout, setError}) {
       </Row>
       {showAlertList && (
  <div id='incidentListPanal'>
-         
           <Row id='incidentListRow'>
-              <Col id='incidentListCol1'/>
-                <Col md='10' id='incidentListCol2'>
+              {/* <Col id='incidentListCol1'/> */}
+                <Col md='12' id='incidentListCol2'>
                   <div id='incidentlistDiv'>
                     <IncidentList
                       incidents={incidents}
@@ -183,7 +182,7 @@ export default function RouteCheck({loggedIn, currentUser, logout, setError}) {
                     />
                   </div>
                 </Col>
-                <Col id='incidentListCol3'/>
+                {/* <Col id='incidentListCol3'/> */}
          </Row>
          <Row id='incidentMapRow'>
           <Col id='incidentMapCol1' />
