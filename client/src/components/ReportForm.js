@@ -321,7 +321,7 @@ export default function ReportForm(
        
       <div className="p-2">
             <span>
-              <h5>SELECT COORDINATES FROM MAP</h5>
+              <label className='reportFormLabel'>SELECT COORDINATES FROM MAP</label>
             </span>
       </div>
       <div className="p-2">
