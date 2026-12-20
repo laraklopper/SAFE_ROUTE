@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import '../styles/componentsCss/TableLayout.css'
 import Button from 'react-bootstrap/Button';
 import { dateDisplay } from '../util/dateFunctions';
@@ -15,6 +15,7 @@ export default function IncidentList({
     canVerify,// Only moderator and admin users can verify
     busy,
 }) {
+    const [verifyMsg, setVerifyMsg] = useState(false)
   return (
     <div id='incidentTableWrapper'>
       <div id='incidentTableScroll'>{/* Scrolls sideways on small screens */}
@@ -79,6 +80,9 @@ export default function IncidentList({
                                  className='tableBtn'
                                  id='verifyItemBtn'
                                  disabled={!canVerify || !isPending || busy}
+                                 type='button'
+                                 onFocus={() => setVerifyMsg(true)}
+                                 onBlur={() => setVerifyMsg(false)}
                                  onClick={() => onVerify?.(incident.id)}
                                  aria-label={isPending ? `Verify incident ${index + 1}` : `Incident ${index + 1} is ${status}`}
                                  >
@@ -104,14 +108,15 @@ export default function IncidentList({
                     )
                 })}
             </tbody>
-            <tfoot>
+            {verifyMsg && (
+             <tfoot>
                 <tr>
                     <td colSpan={7} >
                        <h6 className='tableFooter'>ONLY MODERATOR AND ADMIN USERS CAN VERIFY INCIDENTS</h6>
                     </td>
                 </tr>
-
             </tfoot>
+            )}
         </table>
       </div>
       <div></div>
