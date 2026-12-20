@@ -5,7 +5,7 @@ import Header from '../components/Header'
 import Footer from '../components/Footer'
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
-
+import IncidentMap from '../components/IncidentMap'
 
 export default function Home(
   {
@@ -26,7 +26,12 @@ export default function Home(
         </Col>
         <Col/>
       </Row>
-    
+      <Row>
+        <Col/>
+        <Col md='8'>
+          <IncidentMap/>
+        </Col>
+      </Row>
       
       </section>
       <Footer loggedIn={loggedIn} logout={logout} currentUser={currentUser}/>
